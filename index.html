@@ -75,7 +75,8 @@ function quoteIndex(date){const day=Math.floor(Date.UTC(...date.split("-").map((
 const EX={
  lat_neutral:'Tirage vertical prise neutre', row_chest:'Rowing poitrine appuyée', row_cable:'Tirage horizontal poulie prise neutre', pullover:'Pull-over poulie', preacher:'Curl pupitre EZ / machine', hammer:'Curl marteau corde', smith:'Développé incliné Smith', chest:'Chest Press', lowhigh:'Écartés poulie bas → haut', pushdown:'Pushdown barre', overhead:'Extension overhead corde', lateral_cable:'Élévation latérale poulie', lateral_machine:'Élévation latérale machine', reverse:'Reverse Pec Deck', facepull:'Face Pull', crunch:'Crunch poulie', pallof:'Pallof Press', curl_low:'Curl poulie basse', skull:'Barre au front EZ', lat_single:'Tirage unilatéral poulie haute', pecdeck:'Pec Deck'
 };
-const EX_MUSCLE={lat_neutral:'Dos',row_chest:'Dos',row_cable:'Dos',pullover:'Dos',preacher:'Biceps',hammer:'Biceps',smith:'Pectoraux',chest:'Pectoraux',lowhigh:'Pectoraux',pushdown:'Triceps',overhead:'Triceps',lateral_cable:'Épaules',lateral_machine:'Épaules',reverse:'Épaules',facepull:'Épaules',crunch:'Abdos',pallof:'Abdos',curl_low:'Biceps',skull:'Triceps',lat_single:'Dos',pecdeck:'Pectoraux'};
+Object.assign(EX,{squat:'Squat',leg_press:'Presse à cuisses',leg_curl:'Leg curl',leg_extension:'Leg extension'});
+const EX_MUSCLE={squat:'Jambes',leg_press:'Jambes',leg_curl:'Jambes',leg_extension:'Jambes',lat_neutral:'Dos',row_chest:'Dos',row_cable:'Dos',pullover:'Dos',preacher:'Biceps',hammer:'Biceps',smith:'Pectoraux',chest:'Pectoraux',lowhigh:'Pectoraux',pushdown:'Triceps',overhead:'Triceps',lateral_cable:'Épaules',lateral_machine:'Épaules',reverse:'Épaules',facepull:'Épaules',crunch:'Abdos',pallof:'Abdos',curl_low:'Biceps',skull:'Triceps',lat_single:'Dos',pecdeck:'Pectoraux'};
 const ex=(id,sets,reps,note='',star=false)=>({id,sets,reps,note,star});
 const templateById=id=>db.templates.find(t=>t.id===id);
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -143,7 +144,7 @@ function drawChart(selector,pts,unit,infoId,opts={}){
  node.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique : ${safe(unit)}" style="${opts.wide&&pts.length>14?'min-width:'+Math.max(520,pts.length*28)+'px;':''}">${ticks}<path d="${d}" fill="none" stroke="#c7ff45" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${markers}${labels}<text x="${W-R}" y="15" text-anchor="end" fill="#95b17f" font-size="11">${safe(unit)}</text></svg>`;
  const info=$('#'+infoId);if(info)info.textContent=`${entries.length} ${plural(entries.length,'point','points')} enregistré${entries.length>1?'s':''} · Touche un point pour le détail.`
 }
-function renderTemplateChoices(){$('#templateGrid').innerHTML=db.templates.map(t=>`<div><button type="button" class="template-card" data-open-workout="${safe(t.id)}"><span class="template-icon">${safe(t.icon)}</span><span class="template-title">${safe(t.title)}</span><span class="template-description">${t.exercises.length} exercices</span></button><button type="button" class="btn outline sm" data-edit-template="${safe(t.id)}">Modifier</button></div>`).join('')||'<p class="muted small">Crée ta première séance.</p>'}
+function renderTemplateChoices(){$('#templateGrid').innerHTML=db.templates.map(t=>`<div><button type="button" class="template-card" data-open-workout="${safe(t.id)}"><span class="template-icon">${safe(t.icon)}</span><span class="template-title">${safe(t.title)}</span><span class="template-description">${t.exercises.length} exercices</span></button><button type="button" class="btn outline sm" data-edit-template="${safe(t.id)}">Modifier</button> <button type="button" class="btn outline sm" data-delete-template="${safe(t.id)}">Supprimer</button></div>`).join('')||'<p class="muted small">Crée ta première séance.</p>'}
 function exerciseHistory(id){const records=[];for(const t of db.training){if(t.kind!=='program'||!Array.isArray(t.exercises)||!validDate(t.date))continue;const e=t.exercises.find(x=>x.id===id);if(!e)continue;const sets=(Array.isArray(e.sets)?e.sets:[]).filter(x=>Number.isFinite(Number(x.weight))&&Number.isFinite(Number(x.reps))&&n(x.reps)>0);if(!sets.length)continue;const maxWeight=Math.max(...sets.map(x=>n(x.weight)));const repsAtMax=Math.max(...sets.filter(x=>n(x.weight)===maxWeight).map(x=>n(x.reps)));const volume=sets.reduce((s,x)=>s+n(x.weight)*n(x.reps),0);records.push({date:t.date,weight:maxWeight,reps:repsAtMax,volume,sets:sets.length,sessionId:t.id})}return records.sort((a,b)=>a.date.localeCompare(b.date)||String(a.sessionId).localeCompare(String(b.sessionId)))}
 function setRow(data={},index=0){const w=data.weight??'',r=data.reps??'';return `<tr><td class="series-n">${index+1}</td><td><input type="number" class="set-weight" min="0" max="1000" step="0.5" inputmode="decimal" placeholder="kg" value="${safe(w)}" aria-label="Poids série ${index+1}"></td><td><input type="number" class="set-reps" min="1" max="200" step="1" inputmode="numeric" placeholder="reps" value="${safe(r)}" aria-label="Répétitions série ${index+1}"></td><td><button type="button" class="remove-set" data-remove-set aria-label="Supprimer série ${index+1}">×</button></td></tr>`}
 function reindexSetRows(block){[...block.querySelectorAll('tbody tr')].forEach((r,i)=>{r.querySelector('.series-n').textContent=String(i+1);r.querySelector('.set-weight').setAttribute('aria-label','Poids série '+(i+1));r.querySelector('.set-reps').setAttribute('aria-label','Répétitions série '+(i+1))})}
@@ -187,7 +188,7 @@ document.addEventListener('click',e=>{
  if(btn.dataset.deleteType){deleteRecord(btn.dataset.deleteType,btn.dataset.id);return}
  if(btn.dataset.foodMetric){view.foodMetric=btn.dataset.foodMetric;renderFood();return}
  if(btn.dataset.exerciseMetric){view.exerciseMetric=btn.dataset.exerciseMetric;renderTraining();return}
- if(btn.dataset.openWorkout){openWorkout(btn.dataset.openWorkout);return}
+ if(btn.dataset.openWorkout){if(!templateById(btn.dataset.openWorkout)?.exercises.length){editTemplate(btn.dataset.openWorkout);return}openWorkout(btn.dataset.openWorkout);return}
  if(btn.dataset.editTraining){const r=db.training.find(x=>String(x.id)===String(btn.dataset.editTraining));if(r?.templateId)openWorkout(r.templateId,r.id);return}
  if(btn.dataset.addSet){const block=btn.closest('.exercise'),body=block.querySelector('tbody'),rows=body.querySelectorAll('tr');if(rows.length>=20){notify('Maximum 20 séries par exercice');return}body.insertAdjacentHTML('beforeend',setRow({},rows.length));return}
  if(btn.hasAttribute('data-remove-set')){const block=btn.closest('.exercise');btn.closest('tr').remove();reindexSetRows(block);return}
@@ -250,37 +251,62 @@ function editTemplate(id) {
   const old=templateById(id);
   const selected=new Map((old?.exercises||[]).map(e=>[e.id,e.sets]));
   const names=exerciseLabels();
-  openDialog(`<h2>${old?'Modifier la séance':'Nouvelle séance'}</h2>
-    <label class="field">Nom<input name="title" required maxlength="80" value="${safe(old?.title||'')}"></label>
-    <label class="field">Groupes musculaires<input name="groups" maxlength="100" placeholder="Pectoraux, triceps" value="${safe(old?.groups||'')}"></label>
+  const pending=[];
+  const groupOf=key=>pending.find(e=>e.id===key)?.group||db.customExercises.find(e=>e.id===key)?.group||EX_MUSCLE[key]||'Autres';
+  const baseGroups=['Pectoraux','Triceps','Biceps','Dos','Jambes','Épaules','Abdos'];
+  const oldGroups=(old?.groups||'').split(/[,;/+]/).map(g=>g.trim()).filter(Boolean);
+  const active=new Set([...oldGroups,...Array.from(selected.keys(),groupOf)]);
+  const groups=[...new Set([...baseGroups,...Object.keys(names).map(groupOf),...active])];
+  openDialog(`<h2>${old?'Modifier la séance':'Créer une séance'}</h2>
+    <label class="field">Nom de la séance<input name="title" required maxlength="80" value="${safe(old?.title||'')}"></label>
+    <strong>Groupes musculaires</strong><div class="actions mt12">${groups.map(g=>`<label><input style="width:auto" type="checkbox" data-muscle="${safe(g)}" ${active.has(g)?'checked':''}> ${safe(g==='Pectoraux'?'Pecs':g)}</label>`).join('')}</div>
     <div id="selectedExercises"></div>
-    <details class="mt12"><summary>+ Ajouter un exercice</summary>
-      <label class="field">Rechercher<input id="exerciseSearch" type="search"></label><div class="catalog" id="exerciseCatalog"></div>
-      <label class="field mt12">Exercice personnalisé<input id="customExerciseName" maxlength="80"></label>
-      <label class="field">Groupe musculaire<input id="customExerciseGroup" maxlength="50"></label>
-      <button type="button" class="btn outline sm" id="addCustomExercise">Ajouter à la séance</button>
-    </details>`,form=>{
+    <div id="picker" class="mt12"><label class="field">Rechercher un exercice<input type="search" id="exerciseSearch"></label><div id="exerciseCatalog"></div></div>`,form=>{
     const title=String(form.get('title')).trim();
-    if(!title||!selected.size){notify('Renseigne un nom et ajoute un exercice.');return false}
-    const record={id:old?.id||uuid(),title,groups:String(form.get('groups')).trim(),icon:'🏋️',
-      exercises:[...selected].map(([exerciseId,sets])=>({id:exerciseId,sets}))};
+    if(!title||!active.size){notify('Choisis un nom et au moins un groupe.');return false}
+    const record={...old,id:old?.id||uuid(),title,groups:[...active].join(', '),icon:old?.icon||'🏋️',
+      exercises:[...selected].map(([key,sets])=>({...old?.exercises.find(e=>e.id===key),id:key,sets}))};
     return update(()=>{
       db.customExercises.push(...pending.filter(e=>selected.has(e.id)));
       if(old) db.templates[db.templates.indexOf(old)]=record;
       else db.templates.push(record);
     },'Séance enregistrée ✓');
   });
-  const pending=[];
   function renderSelection() {
     $('#selectedExercises').innerHTML=[...selected].map(([key,sets],index)=>
-      `<div class="list-item"><strong>${safe(names[key])}</strong><div class="actions mt12"><label>Séries <input style="width:70px" type="number" min="1" max="20" required value="${sets}" data-plan-sets="${safe(key)}"></label><button class="btn outline sm" type="button" data-plan-move="${safe(key)}" ${index?'':'disabled'} aria-label="Monter">↑</button><button class="btn outline sm" type="button" data-plan-remove="${safe(key)}" aria-label="Retirer">×</button></div></div>`).join('');
+      `<div class="list-item"><strong>${safe(names[key])}</strong><div class="actions mt12"><button type="button" class="btn sm outline" data-step="-1" aria-label="Une série de moins">−</button><label>Séries <input style="width:70px" type="number" min="1" max="20" required value="${sets}" data-plan-sets="${safe(key)}"></label><button type="button" class="btn sm outline" data-step="1" aria-label="Une série de plus">+</button><button class="btn outline sm" type="button" data-plan-move="${safe(key)}" ${index?'':'disabled'} aria-label="Monter">↑</button><button class="btn outline sm" type="button" data-plan-remove="${safe(key)}" aria-label="Retirer">×</button></div></div>`).join('');
   }
   function renderCatalog() {
     const query=$('#exerciseSearch').value.toLocaleLowerCase('fr');
-    $('#exerciseCatalog').innerHTML=Object.entries(names).filter(([key,name])=>!selected.has(key)&&name.toLocaleLowerCase('fr').includes(query))
-      .map(([key,name])=>`<button class="btn outline sm" type="button" data-plan-add="${safe(key)}">+ ${safe(name)}</button>`).join(' ');
+    const catalog=$('#exerciseCatalog');
+    const opened=new Set([...catalog.querySelectorAll('details[open]')].map(d=>d.dataset.group));
+    $('#picker').hidden=!active.size;
+    catalog.innerHTML=[...active].map(g=>{
+      const rows=Object.entries(names).filter(([k,name])=>groupOf(k)===g&&name.toLocaleLowerCase('fr').includes(query));
+      return `<details class="mt12" data-group="${safe(g)}" ${query||opened.has(g)?'open':''}><summary>${safe(g)}</summary>
+        ${rows.map(([k,name])=>`<label class="list-item" style="display:block"><input type="checkbox" style="width:auto" data-pick="${safe(k)}" ${selected.has(k)?'checked':''}> ${safe(name)}</label>`).join('')}
+        <details><summary>+ Créer mon exercice</summary><label class="field">Nom de l’exercice<input data-custom-name maxlength="80"></label>
+        <label class="field">Séries<input data-custom-sets type="number" min="1" max="20" value="3"></label>
+        <button type="button" class="btn sm" data-custom-add>Ajouter à la séance</button></details></details>`;
+    }).join('');
   }
   const form=$('#stingDialog form');
+  form.addEventListener('change',({target})=>{
+    if(target.dataset.muscle){
+      const g=target.dataset.muscle;
+      if(target.checked) active.add(g);
+      else {
+        const affected=[...selected.keys()].filter(k=>groupOf(k)===g);
+        if(affected.length&&!confirm('Retirer les exercices de ce groupe de la séance ?')){target.checked=true;return}
+        active.delete(g);affected.forEach(k=>selected.delete(k));
+      }
+      renderCatalog();
+    } else if(target.dataset.pick){
+      if(target.checked) selected.set(target.dataset.pick,3);
+      else selected.delete(target.dataset.pick);
+    } else return;
+    renderSelection();
+  });
   form.addEventListener('input',event=>{
     if(event.target.id==='exerciseSearch') renderCatalog();
     const key=event.target.dataset.planSets;
@@ -298,15 +324,15 @@ function editTemplate(id) {
       [entries[index-1],entries[index]]=[entries[index],entries[index-1]];
       selected.clear();
       entries.forEach(([key,sets])=>selected.set(key,sets));
-    } else if(button.id==='addCustomExercise') {
-      const name=$('#customExerciseName').value.trim(),group=$('#customExerciseGroup').value.trim();
-      if(!name) return;
-      const exerciseId=uuid();
-      pending.push({id:exerciseId,name,group});
-      names[exerciseId]=name;
-      selected.set(exerciseId,3);
-      $('#customExerciseName').value='';
-      $('#customExerciseGroup').value='';
+    } else if(button.hasAttribute('data-custom-add')) {
+      const section=button.closest('[data-group]'),name=section.querySelector('[data-custom-name]').value.trim();
+      const sets=Number(section.querySelector('[data-custom-sets]').value);
+      if(!name||!Number.isInteger(sets)||sets<1||sets>20){notify('Indique un nom et 1 à 20 séries.');return}
+      const key=uuid();
+      pending.push({id:key,name,group:section.dataset.group});names[key]=name;selected.set(key,sets);
+    } else if(button.dataset.step) {
+      const input=button.parentElement.querySelector('[data-plan-sets]');
+      selected.set(input.dataset.planSets,Math.max(1,Math.min(20,Number(input.value)+Number(button.dataset.step))));
     } else return;
     renderSelection();
     renderCatalog();
@@ -387,6 +413,11 @@ document.addEventListener('click',event=>{
   if(!button) return;
   const {editTemplate:template,editRoutine:routine,favoriteSave,addFavorite,removeFavorite}=button.dataset;
   if(button.hasAttribute('data-close-dialog')) $('#stingDialog').close();
+  else if(button.dataset.deleteTemplate) {
+    const t=templateById(button.dataset.deleteTemplate);
+    if(t&&confirm('Supprimer « '+t.title+' » du programme ? Les entraînements enregistrés restent dans ton historique.'))
+      update(()=>{db.templates=db.templates.filter(item=>item.id!==t.id)},'Séance supprimée');
+  }
   else if(button.id==='newTemplate'||template) editTemplate(template);
   else if(button.id==='newRoutine'||routine) editRoutine(routine);
   else if(favoriteSave) {
