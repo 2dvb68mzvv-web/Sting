@@ -51,7 +51,7 @@
  <h1 id="sport-heading">Sport<span class="accent">.</span></h1><p class="intro">Retrouve tes séances et enregistre tes séries.</p>
  <div id="workoutChoices"><div class="card"><h2>Choisis ta séance</h2><p class="hint">Choisis une séance dans ton programme, quel que soit le jour.</p><button class="btn sm" type="button" id="newTemplate">+ Créer une séance</button><div id="templateGrid" class="template-grid"></div></div></div>
  <div id="workoutEditor" class="hidden"><div class="card"><div class="row"><div><div class="muted small" id="workoutWeekday"></div><h2 id="workoutHeading" class="no-margin"></h2></div><button type="button" id="workoutBack" class="btn outline sm">← Retour</button></div><p class="hint mt12">Entre poids et répétitions pour les séries réalisées. Laisse vides celles que tu n'as pas faites.</p><label class="field">Date de la séance<input id="workoutDate" type="date" required></label><label class="field">Note facultative<textarea id="workoutNotes" placeholder="Sensations, forme du jour…" rows="2"></textarea></label></div><div class="card rest-clock">
- <div><span class="small">Chronomètre de repos</span><strong id="restElapsed" role="timer" aria-label="Temps écoulé">00:00</strong></div>
+ <div><span class="small">Chronomètre de repos</span><strong id="restElapsed" role="timer" aria-label="Temps écoulé">00:00,00</strong></div>
  <div><button id="restToggle" type="button" class="btn sm">Démarrer</button> <button id="restReset" type="button" class="btn outline sm">Remise à zéro</button></div>
  </div><form id="workoutForm"><div id="workoutExercises"></div><button class="btn full" type="submit" id="workoutSubmit">✓ Enregistrer la séance</button></form></div>
  <div class="card"><div class="card-title"><h2>Historique des séances</h2><span class="pill" id="workoutCount">0</span></div><div id="trainingList"></div></div>
@@ -269,17 +269,21 @@ function reindexSetRows(block){[...block.querySelectorAll('tbody tr')].forEach((
 function openWorkout(id,editId=null){const t=templateById(id);const existing=editId?db.training.find(x=>String(x.id)===String(editId)):null;if(!t&&!existing)return;const model=existing?{title:existing.type,icon:'🏋️',exercises:(existing.exercises||[]).map(e=>({id:e.id,sets:e.sets.length}))}:t;view.workoutTemplate=id;view.editingTrainingId=existing?.id??null;go('training');$('#workoutChoices').classList.add('hidden');$('#workoutEditor').classList.remove('hidden');$('#workoutHeading').textContent=model.icon+' '+model.title;$('#workoutWeekday').textContent=[model.groups,model.exercises.length+' exercices'].filter(Boolean).join(' · ');$('#workoutDate').value=existing?.date||today();$('#workoutNotes').value=existing?.notes||'';$('#workoutSubmit').textContent=existing?'✓ Modifier la séance':'✓ Enregistrer la séance';$('#workoutExercises').innerHTML=model.exercises.map(item=>{const old=existing?.exercises?.find(x=>x.id===item.id);const last=lastSets(id,item.id,existing);const rows=Array.from({length:Math.max(item.sets,old?.sets?.length??0)},(_,i)=>setRow(old?.sets?.[i],i)).join('');return `<div class="exercise" data-exercise="${item.id}"><div class="ex-header"><div class="ex-title">${item.star?'⭐ ':''}${safe(exerciseLabel(item.id))}</div><span class="ex-prescription">${item.sets} séries</span></div>${item.note?`<p class="ex-note">${safe(item.note)}</p>`:''}<p class="compare">${last?`Dernière fois : <strong>${last.sets.map(set=>fmt(set.weight)+' kg × '+fmt(set.reps,0)).join(' / ')}</strong> · ${dayShort(last.date)}`:'Première saisie : tu pourras comparer ta prochaine séance.'}</p><table class="sets-table"><thead><tr><th>Série</th><th>Poids (kg)</th><th>Répétitions</th><th></th></tr></thead><tbody>${rows}</tbody></table><div class="ex-buttons"><button type="button" class="btn outline sm" data-add-set>+ Série</button>${last?`<button type="button" class="btn secondary sm" data-reuse-last="${item.id}">↻ Copier mes dernières séries</button>`:''}</div></div>`}).join('');$('#workoutEditor').scrollIntoView({behavior:'smooth',block:'start'})}
 let restStarted = null;
 let restAccumulated = 0;
-let restInterval;
+let restFrame;
+function animateRestClock() {
+  renderRestClock();
+  restFrame = requestAnimationFrame(animateRestClock);
+}
 function renderRestClock() {
   const running = restStarted !== null;
   const elapsed = restAccumulated + (running ? Math.max(0, Date.now() - restStarted) : 0);
   const seconds = Math.floor(elapsed / 1000);
   const pad = value => String(value).padStart(2, '0');
-  $('#restElapsed').textContent = pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
+  $('#restElapsed').textContent = pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60) + ',' + pad(Math.floor(elapsed / 10) % 100);
   $('#restToggle').textContent = running ? 'Pause' : restAccumulated ? 'Reprendre' : 'Démarrer';
 }
 function resetRestClock() {
-  clearInterval(restInterval);
+  cancelAnimationFrame(restFrame);
   restStarted = null;
   restAccumulated = 0;
   renderRestClock();
@@ -287,11 +291,11 @@ function resetRestClock() {
 $('#restToggle').addEventListener('click', () => {
   if (restStarted === null) {
     restStarted = Date.now();
-    restInterval = setInterval(renderRestClock, 250);
+    restFrame = requestAnimationFrame(animateRestClock);
   } else {
     restAccumulated += Math.max(0, Date.now() - restStarted);
     restStarted = null;
-    clearInterval(restInterval);
+    cancelAnimationFrame(restFrame);
   }
   renderRestClock();
 });
