@@ -677,16 +677,71 @@ let ingredients=[];
 let catalogEditing=null;
 const mealKeys=['kcal','protein','carbs','fat'];
 const mealForm=$('#catalogMeal');
+// Poids comestibles indicatifs par pièce. Repères : Santé Canada (Mesures usuelles),
+// Nubel (Poids et mesures). Les grammes restent disponibles pour un autre calibre.
+const freshPieceWeights={
+  abricot:35,avocat:202,banane:118,cerise:8,citron:58,clementine:75,figue:50,
+  fraise:12,kiwi:76,mangue:200,nectarine:140,orange:131,peche:98,poire:166,
+  pomme:182,prune:66,carotte:61,courgette:200,concombre:300,poivron:164,
+  tomate:123,aubergine:250,oignon:110,echalote:25,radis:12
+};
+const freshLabels={clementine:'clémentine',peche:'pêche',echalote:'échalote'};
+function pieceFor(food){
+  if(!food.grams)return null;
+  const name=normalizeFood(food.name),first=name.split(' ')[0];
+  const unit=(label,g)=>({label,g});
+  if(/^oeuf (dur|poche|a la coque|brouille|au plat|cru)\b/.test(name))return unit('œuf',50);
+  if(/^oeuf (blanc|jaune)\b/.test(name)&&!name.includes('poudre'))return name.startsWith('oeuf blanc')?unit('blanc',33):unit('jaune',17);
+  if(/^oeuf de caille\b/.test(name))return unit('œuf de caille',9);
+  if(/^pomme de terre\b/.test(name))return /^(pomme de terre (sans peau |de conservation |nouvelle ou primeur )?(bouillie|crue|rotie|cuite|vapeur))/.test(name)?unit('pomme de terre',150):null;
+  if(/^banane plantain\b/.test(name))return unit('banane plantain',180);
+  if(/^tomate cerise\b/.test(name))return unit('tomate cerise',17);
+  if(freshPieceWeights[first]&&/\bcru(e)?\b/.test(name)&&!/\b(jus|rape|rapee|morceaux|poudre|melange|rondelles|salade)\b/.test(name))return unit(freshLabels[first]||first,freshPieceWeights[first]);
+  if(/^crepe dentelle\b/.test(name))return unit('crêpe dentelle',5);
+  if(/^crepe ou galette\b/.test(name))return unit('crêpe garnie',125);
+  if(/^crepe\b/.test(name))return unit('crêpe',60);
+  if(/^croissant\b/.test(name))return unit('croissant',name.includes('jambon')?130:name.includes('amandes')?80:50);
+  if(/^pain au chocolat\b/.test(name))return unit('pain au chocolat',60);
+  if(/^pain de mie\b/.test(name))return unit('tranche',30);
+  if(/^biscotte\b/.test(name))return unit('biscotte',10);
+  if(/^madeleine\b/.test(name))return unit('madeleine',25);
+  if(/^yaourt\b/.test(name)&&!name.includes('boire'))return unit('pot',125);
+  if(/^nuggets ou croquette\b/.test(name))return unit('pièce',20);
+  if(/^galette de riz\b/.test(name))return unit('galette',9);
+  return null;
+}
+function pieceDescription(piece){return '1 '+piece.label+' (≈ '+fmt(piece.g)+' g)'}
+function servingPreview(food){
+  const piece=pieceFor(food);
+  if(piece)return pieceDescription(piece)+' · ≈ '+fmt(food.v[0]*piece.g/food.grams,0)+' kcal';
+  return food.portion+' · '+(food.approx?'≈ ':'')+fmt(food.v[0],0)+' kcal';
+}
+function pieceControls(f,i){
+  const piece=pieceFor(f);
+  if(!piece)return '';
+  return '<label class="field">Unité<select data-piece-mode="'+i+'"><option value="piece" '+(f.byPiece?'selected':'')+'>'+safe(pieceDescription(piece))+'</option><option value="grams" '+(!f.byPiece?'selected':'')+'>Grammes</option></select></label>';
+}
+function displayedAmount(f){
+  const piece=f.byPiece&&pieceFor(f);
+  return piece?Number((f.amount/piece.g).toFixed(6)):f.amount;
+}
+mealForm.addEventListener('change',event=>{
+  if(!event.target.hasAttribute('data-piece-mode'))return;
+  ingredients[Number(event.target.dataset.pieceMode)].byPiece=event.target.value==='piece';
+  drawIngredients();
+});
+
+
 function catalogTotal() {
   return mealKeys.map((_,i)=>ingredients.reduce((sum,item)=>sum+item.v[i]*item.amount/(item.grams||1),0));
 }
 function updateMealTotal() {
   const values=catalogTotal();
-  $('#mealTotal').textContent=(ingredients.some(item=>item.approx)?'≈ ':'')+fmt(values[0],0)+' kcal · '+fmt(values[1])+' g protéines · '+fmt(values[2])+' g glucides · '+fmt(values[3])+' g lipides';
+  $('#mealTotal').textContent=(ingredients.some(item=>item.approx||item.byPiece)?'≈ ':'')+fmt(values[0],0)+' kcal · '+fmt(values[1])+' g protéines · '+fmt(values[2])+' g glucides · '+fmt(values[3])+' g lipides';
   $('#catalogSave').disabled=!ingredients.length;
 }
 function drawIngredients(){
-  $('#mealIngredients').innerHTML=ingredients.map((f,i)=>`<div class="subcard"><strong>${safe(f.name)}</strong><div class="small muted">${safe(f.source)} · ${safe(f.portion)}</div><label class="field">${f.grams?'Quantité (g)':'Nombre de portions'}<input data-amount="${i}" type="number" step="any" min="0.001" required value="${safe(f.amount)}"></label><button type="button" class="btn outline sm" data-drop="${i}">Retirer</button></div>`).join('');
+  $('#mealIngredients').innerHTML=ingredients.map((f,i)=>`<div class="subcard"><strong>${safe(f.name)}</strong><div class="small muted">${safe(f.source)}${pieceFor(f)?'':' · '+safe(f.portion)}</div>${pieceControls(f,i)}<label class="field">${f.byPiece?'Nombre de pièces':f.grams?'Quantité (g)':'Nombre de portions'}<input data-amount="${i}" type="number" step="any" min="0.001" required value="${safe(displayedAmount(f))}"></label><button type="button" class="btn outline sm" data-drop="${i}">Retirer</button></div>`).join('');
   updateMealTotal();
 }
 function resetCatalog(){
@@ -703,7 +758,7 @@ $('#catalogCancel').onclick=resetCatalog;
 let matchLimit=40;
 function showFoodMatches(){
   const query=normalizeFood($('#catalogSearch').value),matches=findDishes(query);
-  $('#foodMatches').innerHTML=matches.slice(0,matchLimit).map(({item:{food:f},index})=>`<button class="btn outline food-match" type="button" data-pick="${index}"><strong>${safe(f.name)}</strong><small>${safe(f.source)} · ${safe(f.portion)} · ${f.approx?'≈ ':''}${fmt(f.v[0],0)} kcal</small></button>`).join('')||(query?'<p class="muted">Aucun aliment trouvé.</p>':'');
+  $('#foodMatches').innerHTML=matches.slice(0,matchLimit).map(({item:{food:f},index})=>`<button class="btn outline food-match" type="button" data-pick="${index}"><strong>${safe(f.name)}</strong><small>${safe(f.source)} · ${safe(servingPreview(f))}</small></button>`).join('')||(query?'<p class="muted">Aucun aliment trouvé.</p>':'');
   if(matches.length>matchLimit) $('#foodMatches').insertAdjacentHTML('beforeend','<button type="button" class="btn outline" data-more-food>Voir plus</button>');
 }
 $('#catalogSearch').oninput=()=>{matchLimit=40;showFoodMatches()};
@@ -712,13 +767,15 @@ mealForm.addEventListener('click',event=>{
   if(button?.hasAttribute('data-more-food')){matchLimit+=40;showFoodMatches();return}
   if(button?.hasAttribute('data-pick')){
     const f=foodIndex[Number(button.dataset.pick)].food;
-    ingredients.push({name:f.name,source:f.source,portion:f.portion,v:f.v,approx:f.approx,grams:f.grams||0,amount:f.grams||1});
+    const piece=pieceFor(f);
+    ingredients.push({byPiece:!!piece,name:f.name,source:f.source,portion:f.portion,v:f.v,approx:f.approx,grams:f.grams||0,amount:piece?.g||f.grams||1});
     $('#catalogSearch').value='';$('#foodMatches').replaceChildren();drawIngredients();
   }else if(button?.hasAttribute('data-drop')){ingredients.splice(Number(button.dataset.drop),1);drawIngredients()}
 });
 mealForm.addEventListener('input',event=>{
   if(event.target.hasAttribute('data-amount')){
-    ingredients[Number(event.target.dataset.amount)].amount=Number(event.target.value);
+    const item=ingredients[Number(event.target.dataset.amount)];
+    item.amount=Number(event.target.value)*(item.byPiece?pieceFor(item)?.g||1:1);
     updateMealTotal();
   }
 });
@@ -727,7 +784,7 @@ mealForm.addEventListener('submit',event=>{
   if(!ingredients.length||ingredients.some(x=>!Number.isFinite(x.amount)||x.amount<=0))return;
   const date=mealForm.elements.date.value;if(!validDate(date))return;
   const values=catalogTotal();
-  const entry={id:catalogEditing||uuid(),date,name:mealForm.elements.name.value.trim()||ingredients.map(x=>x.name).join(' + '),qty:ingredients.map(x=>fmt(x.amount)+(x.grams?' g de ':' × ')+x.name).join(', '),ingredients:ingredients.map(x=>({...x})),...Object.fromEntries(mealKeys.map((k,i)=>[k,Number(values[i].toFixed(i?1:0))]))};
+  const entry={id:catalogEditing||uuid(),date,name:mealForm.elements.name.value.trim()||ingredients.map(x=>x.name).join(' + '),qty:ingredients.map(x=>fmt(displayedAmount(x))+(x.grams&&!x.byPiece?' g de ':' × ')+x.name).join(', '),ingredients:ingredients.map(x=>({...x})),...Object.fromEntries(mealKeys.map((k,i)=>[k,Number(values[i].toFixed(i?1:0))]))};
   if(update(()=>{
     if(catalogEditing){const i=db.food.findIndex(x=>x.id===catalogEditing);if(i<0)throw Error('Repas introuvable');db.food[i]={...db.food[i],...entry}}
     else db.food.push(entry);
