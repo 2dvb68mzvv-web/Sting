@@ -648,9 +648,31 @@ document.addEventListener('change',event=>{
 });
 
 const normalizeFood = text => String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim();
-const foodIndex = (typeof STING_FOODS==='undefined'?[]:STING_FOODS).map(food=>({
-  food, words:normalizeFood([food.name,food.source,...(food.aliases||[])].join(' '))
-}));
+function dishWords(name){
+  return normalizeFood(name).replace(/^(?:un|une|le|la|les|des|l) /,'').replace(/^oeufs\b/,'oeuf').split(' ');
+}
+const foodIndex=(typeof STING_FOODS==='undefined'?[]:STING_FOODS).map((food,index)=>({food,index,words:dishWords(food.name)}));
+function findDishes(text){
+  if(!normalizeFood(text))return [];
+  const terms=dishWords(text);
+  const hits=[];
+  for(const item of foodIndex){
+    const words=item.words;
+    if(!words[0].startsWith(terms[0])||terms.length>1&&words[0]!==terms[0])continue;
+    let pos=1;
+    for(const term of terms.slice(1)){
+      while(pos<words.length&&!words[pos].startsWith(term))pos++;
+      if(pos===words.length){pos=-1;break}
+      pos++;
+    }
+    if(pos<0)continue;
+    const name=words.join(' '),query=terms.join(' ');
+    if(query==='oeuf'&&/^oeuf de (lompe|lump|cabillaud|truite|saumon)/.test(name))continue;
+    hits.push({item,index:item.index});
+  }
+  return hits.sort((a,b)=>foodAlphabet.compare(a.item.food.name,b.item.food.name)||a.index-b.index);
+}
+const foodAlphabet=new Intl.Collator('fr',{sensitivity:'base',numeric:true});
 let ingredients=[];
 let catalogEditing=null;
 const mealKeys=['kcal','protein','carbs','fat'];
@@ -678,13 +700,16 @@ function editCatalogMeal(record){
   $('#catalogCancel').hidden=false;drawIngredients();mealForm.scrollIntoView();
 }
 $('#catalogCancel').onclick=resetCatalog;
-$('#catalogSearch').oninput=event=>{
-  const query=normalizeFood(event.target.value),terms=query.split(' ');
-  const matches=query?foodIndex.map((item,index)=>({item,index})).filter(({item})=>terms.every(t=>item.words.includes(t))).sort((a,b)=>Number(b.item.words.startsWith(query))-Number(a.item.words.startsWith(query))).slice(0,40):[];
-  $('#foodMatches').innerHTML=matches.map(({item:{food:f},index})=>`<button class="btn outline food-match" type="button" data-pick="${index}"><strong>${safe(f.name)}</strong><small>${safe(f.source)} · ${safe(f.portion)} · ${f.approx?'≈ ':''}${fmt(f.v[0],0)} kcal</small></button>`).join('')||(query?'<p class="muted">Aucun aliment trouvé.</p>':'');
-};
+let matchLimit=40;
+function showFoodMatches(){
+  const query=normalizeFood($('#catalogSearch').value),matches=findDishes(query);
+  $('#foodMatches').innerHTML=matches.slice(0,matchLimit).map(({item:{food:f},index})=>`<button class="btn outline food-match" type="button" data-pick="${index}"><strong>${safe(f.name)}</strong><small>${safe(f.source)} · ${safe(f.portion)} · ${f.approx?'≈ ':''}${fmt(f.v[0],0)} kcal</small></button>`).join('')||(query?'<p class="muted">Aucun aliment trouvé.</p>':'');
+  if(matches.length>matchLimit) $('#foodMatches').insertAdjacentHTML('beforeend','<button type="button" class="btn outline" data-more-food>Voir plus</button>');
+}
+$('#catalogSearch').oninput=()=>{matchLimit=40;showFoodMatches()};
 mealForm.addEventListener('click',event=>{
   const button=event.target.closest('button');
+  if(button?.hasAttribute('data-more-food')){matchLimit+=40;showFoodMatches();return}
   if(button?.hasAttribute('data-pick')){
     const f=foodIndex[Number(button.dataset.pick)].food;
     ingredients.push({name:f.name,source:f.source,portion:f.portion,v:f.v,approx:f.approx,grams:f.grams||0,amount:f.grams||1});
