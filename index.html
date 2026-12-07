@@ -7,7 +7,7 @@
 .cal-day.workout{background:var(--accent);color:#10190a;border-color:transparent}.cal-day.workout.selected{background:var(--accent);color:#10190a}dialog{color:var(--ink);background:var(--surface);border:1px solid var(--border);width:min(94vw,540px);max-height:85dvh;border-radius:20px;padding:18px}dialog::backdrop{background:#000a}dialog .catalog{max-height:32dvh;overflow:auto}dialog .field{margin-bottom:8px}.template-grid{margin-top:12px}[hidden]{display:none!important}.brand .sting-motto{font-size:13px;letter-spacing:normal;color:var(--ink);margin-top:8px}.brand .sting-translation{font-size:11px;letter-spacing:normal;line-height:1.35}
 .rest-clock{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--surface);padding:10px 12px}
 .rest-clock strong{display:block;font-variant-numeric:tabular-nums;font-size:1.4rem}
-</style></head>
+#foodMatches{display:grid;gap:4px;max-height:17rem;overflow:auto}.food-match{display:grid;text-align:left;white-space:normal}.food-match small{font-weight:400}.food-match strong{overflow-wrap:anywhere}#catalogCancel[hidden]{display:none}</style></head>
 <body>
 <header><div class="brand"><strong>STING</strong><small class="sting-motto" lang="en">Float like a butterfly, sting like a bee.</small><small class="sting-translation"><em>Vole comme un papillon, pique comme une abeille.</em></small></div></header>
 <dialog id="stingDialog"></dialog><main>
@@ -28,7 +28,13 @@
 </section>
 <section id="food" class="page" aria-labelledby="food-heading">
  <h1 id="food-heading">Nutrition<span class="accent">.</span></h1><p class="intro">Renseigne ton journal ou ajoute un repas favori.</p>
- <div class="card"><div class="card-title"><h2 id="foodFormHeading">Saisie rapide</h2><span class="pill">SANS PHOTO</span></div>
+ <div class="card"><h2>Composer mon repas</h2><form id="catalogMeal">
+<label class="field">Chercher un aliment<input id="catalogSearch" type="search" autocomplete="off" placeholder="Riz, tacos, Big Mac…"></label>
+<div id="foodMatches"></div><div id="mealIngredients"></div>
+<label class="field">Nom du repas (facultatif)<input name="name" maxlength="100" placeholder="Mon déjeuner"></label>
+<label class="field">Date du repas<input type="date" name="date" required></label>
+<p id="mealTotal" aria-live="polite"></p><div class="actions"><button id="catalogSave" class="btn">Enregistrer le repas</button><button type="button" class="btn outline" id="catalogCancel" hidden>Annuler la modification</button></div></form></div>
+<div class="card"><div class="card-title"><h2 id="foodFormHeading">Saisie rapide</h2><span class="pill">SANS PHOTO</span></div>
   <form id="foodForm"><label class="field">Nom du repas<input name="name" maxlength="100" placeholder="Mon petit-déj"></label><label class="field">Composition (facultatif)<input name="qty" maxlength="250" placeholder="4 œufs, pain de mie, confiture"></label><input type="hidden" name="editingId" value=""><label class="field">Date<input name="date" type="date" required></label>
    <div class="form-row"><label class="field">🔥 Calories (kcal)<input type="number" name="kcal" min="0" max="20000" step="1" inputmode="decimal" placeholder="550"></label><label class="field">🥩 Protéines (g)<input type="number" name="protein" min="0" max="2000" step="0.1" inputmode="decimal" placeholder="35"></label><label class="field">🍚 Glucides (g)<input type="number" name="carbs" min="0" max="3000" step="0.1" inputmode="decimal" placeholder="65"></label><label class="field">🥑 Lipides (g)<input type="number" name="fat" min="0" max="2000" step="0.1" inputmode="decimal" placeholder="15"></label></div>
    <label class="field">💧 Eau associée (ml, facultatif)<input type="number" name="waterMl" min="0" max="10000" step="10" inputmode="numeric" placeholder="250"></label>
@@ -53,7 +59,7 @@
  <div id="workoutEditor" class="hidden"><div class="card"><div class="row"><div><div class="muted small" id="workoutWeekday"></div><h2 id="workoutHeading" class="no-margin"></h2></div><button type="button" id="workoutBack" class="btn outline sm">← Retour</button></div><p class="hint mt12">Entre poids et répétitions pour les séries réalisées. Laisse vides celles que tu n'as pas faites.</p><label class="field">Date de la séance<input id="workoutDate" type="date" required></label><label class="field">Note facultative<textarea id="workoutNotes" placeholder="Sensations, forme du jour…" rows="2"></textarea></label></div><div class="card rest-clock">
  <div><span class="small">Chronomètre de repos</span><strong id="restElapsed" role="timer" aria-label="Temps écoulé">00:00,00</strong></div>
  <div><button id="restToggle" type="button" class="btn sm">Démarrer</button> <button id="restReset" type="button" class="btn outline sm">Remise à zéro</button></div>
- </div><form id="workoutForm"><div id="workoutExercises"></div><button class="btn full" type="submit" id="workoutSubmit">✓ Enregistrer la séance</button></form></div>
+ </div><form id="workoutForm"><div id="workoutExercises"></div><button id="addWorkoutExercise" type="button" class="btn outline full">+ Ajouter un exercice</button><button class="btn full" type="submit" id="workoutSubmit">✓ Enregistrer la séance</button></form></div>
  <div class="card"><div class="card-title"><h2>Historique des séances</h2><span class="pill" id="workoutCount">0</span></div><div id="trainingList"></div></div>
  <div class="card"><div class="card-title"><h2>Progression des charges</h2><span class="tag">Exercices regroupés</span></div><label class="field">Exercice<select id="exerciseSelect"></select></label><div class="chip-group" id="exerciseMetricChips"><button class="chip active" type="button" data-exercise-metric="weight">Poids</button><button class="chip" type="button" data-exercise-metric="reps">Répétitions</button><button class="chip" type="button" data-exercise-metric="volume">Volume</button></div><div id="exerciseChart" class="chart-scroll"></div><p id="exerciseChartInfo" class="chart-foot"></p><div id="exerciseStats" class="summary-cells"></div><p class="hint mt12">Le graphique suit la série la plus lourde enregistrée, toutes séances confondues. Les poids correspondent à ceux que tu saisis (kg par haltère si tu utilises des haltères).</p></div>
 </section>
@@ -72,6 +78,7 @@
 </main>
 <nav class="tab-bar" aria-label="Navigation principale"><button type="button" class="active" data-page="home" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Accueil</button><button type="button" data-page="food" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v8m3-8v8M4 7h3m-1.5 4v10M16 3c-4 3-4 9 0 11h3V3zM18 14v7"/></svg></span>Repas</button><button type="button" data-page="body" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-3 0-5 2-5 5v2l-3 4v7h16v-7l-3-4V8c0-3-2-5-5-5zM9 9h6M9 14h6"/></svg></span>Corps</button><button type="button" data-page="training" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9v6m3-9v12m3-9v6m8-6v6m3-9v12m3-9v6M8 12h8"/></svg></span>Sport</button><button type="button" data-page="stats" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V12m5 8V8m5 12V4m5 16v-9M2 21h20"/></svg></span>Bilans</button></nav>
 <div role="status" aria-live="polite" id="toast"></div>
+<script src="foods.js"></script>
 <script>(()=>{
 'use strict';
 // STING utilise une clé de stockage propre à la bêta.
@@ -242,7 +249,7 @@ function renderBackupStatus(){const d=localStorage.getItem('sting_lastExportDate
 
 function setFormInput(form,key,value){const item=form.elements.namedItem(key);if(item)item.value=value===null||value===undefined?'':value}
 function resetFoodForm(){const f=$('#foodForm');f.reset();setFormInput(f,'date',view.foodDate);setFormInput(f,'editingId','');$('#foodFormHeading').textContent='Saisie rapide';$('#foodSave').textContent='+ Enregistrer';$('#foodCancel').classList.add('hidden')}
-function editFood(id){const record=db.food.find(x=>String(x.id)===String(id));if(!record)return;go('food');const f=$('#foodForm');['date','name','qty','kcal','protein','carbs','fat','waterMl'].forEach(k=>setFormInput(f,k,record[k]??''));setFormInput(f,'editingId',record.id);view.foodDate=record.date;$('#foodFormHeading').textContent='Modifier la saisie';$('#foodSave').textContent='✓ Enregistrer les modifications';$('#foodCancel').classList.remove('hidden');renderFood();f.scrollIntoView({behavior:'smooth',block:'start'})}
+function editFood(id){const record=db.food.find(x=>String(x.id)===String(id));if(!record)return;if(record.ingredients?.length){resetFoodForm();editCatalogMeal(record);return}resetCatalog();go('food');const f=$('#foodForm');['date','name','qty','kcal','protein','carbs','fat','waterMl'].forEach(k=>setFormInput(f,k,record[k]??''));setFormInput(f,'editingId',record.id);view.foodDate=record.date;$('#foodFormHeading').textContent='Modifier la saisie';$('#foodSave').textContent='✓ Enregistrer les modifications';$('#foodCancel').classList.remove('hidden');renderFood();f.scrollIntoView({behavior:'smooth',block:'start'})}
 function renderFood(){const form=$('#foodForm');if(!form.elements.namedItem('editingId').value)setFormInput(form,'date',view.foodDate);const date=form.elements.namedItem('date').value||view.foodDate;renderGoalProgress();const total=foodTotal(date);$('#foodWaterTotal').textContent=fmt(total.water,0)+' ml';$('#waterSet').value=total.waterManual?total.waterManual:'';$('#foodDayCount').textContent=`${total.entries} ${plural(total.entries,'entrée','entrées')}`;$('#foodDayStats').innerHTML=[infoCell('Calories',fmt(total.kcal,0)+' kcal'),infoCell('Protéines',fmt(total.protein)+' g'),infoCell('Glucides',fmt(total.carbs)+' g'),infoCell('Lipides',fmt(total.fat)+' g'),infoCell('Eau',fmt(total.water,0)+' ml')].join('');const items=db.food.filter(x=>x.date===date).slice().reverse();$('#foodDayList').innerHTML=items.length?items.map((r,i)=>`<div class="list-item"><div class="row top"><div><div class="item-title">${r.name?safe(r.name):`Saisie ${items.length-i}`}</div><div class="item-detail">${safe(r.qty||'')} ${mealMetrics(r)} ${n(r.waterMl)?'· 💧 '+fmt(r.waterMl,0)+' ml':''}</div></div><div class="actions"><button type="button" class="btn secondary sm" data-favorite-save="${safe(r.id)}">☆ Favori</button><button type="button" class="btn outline sm" data-edit-food="${safe(r.id)}" aria-label="Modifier la saisie">Modifier</button><button type="button" class="btn secondary sm" data-delete-type="food" data-id="${safe(r.id)}" aria-label="Supprimer la saisie">×</button></div></div></div>`).join(''):'<div class="empty">Aucune saisie alimentaire pour cette date.</div>';const label=$('#foodMonthLabel');label.textContent=monthName(view.foodMonth);$('#foodMetricChips [data-food-metric]')?.classList;$$('[data-food-metric]').forEach(b=>b.classList.toggle('active',b.dataset.foodMetric===view.foodMetric));const metric=view.foodMetric,meta=foodMetrics[metric],p=metricDays(view.foodMonth,metric),s=summaryValues(p);drawChart('#foodMonthChart',p,meta.unit,'foodChartInfo',{digits:meta.digits,month:true});$('#foodMonthSummary').innerHTML=[infoCell('Moyenne / jour renseigné',s.count?`${fmt(s.average,meta.digits)} ${meta.unit}`:'—',`${s.count} ${plural(s.count,'jour','jours')} renseigné${s.count>1?'s':''}`),infoCell('Jour le plus haut',s.high?`${fmt(s.high.value,meta.digits)} ${meta.unit}`:'—',s.high?dayName(s.high.date):''),infoCell('Jour le plus bas',s.low?`${fmt(s.low.value,meta.digits)} ${meta.unit}`:'—',s.low?dayName(s.low.date):''),infoCell('Total mensuel',s.count?`${fmt(s.total,meta.digits)} ${meta.unit}`:'—')].join('')}
 function resetBodyForm(){const f=$('#bodyForm');f.reset();setFormInput(f,'date',today());setFormInput(f,'editingId','');$('#bodySave').textContent='Enregistrer';$('#bodyFormHeading').textContent='Nouvelle mesure';$('#bodyCancel').classList.add('hidden')}
 function editBody(id){const r=db.body.find(x=>String(x.id)===String(id));if(!r)return;go('body');const f=$('#bodyForm');['date','weight','waist','arm','chest'].forEach(k=>setFormInput(f,k,r[k]??''));setFormInput(f,'editingId',r.id);$('#bodySave').textContent='✓ Enregistrer les modifications';$('#bodyFormHeading').textContent='Modifier la mesure';$('#bodyCancel').classList.remove('hidden');f.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -265,8 +272,10 @@ function drawChart(selector,pts,unit,infoId,opts={}){
 function renderTemplateChoices(){$('#templateGrid').innerHTML=db.templates.map(t=>`<div><button type="button" class="template-card" data-open-workout="${safe(t.id)}"><span class="template-icon">${safe(t.icon)}</span><span class="template-title">${safe(t.title)}</span><span class="template-description">${t.exercises.length} exercices</span></button><button type="button" class="btn outline sm" data-edit-template="${safe(t.id)}">Modifier</button> <button type="button" class="btn outline sm" data-delete-template="${safe(t.id)}">Supprimer</button></div>`).join('')||'<p class="muted small">Crée ta première séance.</p>'}
 function exerciseHistory(id){const records=[];for(const t of db.training){if(t.kind!=='program'||!Array.isArray(t.exercises)||!validDate(t.date))continue;const e=t.exercises.find(x=>x.id===id);if(!e)continue;const sets=(Array.isArray(e.sets)?e.sets:[]).filter(x=>Number.isFinite(Number(x.weight))&&Number.isFinite(Number(x.reps))&&n(x.reps)>0);if(!sets.length)continue;const maxWeight=Math.max(...sets.map(x=>n(x.weight)));const repsAtMax=Math.max(...sets.filter(x=>n(x.weight)===maxWeight).map(x=>n(x.reps)));const volume=sets.reduce((s,x)=>s+n(x.weight)*n(x.reps),0);records.push({date:t.date,weight:maxWeight,reps:repsAtMax,volume,sets:sets.length,sessionId:t.id})}return records.sort((a,b)=>a.date.localeCompare(b.date)||String(a.sessionId).localeCompare(String(b.sessionId)))}
 function setRow(data={},index=0){const w=data.weight??'',r=data.reps??'';return `<tr><td class="series-n">${index+1}</td><td><input type="number" class="set-weight" min="0" max="1000" step="0.5" inputmode="decimal" placeholder="kg" value="${safe(w)}" aria-label="Poids série ${index+1}"></td><td><input type="number" class="set-reps" min="1" max="200" step="1" inputmode="numeric" placeholder="reps" value="${safe(r)}" aria-label="Répétitions série ${index+1}"></td><td><button type="button" class="remove-set" data-remove-set aria-label="Supprimer série ${index+1}">×</button></td></tr>`}
-function reindexSetRows(block){[...block.querySelectorAll('tbody tr')].forEach((r,i)=>{r.querySelector('.series-n').textContent=String(i+1);r.querySelector('.set-weight').setAttribute('aria-label','Poids série '+(i+1));r.querySelector('.set-reps').setAttribute('aria-label','Répétitions série '+(i+1))})}
-function openWorkout(id,editId=null){const t=templateById(id);const existing=editId?db.training.find(x=>String(x.id)===String(editId)):null;if(!t&&!existing)return;const model=existing?{title:existing.type,icon:'🏋️',exercises:(existing.exercises||[]).map(e=>({id:e.id,sets:e.sets.length}))}:t;view.workoutTemplate=id;view.editingTrainingId=existing?.id??null;go('training');$('#workoutChoices').classList.add('hidden');$('#workoutEditor').classList.remove('hidden');$('#workoutHeading').textContent=model.icon+' '+model.title;$('#workoutWeekday').textContent=[model.groups,model.exercises.length+' exercices'].filter(Boolean).join(' · ');$('#workoutDate').value=existing?.date||today();$('#workoutNotes').value=existing?.notes||'';$('#workoutSubmit').textContent=existing?'✓ Modifier la séance':'✓ Enregistrer la séance';$('#workoutExercises').innerHTML=model.exercises.map(item=>{const old=existing?.exercises?.find(x=>x.id===item.id);const last=lastSets(id,item.id,existing);const rows=Array.from({length:Math.max(item.sets,old?.sets?.length??0)},(_,i)=>setRow(old?.sets?.[i],i)).join('');return `<div class="exercise" data-exercise="${item.id}"><div class="ex-header"><div class="ex-title">${item.star?'⭐ ':''}${safe(exerciseLabel(item.id))}</div><span class="ex-prescription">${item.sets} séries</span></div>${item.note?`<p class="ex-note">${safe(item.note)}</p>`:''}<p class="compare">${last?`Dernière fois : <strong>${last.sets.map(set=>fmt(set.weight)+' kg × '+fmt(set.reps,0)).join(' / ')}</strong> · ${dayShort(last.date)}`:'Première saisie : tu pourras comparer ta prochaine séance.'}</p><table class="sets-table"><thead><tr><th>Série</th><th>Poids (kg)</th><th>Répétitions</th><th></th></tr></thead><tbody>${rows}</tbody></table><div class="ex-buttons"><button type="button" class="btn outline sm" data-add-set>+ Série</button>${last?`<button type="button" class="btn secondary sm" data-reuse-last="${item.id}">↻ Copier mes dernières séries</button>`:''}</div></div>`}).join('');$('#workoutEditor').scrollIntoView({behavior:'smooth',block:'start'})}
+function appendSetRow(body,index){const table=document.createElement("table");table.innerHTML="<tbody>"+setRow({},index)+"</tbody>";body.append(table.querySelector("tr"))}
+function reindexSetRows(block){const count=block.querySelectorAll("tbody tr").length;block.querySelector(".ex-prescription").textContent=count+(count===1?" série":" séries");[...block.querySelectorAll('tbody tr')].forEach((r,i)=>{r.querySelector('.series-n').textContent=String(i+1);r.querySelector('.set-weight').setAttribute('aria-label','Poids série '+(i+1));r.querySelector('.set-reps').setAttribute('aria-label','Répétitions série '+(i+1))})}
+function workoutExerciseHtml(item,id,existing,restore){const old=restore&&existing?.exercises?.find(x=>x.id===item.id);const last=lastSets(id,item.id,existing);const rows=Array.from({length:Math.max(item.sets,old?.sets?.length??0)},(_,i)=>setRow(old?.sets?.[i],i)).join('');return `<div class="exercise" data-exercise="${safe(item.id)}"><div class="ex-header"><div class="ex-title">${item.star?'⭐ ':''}${safe(exerciseLabel(item.id))}</div><span class="ex-prescription">${item.sets} séries</span></div>${item.note?`<p class="ex-note">${safe(item.note)}</p>`:''}<p class="compare">${last?`Dernière fois : <strong>${last.sets.map(set=>fmt(set.weight)+' kg × '+fmt(set.reps,0)).join(' / ')}</strong> · ${dayShort(last.date)}`:'Première saisie : tu pourras comparer ta prochaine séance.'}</p><table class="sets-table"><thead><tr><th>Série</th><th>Poids (kg)</th><th>Répétitions</th><th></th></tr></thead><tbody>${rows}</tbody></table><div class="ex-buttons"><button type="button" class="btn outline sm" data-swap>Remplacer</button><button type="button" class="btn outline sm" data-add-set>+ Série</button>${last?`<button type="button" class="btn secondary sm" data-reuse-last="${safe(item.id)}">↻ Copier mes dernières séries</button>`:''}</div></div>`}
+function openWorkout(id,editId=null){const t=templateById(id);const existing=editId?db.training.find(x=>String(x.id)===String(editId)):null;if(!t&&!existing)return;const model=existing?{title:existing.type,icon:'🏋️',exercises:(existing.exercises||[]).map(e=>({id:e.id,sets:e.sets.length}))}:t;view.workoutTemplate=id;view.editingTrainingId=existing?.id??null;go('training');$('#workoutChoices').classList.add('hidden');$('#workoutEditor').classList.remove('hidden');$('#workoutHeading').textContent=model.icon+' '+model.title;$('#workoutWeekday').textContent=[model.groups,model.exercises.length+' exercices'].filter(Boolean).join(' · ');$('#workoutDate').value=existing?.date||today();$('#workoutNotes').value=existing?.notes||'';$('#workoutSubmit').textContent=existing?'✓ Modifier la séance':'✓ Enregistrer la séance';$('#workoutExercises').innerHTML=model.exercises.map(item=>workoutExerciseHtml(item,id,existing,true)).join('');$('#workoutEditor').scrollIntoView({behavior:'smooth',block:'start'})}
 let restStarted = null;
 let restAccumulated = 0;
 let restFrame;
@@ -342,9 +351,9 @@ document.addEventListener('click',e=>{
  if(btn.dataset.exerciseMetric){view.exerciseMetric=btn.dataset.exerciseMetric;renderTraining();return}
  if(btn.dataset.openWorkout){if(!templateById(btn.dataset.openWorkout)?.exercises.length){editTemplate(btn.dataset.openWorkout);return}openWorkout(btn.dataset.openWorkout);return}
  if(btn.dataset.editTraining){const r=db.training.find(x=>String(x.id)===String(btn.dataset.editTraining));if(r?.templateId)openWorkout(r.templateId,r.id);return}
- if(btn.hasAttribute('data-add-set')){const block=btn.closest('.exercise'),body=block.querySelector('tbody'),rows=body.querySelectorAll('tr');if(rows.length>=20){notify('Maximum 20 séries par exercice');return}body.insertAdjacentHTML('beforeend',setRow({},rows.length));return}
+ if(btn.hasAttribute('data-add-set')){const block=btn.closest('.exercise'),body=block.querySelector('tbody'),rows=body.querySelectorAll('tr');if(rows.length>=20){notify('Maximum 20 séries par exercice');return}appendSetRow(body,rows.length);reindexSetRows(block);return}
  if(btn.hasAttribute('data-remove-set')){const block=btn.closest('.exercise');btn.closest('tr').remove();reindexSetRows(block);return}
- if(btn.dataset.reuseLast){const block=btn.closest('.exercise');const existing=db.training.find(s=>s.id===view.editingTrainingId);const exRec=lastSets(view.workoutTemplate,btn.dataset.reuseLast,existing);if(!exRec)return;const body=block.querySelector('tbody');while(body.querySelectorAll('tr').length<exRec.sets.length)body.insertAdjacentHTML('beforeend',setRow({},body.querySelectorAll('tr').length));body.querySelectorAll('tr').forEach((row,i)=>{row.querySelector('.set-weight').value=exRec.sets[i]?.weight??'';row.querySelector('.set-reps').value=exRec.sets[i]?.reps??''});notify('Dernières séries recopiées');return}
+ if(btn.dataset.reuseLast){const block=btn.closest('.exercise');const existing=db.training.find(s=>s.id===view.editingTrainingId);const exRec=lastSets(view.workoutTemplate,btn.dataset.reuseLast,existing);if(!exRec)return;const body=block.querySelector('tbody');while(body.querySelectorAll('tr').length<exRec.sets.length)appendSetRow(body,body.querySelectorAll('tr').length);reindexSetRows(block);body.querySelectorAll('tr').forEach((row,i)=>{row.querySelector('.set-weight').value=exRec.sets[i]?.weight??'';row.querySelector('.set-reps').value=exRec.sets[i]?.reps??''});notify('Dernières séries recopiées');return}
  if(btn.dataset.calendar){const kind=btn.dataset.calendar,date=btn.dataset.day;if(kind==='creatine')view.calendarCreatineDate=date;else view.calendarSportDate=date;renderStats();return}
  if(btn.dataset.historyRange){view.historyRange=btn.dataset.historyRange;renderHistory();return}
  if(btn.dataset.moreTraining!==undefined){view.trainingListLimit+=20;renderTraining();return}
@@ -637,6 +646,102 @@ document.addEventListener('change',event=>{
   if(event.target.hasAttribute('data-creatine-check')) update(()=>{db.habits[today()]=checked});
   if(routineCheck) update(()=>{db.routines.find(r=>r.id===routineCheck).checks[today()]=checked});
 });
+
+const normalizeFood = text => String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim();
+const foodIndex = (typeof STING_FOODS==='undefined'?[]:STING_FOODS).map(food=>({
+  food, words:normalizeFood([food.name,food.source,...(food.aliases||[])].join(' '))
+}));
+let ingredients=[];
+let catalogEditing=null;
+const mealKeys=['kcal','protein','carbs','fat'];
+const mealForm=$('#catalogMeal');
+function catalogTotal() {
+  return mealKeys.map((_,i)=>ingredients.reduce((sum,item)=>sum+item.v[i]*item.amount/(item.grams||1),0));
+}
+function updateMealTotal() {
+  const values=catalogTotal();
+  $('#mealTotal').textContent=(ingredients.some(item=>item.approx)?'≈ ':'')+fmt(values[0],0)+' kcal · '+fmt(values[1])+' g protéines · '+fmt(values[2])+' g glucides · '+fmt(values[3])+' g lipides';
+  $('#catalogSave').disabled=!ingredients.length;
+}
+function drawIngredients(){
+  $('#mealIngredients').innerHTML=ingredients.map((f,i)=>`<div class="subcard"><strong>${safe(f.name)}</strong><div class="small muted">${safe(f.source)} · ${safe(f.portion)}</div><label class="field">${f.grams?'Quantité (g)':'Nombre de portions'}<input data-amount="${i}" type="number" step="any" min="0.001" required value="${safe(f.amount)}"></label><button type="button" class="btn outline sm" data-drop="${i}">Retirer</button></div>`).join('');
+  updateMealTotal();
+}
+function resetCatalog(){
+  ingredients=[];catalogEditing=null;mealForm.reset();mealForm.elements.date.value=view.foodDate;
+  $('#foodMatches').replaceChildren();$('#catalogCancel').hidden=true;drawIngredients();
+}
+function editCatalogMeal(record){
+  go('food');resetCatalog();catalogEditing=record.id;
+  ingredients=record.ingredients.map(item=>({...item}));
+  mealForm.elements.name.value=record.name||'';mealForm.elements.date.value=record.date;
+  $('#catalogCancel').hidden=false;drawIngredients();mealForm.scrollIntoView();
+}
+$('#catalogCancel').onclick=resetCatalog;
+$('#catalogSearch').oninput=event=>{
+  const query=normalizeFood(event.target.value),terms=query.split(' ');
+  const matches=query?foodIndex.map((item,index)=>({item,index})).filter(({item})=>terms.every(t=>item.words.includes(t))).sort((a,b)=>Number(b.item.words.startsWith(query))-Number(a.item.words.startsWith(query))).slice(0,40):[];
+  $('#foodMatches').innerHTML=matches.map(({item:{food:f},index})=>`<button class="btn outline food-match" type="button" data-pick="${index}"><strong>${safe(f.name)}</strong><small>${safe(f.source)} · ${safe(f.portion)} · ${f.approx?'≈ ':''}${fmt(f.v[0],0)} kcal</small></button>`).join('')||(query?'<p class="muted">Aucun aliment trouvé.</p>':'');
+};
+mealForm.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(button?.hasAttribute('data-pick')){
+    const f=foodIndex[Number(button.dataset.pick)].food;
+    ingredients.push({name:f.name,source:f.source,portion:f.portion,v:f.v,approx:f.approx,grams:f.grams||0,amount:f.grams||1});
+    $('#catalogSearch').value='';$('#foodMatches').replaceChildren();drawIngredients();
+  }else if(button?.hasAttribute('data-drop')){ingredients.splice(Number(button.dataset.drop),1);drawIngredients()}
+});
+mealForm.addEventListener('input',event=>{
+  if(event.target.hasAttribute('data-amount')){
+    ingredients[Number(event.target.dataset.amount)].amount=Number(event.target.value);
+    updateMealTotal();
+  }
+});
+mealForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!ingredients.length||ingredients.some(x=>!Number.isFinite(x.amount)||x.amount<=0))return;
+  const date=mealForm.elements.date.value;if(!validDate(date))return;
+  const values=catalogTotal();
+  const entry={id:catalogEditing||uuid(),date,name:mealForm.elements.name.value.trim()||ingredients.map(x=>x.name).join(' + '),qty:ingredients.map(x=>fmt(x.amount)+(x.grams?' g de ':' × ')+x.name).join(', '),ingredients:ingredients.map(x=>({...x})),...Object.fromEntries(mealKeys.map((k,i)=>[k,Number(values[i].toFixed(i?1:0))]))};
+  if(update(()=>{
+    if(catalogEditing){const i=db.food.findIndex(x=>x.id===catalogEditing);if(i<0)throw Error('Repas introuvable');db.food[i]={...db.food[i],...entry}}
+    else db.food.push(entry);
+  },'Repas enregistré ✓')){view.foodDate=date;view.foodMonth=date.slice(0,7);resetFoodForm();resetCatalog();render()}
+});
+resetCatalog();
+
+function changeWorkoutExercise(block){
+  const template=templateById(view.workoutTemplate);
+  const used=new Set($$('#workoutExercises .exercise').map(el=>el.dataset.exercise));
+  const options=alphabeticalExercises(exerciseLabels()).filter(([id])=>!used.has(id));
+  if(!options.length){notify('Tous les exercices sont déjà dans la séance');return}
+  const scope=template?'<label class="field">Appliquer à<select name="scope"><option value="session">Cette séance uniquement</option><option value="program">Cette séance et le programme</option></select></label>':'';
+  openDialog(`<h2>${block?'Remplacer l’exercice':'Ajouter un exercice'}</h2><label class="field">Exercice<select name="exercise">${options.map(([id,label])=>`<option value="${safe(id)}">${safe(label)}</option>`).join('')}</select></label><label class="field">Nombre de séries<input name="sets" type="number" min="1" max="20" required value="${block?.querySelectorAll('tbody tr').length||3}"></label>${scope}`,form=>{
+    const item={id:String(form.get('exercise')),sets:Number(form.get('sets'))};
+    if(block&&[...block.querySelectorAll('input')].some(input=>input.value!=='')&&!confirm('Remplacer cet exercice et effacer ses séries saisies ?'))return false;
+    if(form.get('scope')==='program'){
+      if(template.exercises.some(e=>e.id===item.id)){notify('Cet exercice figure déjà dans le programme');return false}
+      if(!update(()=>{
+        const i=block?template.exercises.findIndex(e=>e.id===block.dataset.exercise):-1;
+        if(i>=0)template.exercises.splice(i,1,item);else template.exercises.push(item);
+        const group=db.customExercises.find(e=>e.id===item.id)?.group||EX_MUSCLE[item.id];
+        const groups=(template.groups||'').split(/[,;/+]/).map(g=>g.trim()).filter(Boolean);
+        if(group&&!groups.includes(group))template.groups=[...groups,group].join(', ');
+      },'Programme modifié'))return false;
+    }
+    const existing=db.training.find(s=>s.id===view.editingTrainingId);
+    const html=workoutExerciseHtml(item,view.workoutTemplate,existing,false);
+    if(block)block.outerHTML=html;else $('#workoutExercises').insertAdjacentHTML('beforeend',html);
+    const count=$$('#workoutExercises .exercise').length;
+    $('#workoutWeekday').textContent=[template?.groups,count+' exercices'].filter(Boolean).join(' · ');
+    return true;
+  });
+}
+$('#addWorkoutExercise').onclick=()=>changeWorkoutExercise(null);
+$('#workoutExercises').addEventListener('click',event=>{
+  const btn=event.target.closest('[data-swap]');if(btn)changeWorkoutExercise(btn.closest('.exercise'));
+});
+
 
 // Premier affichage.
 setFormInput($('#foodForm'),'date',view.foodDate);setFormInput($('#bodyForm'),'date',today());$('#calGoal').value=db.goals.cal||'';$('#proGoal').value=db.goals.pro||'';$('#remindersEnabled').checked=!!db.reminders.enabled;$('#creatineReminderTime').value=db.reminders.creatine||'20:00';$('#foodReminderTime').value=db.reminders.food||'21:00';renderTemplateChoices();render();document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
