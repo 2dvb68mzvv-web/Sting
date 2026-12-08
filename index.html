@@ -937,6 +937,23 @@ $('#workoutExercises').addEventListener('click',event=>{
 });
 
 
+
+// STING LAB settings
+(()=>{
+const key='sting_lab_preferences_v1';
+let prefs={theme:'gold',hidden:[]};try{prefs={...prefs,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
+const themes={original:['#c7ff45','#aee13b'],gold:['#ffd54a','#e8b92e'],ocean:['#60a5fa','#3b82f6'],red:['#ff6262','#dc4040']};
+const targets={food:'Nutrition',body:'Corps',training:'Sport',stats:'Bilans',homeRoutines:'Routines sur l’accueil',homeReminderCard:'Rappels sur l’accueil',homeLastWorkout:'Dernière séance',foodGoalsProgress:'Progression nutrition',routineStats:'Bilans des routines'};
+const css=document.createElement('style');css.textContent='header{padding-top:env(safe-area-inset-top)}.lab-hidden{display:none!important}#labSettings{width:min(92vw,480px);max-height:85dvh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:18px;padding:18px}#labSettings::backdrop{background:#0009}';document.head.append(css);
+const gear=document.createElement('button');gear.type='button';gear.className='btn outline';gear.setAttribute('aria-label','Paramètres');gear.textContent='⚙';document.querySelector('header').append(gear);
+const d=document.createElement('dialog');d.id='labSettings';d.innerHTML='<div class="row"><h2>Paramètres</h2><button type="button" class="btn outline sm" data-close>Fermer</button></div><h3>Apparence</h3><select aria-label="Thème" id="labTheme"><option value="original">STING Original</option><option value="gold">Gold</option><option value="ocean">Ocean</option><option value="red">Red</option></select><h3>Personnalisation</h3><p class="hint">Masquer ne supprime aucune donnée.</p><div id="labVisibility"></div><h3>Réglages</h3><div id="labLinks" class="button-grid"></div><button type="button" class="btn outline mt12" data-reset>Réinitialiser l’apparence et la visibilité</button><h3>À propos</h3><p>STING LAB · Version expérimentale</p>';document.body.append(d);
+function apply(){const t=themes[prefs.theme]||themes.gold;document.documentElement.style.setProperty('--accent',t[0]);document.documentElement.style.setProperty('--accent2',t[1]);for(const id of Object.keys(targets)){const hidden=prefs.hidden.includes(id);if(['food','body','training','stats'].includes(id)){document.querySelectorAll('[data-page="'+id+'"]').forEach(el=>el.classList.toggle('lab-hidden',hidden));if(hidden&&document.getElementById(id)?.classList.contains('active'))go('home')}else{const el=document.getElementById(id);el?.classList.toggle('lab-hidden',hidden)}}}
+function save(){try{localStorage.setItem(key,JSON.stringify(prefs))}catch{}apply()}
+function draw(){d.querySelector('#labTheme').value=prefs.theme;const v=d.querySelector('#labVisibility');v.replaceChildren();for(const [id,name] of Object.entries(targets)){const l=document.createElement('label');l.className='check';const c=document.createElement('input');c.type='checkbox';c.checked=!prefs.hidden.includes(id);c.onchange=()=>{prefs.hidden=c.checked?prefs.hidden.filter(x=>x!==id):[...new Set([...prefs.hidden,id])];save()};l.append(c,document.createTextNode(name));v.append(l)}}
+for(const [name,page,id] of [['Objectifs','food','goalPanel'],['Notifications','stats','remindersEnabled'],['Sauvegarde / restauration','stats','exportBtn']]){const b=document.createElement('button');b.type='button';b.className='btn outline';b.textContent=name;b.onclick=()=>{d.close();go(page);const el=document.getElementById(id);if(el?.tagName==='DETAILS')el.open=true;el?.scrollIntoView({block:'center'})};d.querySelector('#labLinks').append(b)}
+gear.onclick=()=>{draw();d.showModal()};d.querySelector('[data-close]').onclick=()=>d.close();d.querySelector('#labTheme').onchange=e=>{prefs.theme=e.target.value;save()};d.querySelector('[data-reset]').onclick=()=>{prefs={theme:'gold',hidden:[]};save();draw()};apply();
+})();
+
 // Premier affichage.
 setFormInput($('#foodForm'),'date',view.foodDate);setFormInput($('#bodyForm'),'date',today());$('#calGoal').value=db.goals.cal||'';$('#proGoal').value=db.goals.pro||'';$('#remindersEnabled').checked=!!db.reminders.enabled;$('#creatineReminderTime').value=db.reminders.creatine||'20:00';$('#foodReminderTime').value=db.reminders.food||'21:00';renderTemplateChoices();render();document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 })();
