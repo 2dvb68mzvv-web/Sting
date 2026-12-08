@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0a0e0c",
-  "theme_color": "#0a0e0c",
+  "background_color": "#101010",
+  "theme_color": "#101010",
   "icons": [
     {
       "src": "sting-192.png?v=2",

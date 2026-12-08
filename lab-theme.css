@@ -1,0 +1,53 @@
+:root {
+  color-scheme: dark;
+  --bg: #101010;
+  --surface: #1b1b1b;
+  --surface2: #252525;
+  --border: #414141;
+  --ink: #f5f5f5;
+  --muted: #b4b4b4;
+  --placeholder: #959595;
+  --white: #fff;
+  --shadow: #0008;
+  --backdrop: #000a;
+  --hue: 46;
+  --accent: hsl(var(--hue) 95% 67%);
+  --accent2: hsl(var(--hue) 72% 54%);
+  --accent-soft: hsl(var(--hue) 40% 19%);
+  --accent-border: hsl(var(--hue) 44% 34%);
+  --accent-deep: hsl(var(--hue) 52% 10%);
+  --accent-ink: hsl(var(--hue) 70% 85%);
+  --accent-on: #141414;
+  --warn: var(--accent-ink);
+  --danger: var(--accent);
+}
+:root[data-theme="original"] { --hue: 89; }
+:root[data-theme="ocean"] { --hue: 213; }
+:root[data-theme="red"] { --hue: 0; }
+
+header { padding-top: env(safe-area-inset-top); }
+[hidden], .lab-hidden { display: none !important; }
+#labSettings .settings-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+#labSettings h1 { margin: 0; }
+#labSettings select { width: 100%; }
+#labSettings .visibility-group + .visibility-group { margin-top: 20px; }
+.visibility-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.visibility-switch {
+  flex: 0 0 66px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface2);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.visibility-switch[aria-checked="true"] { background: var(--accent); color: var(--accent-on); }
+.visibility-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
