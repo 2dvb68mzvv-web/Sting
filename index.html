@@ -763,6 +763,29 @@ function showFoodMatches(){
   if(matches.length>matchLimit) $('#foodMatches').insertAdjacentHTML('beforeend','<button type="button" class="btn outline" data-more-food>Voir plus</button>');
 }
 $('#catalogSearch').oninput=()=>{matchLimit=40;showFoodMatches()};
+/* STING barcode beta */
+(()=>{
+const search=$('#catalogSearch'),wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center;gap:8px';search.before(wrap);wrap.append(search);search.style.minWidth='0';search.style.flex='1';
+const scan=document.createElement('button');scan.type='button';scan.className='btn outline';scan.style.cssText='flex:0 0 44px;padding:8px;min-height:44px';scan.setAttribute('aria-label','Scanner un code-barres');scan.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M6 7v10m4-10v10m3-10v10m5-10v10"/></svg>';wrap.append(scan);
+const d=document.createElement('dialog');d.style.cssText='width:min(92vw,420px);background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:16px;padding:16px';d.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><strong>Scanner un produit</strong><button type="button" class="btn outline sm" data-close>×</button></div><video playsinline muted style="width:100%;border-radius:12px;margin:12px 0;max-height:40vh;object-fit:cover"></video><p role="status" data-status class="small muted"></p><input inputmode="numeric" placeholder="Code-barres manuel" aria-label="Code-barres manuel"><button type="button" class="btn" data-lookup>Rechercher</button><div data-credit class="small muted"></div>';document.body.append(d);
+const video=d.querySelector('video'),status=d.querySelector('[data-status]'),input=d.querySelector('input');let controls,reader,session=0,busy=false,lib;
+function stop(){controls?.stop();controls=null;video.srcObject?.getTracks().forEach(t=>t.stop());video.srcObject=null;}
+d.addEventListener('close',()=>{session++;stop();busy=false});d.querySelector('[data-close]').onclick=()=>d.close();
+async function lookup(raw){const code=String(raw).trim();if(!/^\d{8,14}$/.test(code)){status.textContent='Code-barres invalide.';return}if(busy)return;busy=true;stop();const token=session;status.textContent='Recherche du produit…';try{
+let p;const key='sting-barcode-v1:'+code;try{p=JSON.parse(localStorage.getItem(key)||'null')}catch{}
+if(!p){const res=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,brands,nutriments,nutrition_data_per', {signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error('Produit indisponible');const data=await res.json();p=data.product;if(!p)throw Error('Produit introuvable');}
+if(token!==session||!d.open)return;
+const n=p.nutriments||{},v=['energy-kcal_100g','proteins_100g','carbohydrates_100g','fat_100g'].map(k=>n[k]);if(!p.product_name||v.some(x=>x==null||x===''||!Number.isFinite(Number(x))||Number(x)<0))throw Error('Fiche nutritionnelle incomplète');
+try{localStorage.setItem(key,JSON.stringify(p))}catch{}
+const name=p.product_name+(p.brands?' ('+p.brands+')':'');const unit=p.nutrition_data_per==='100ml'?'ml':'g';
+status.textContent=name+' · '+v[0]+' kcal / 100 '+unit;
+const credit=d.querySelector('[data-credit]');credit.replaceChildren();const a=document.createElement('a');a.href='https://world.openfoodfacts.org/product/'+code;a.target='_blank';a.rel='noopener';a.textContent='Données Open Food Facts — vérifier l’étiquette';credit.append(a);
+const add=document.createElement('button');add.type='button';add.className='btn';add.textContent='Ajouter au repas';add.onclick=()=>{ingredients.push({name,source:'Open Food Facts',portion:'100 '+unit,v:v.map(Number),approx:false,grams:100,amount:100,byPiece:false});drawIngredients();d.close();};credit.append(document.createElement('br'),add);
+}catch(e){if(token===session)status.textContent='Produit introuvable ou données indisponibles. Essaie un autre code ou la saisie rapide.'}finally{if(token===session)busy=false}}
+d.querySelector('[data-lookup]').onclick=()=>lookup(input.value);
+scan.onclick=async()=>{if(d.open)return;d.showModal();const token=++session;input.value='';d.querySelector('[data-credit]').replaceChildren();status.textContent='Ouverture de la caméra…';try{lib ||= import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/+esm');const z=await lib;if(token!==session||!d.open)return;reader=new z.BrowserMultiFormatReader();const c=await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}},audio:false},video,(result,error,ctl)=>{if(result&&token===session&&d.open&&!busy){ctl.stop();input.value=result.getText();lookup(input.value)}});if(token!==session||!d.open||busy)c.stop();else{controls=c;status.textContent='Place le code-barres devant la caméra.'}}catch(e){if(token===session)status.textContent='Caméra indisponible. Tu peux saisir le code manuellement.'}};
+})();
+
 mealForm.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(button?.hasAttribute('data-more-food')){matchLimit+=40;showFoodMatches();return}
