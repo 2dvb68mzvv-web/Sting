@@ -29,7 +29,7 @@
 <section id="food" class="page" aria-labelledby="food-heading">
  <h1 id="food-heading">Nutrition<span class="accent">.</span></h1><p class="intro">Renseigne ton journal ou ajoute un repas favori.</p>
  <div class="card"><h2>Composer mon repas</h2><form id="catalogMeal">
-<label class="field">Chercher un aliment<input id="catalogSearch" type="search" autocomplete="off" placeholder="Riz, tacos, Big Mac…"></label>
+<label class="field">Chercher un aliment<input id="catalogSearch" type="search" autocomplete="off" placeholder="Nom du produit ou code-barres"></label>
 <div id="foodMatches"></div><div id="mealIngredients"></div>
 <label class="field">Nom du repas (facultatif)<input name="name" maxlength="100" placeholder="Mon déjeuner"></label>
 <label class="field">Date du repas<input type="date" name="date" required></label>
@@ -79,6 +79,7 @@
 <nav class="tab-bar" aria-label="Navigation principale"><button type="button" class="active" data-page="home" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Accueil</button><button type="button" data-page="food" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v8m3-8v8M4 7h3m-1.5 4v10M16 3c-4 3-4 9 0 11h3V3zM18 14v7"/></svg></span>Repas</button><button type="button" data-page="body" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-3 0-5 2-5 5v2l-3 4v7h16v-7l-3-4V8c0-3-2-5-5-5zM9 9h6M9 14h6"/></svg></span>Corps</button><button type="button" data-page="training" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9v6m3-9v12m3-9v6m8-6v6m3-9v12m3-9v6M8 12h8"/></svg></span>Sport</button><button type="button" data-page="stats" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V12m5 8V8m5 12V4m5 16v-9M2 21h20"/></svg></span>Bilans</button></nav>
 <div role="status" aria-live="polite" id="toast"></div>
 <script src="foods.js"></script>
+<script src="off-catalog.js"></script>
 <script>(()=>{
 'use strict';
 // STING utilise une clé de stockage propre à la bêta.
@@ -688,7 +689,7 @@ const freshPieceWeights={
 };
 const freshLabels={clementine:'clémentine',peche:'pêche',echalote:'échalote'};
 function pieceFor(food){
-  if(!food.grams)return null;
+  if(!food.grams||food.code||food.source==='Open Food Facts')return null;
   const name=normalizeFood(food.name),first=name.split(' ')[0];
   const unit=(label,g)=>({label,g});
   if(/^oeuf (dur|poche|a la coque|brouille|au plat|cru)\b/.test(name))return unit('œuf',50);
@@ -727,6 +728,11 @@ function displayedAmount(f){
   return piece?Number((f.amount/piece.g).toFixed(6)):f.amount;
 }
 mealForm.addEventListener('change',event=>{
+  if(event.target.hasAttribute('data-product-unit')){
+    ingredients[Number(event.target.dataset.productUnit)].unit=event.target.value;
+    drawIngredients();
+    return;
+  }
   if(!event.target.hasAttribute('data-piece-mode'))return;
   ingredients[Number(event.target.dataset.pieceMode)].byPiece=event.target.value==='piece';
   drawIngredients();
@@ -738,16 +744,30 @@ function catalogTotal() {
 }
 function updateMealTotal() {
   const values=catalogTotal();
-  $('#mealTotal').textContent=(ingredients.some(item=>item.approx||item.byPiece)?'≈ ':'')+fmt(values[0],0)+' kcal · '+fmt(values[1])+' g protéines · '+fmt(values[2])+' g glucides · '+fmt(values[3])+' g lipides';
-  $('#catalogSave').disabled=!ingredients.length;
+  const missingUnit=ingredients.some(item=>item.code&&!item.unit);
+  $('#mealTotal').textContent=missingUnit?'Vérifie sur l’étiquette si les valeurs sont pour 100 g ou 100 ml.':(ingredients.some(item=>item.approx||item.byPiece)?'≈ ':'')+fmt(values[0],0)+' kcal · '+fmt(values[1])+' g protéines · '+fmt(values[2])+' g glucides · '+fmt(values[3])+' g lipides';
+  $('#catalogSave').disabled=!ingredients.length||missingUnit;
+}
+function productControls(food,i){
+  if(!food.code)return '';
+  return `<label class="field">Valeurs sur l’étiquette<select data-product-unit="${i}" required>
+    <option value="" ${!food.unit?'selected':''}>Choisir 100 g ou 100 ml</option>
+    <option value="g" ${food.unit==='g'?'selected':''}>Pour 100 g</option>
+    <option value="ml" ${food.unit==='ml'?'selected':''}>Pour 100 ml</option>
+  </select></label>`;
+}
+function ingredientUnit(food){
+  if(food.unit)return food.unit;
+  if(food.source==='Open Food Facts'&&food.portion==='100 ml')return 'ml';
+  return 'g';
 }
 function drawIngredients(){
-  $('#mealIngredients').innerHTML=ingredients.map((f,i)=>`<div class="subcard"><strong>${safe(f.name)}</strong><div class="small muted">${pieceFor(f)?'':safe(f.portion)}</div>${pieceControls(f,i)}<label class="field">${f.byPiece?'Nombre de pièces':f.grams?'Quantité (g)':'Nombre de portions'}<input data-amount="${i}" type="number" step="any" min="0.001" required value="${safe(displayedAmount(f))}"></label><button type="button" class="btn outline sm" data-drop="${i}">Retirer</button></div>`).join('');
+  $('#mealIngredients').innerHTML=ingredients.map((f,i)=>`<div class="subcard"><strong>${safe(f.name)}</strong><div class="small muted">${f.code?'Open Food Facts · '+safe(f.code)+(f.portion?' · Portion indiquée : '+safe(f.portion):''):pieceFor(f)?'':safe(f.portion)}</div>${pieceControls(f,i)}${productControls(f,i)}<label class="field">${f.byPiece?'Nombre de pièces':f.code&&!f.unit?'Quantité':f.grams?'Quantité ('+safe(ingredientUnit(f))+')':'Nombre de portions'}<input data-amount="${i}" type="number" step="any" min="0.001" required value="${safe(displayedAmount(f))}"></label><button type="button" class="btn outline sm" data-drop="${i}">Retirer</button></div>`).join('');
   updateMealTotal();
 }
 function resetCatalog(){
   ingredients=[];catalogEditing=null;mealForm.reset();mealForm.elements.date.value=view.foodDate;
-  $('#foodMatches').replaceChildren();$('#catalogCancel').hidden=true;drawIngredients();
+  clearCatalogSearch();$('#catalogCancel').hidden=true;drawIngredients();
 }
 function editCatalogMeal(record){
   go('food');resetCatalog();catalogEditing=record.id;
@@ -757,43 +777,136 @@ function editCatalogMeal(record){
 }
 $('#catalogCancel').onclick=resetCatalog;
 let matchLimit=40;
+let productLimit=20, productMatches=[], searchVersion=0, searchTimer, productStatus='';
+function clearCatalogSearch(){
+  searchVersion++;
+  clearTimeout(searchTimer);
+  productMatches=[];productStatus='';
+  $('#catalogSearch').value='';
+  $('#foodMatches').replaceChildren();
+}
+function productName(product){
+  return product.brand?product.name+' ('+product.brand+')':product.name;
+}
+function addCatalogProduct(product){
+  ingredients.push({name:productName(product),source:'Open Food Facts',code:product.code,
+    portion:product.portion||'',v:product.v,unit:product.unit||'',grams:100,amount:100,byPiece:false});
+  clearCatalogSearch();
+  drawIngredients();
+}
 function showFoodMatches(){
   const query=normalizeFood($('#catalogSearch').value),matches=findDishes(query);
-  $('#foodMatches').innerHTML=matches.slice(0,matchLimit).map(({item:{food:f},index})=>`<button class="btn outline food-match" type="button" data-pick="${index}"><strong>${safe(f.name)}</strong><small>${safe(servingPreview(f))}</small></button>`).join('')||(query?'<p class="muted">Aucun aliment trouvé.</p>':'');
-  if(matches.length>matchLimit) $('#foodMatches').insertAdjacentHTML('beforeend','<button type="button" class="btn outline" data-more-food>Voir plus</button>');
+  const local=matches.slice(0,matchLimit).map(({item:{food:f},index})=>`<button class="btn outline food-match" type="button" data-pick="${index}"><strong>${safe(f.name)}</strong><small>${safe(servingPreview(f))}</small></button>`).join('');
+  const moreLocal=matches.length>matchLimit?'<button type="button" class="btn outline" data-more-food>Voir plus</button>':'';
+  const products=productMatches.slice(0,productLimit).map((product,index)=>`<button type="button" class="btn outline food-match" data-pick-product="${index}"><strong>${safe(productName(product))}</strong><small>${safe(product.code)} · ${fmt(product.v[0],0)} kcal / 100 g ou ml</small></button>`).join('');
+  const moreProducts=productMatches.length>productLimit?'<button type="button" class="btn outline" data-more-products>Voir plus de produits</button>':'';
+  const details=products?'<section aria-label="Produits Open Food Facts"><p class="small muted">Produits Open Food Facts</p>'+products+moreProducts+'</section>':'';
+  const status=productStatus?'<p class="muted small" role="status">'+safe(productStatus)+'</p>':'';
+  $('#foodMatches').innerHTML=local+moreLocal+details+status|| (query?'<p class="muted">Aucun aliment trouvé.</p>':'');
 }
-$('#catalogSearch').oninput=()=>{matchLimit=40;showFoodMatches()};
+$('#catalogSearch').oninput=()=>{
+  const raw=$('#catalogSearch').value.trim(),query=normalizeFood(raw),version=++searchVersion;
+  clearTimeout(searchTimer);
+  matchLimit=40;productLimit=20;productMatches=[];
+  productStatus=query.length>=3?'Recherche des produits…':'';
+  showFoodMatches();
+  if(query.length<3)return;
+  searchTimer=setTimeout(async()=>{
+    try {
+      if(/^\d{6,33}$/.test(raw)){
+        const result=await stingProducts.byCode(raw);
+        if(version!==searchVersion)return;
+        productMatches=result.product?[result.product]:[];
+        productStatus=result.excluded?'Valeurs nutritionnelles incohérentes dans le catalogue.':'';
+      }else{
+        const matches=await stingProducts.search(dishWords(query),dishWords);
+        if(version!==searchVersion)return;
+        productMatches=matches;
+        productStatus='';
+      }
+    }catch(error){
+      if(version!==searchVersion)return;
+      productStatus='Catalogue de produits indisponible.';
+    }
+    showFoodMatches();
+  },150);
+};
 /* STING barcode beta */
 (()=>{
 const search=$('#catalogSearch'),wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center;gap:8px';search.before(wrap);wrap.append(search);search.style.minWidth='0';search.style.flex='1';
 const scan=document.createElement('button');scan.type='button';scan.className='btn outline';scan.style.cssText='flex:0 0 44px;padding:8px;min-height:44px';scan.setAttribute('aria-label','Scanner un code-barres');scan.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M6 7v10m4-10v10m3-10v10m5-10v10"/></svg>';wrap.append(scan);
 const d=document.createElement('dialog');d.style.cssText='width:min(92vw,420px);background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:16px;padding:16px';d.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><strong>Scanner un produit</strong><button type="button" class="btn outline sm" data-close>×</button></div><video playsinline muted style="width:100%;border-radius:12px;margin:12px 0;max-height:40vh;object-fit:cover"></video><p role="status" data-status class="small muted"></p><input inputmode="numeric" placeholder="Code-barres manuel" aria-label="Code-barres manuel"><button type="button" class="btn" data-lookup>Rechercher</button><div data-credit class="small muted"></div>';document.body.append(d);
-const video=d.querySelector('video'),status=d.querySelector('[data-status]'),input=d.querySelector('input');let controls,reader,session=0,busy=false,lib;
+const video=d.querySelector('video'),status=d.querySelector('[data-status]'),input=d.querySelector('input');let controls,reader,session=0,busy=false,lookupStarted=false,lib;
 function stop(){controls?.stop();controls=null;video.srcObject?.getTracks().forEach(t=>t.stop());video.srcObject=null;}
 d.addEventListener('close',()=>{session++;stop();busy=false});d.querySelector('[data-close]').onclick=()=>d.close();
-async function lookup(raw){const code=String(raw).trim();if(!/^\d{8,14}$/.test(code)){status.textContent='Code-barres invalide.';return}if(busy)return;busy=true;stop();const token=session;status.textContent='Recherche du produit…';try{
-let p;const key='sting-barcode-v1:'+code;try{p=JSON.parse(localStorage.getItem(key)||'null')}catch{}
-if(!p){const res=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,brands,nutriments,nutrition_data_per', {signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error('Produit indisponible');const data=await res.json();p=data.product;if(!p)throw Error('Produit introuvable');}
-if(token!==session||!d.open)return;
-const n=p.nutriments||{},v=['energy-kcal_100g','proteins_100g','carbohydrates_100g','fat_100g'].map(k=>n[k]);if(!p.product_name||v.some(x=>x==null||x===''||!Number.isFinite(Number(x))||Number(x)<0))throw Error('Fiche nutritionnelle incomplète');
-try{localStorage.setItem(key,JSON.stringify(p))}catch{}
-const name=p.product_name+(p.brands?' ('+p.brands+')':'');const unit=p.nutrition_data_per==='100ml'?'ml':'g';
-status.textContent=name+' · '+v[0]+' kcal / 100 '+unit;
-const credit=d.querySelector('[data-credit]');credit.replaceChildren();const a=document.createElement('a');a.href='https://world.openfoodfacts.org/product/'+code;a.target='_blank';a.rel='noopener';a.textContent='Données Open Food Facts — vérifier l’étiquette';credit.append(a);
-const add=document.createElement('button');add.type='button';add.className='btn';add.textContent='Ajouter au repas';add.onclick=()=>{ingredients.push({name,source:'Open Food Facts',portion:'100 '+unit,v:v.map(Number),approx:false,grams:100,amount:100,byPiece:false});drawIngredients();d.close();};credit.append(document.createElement('br'),add);
-}catch(e){if(token===session)status.textContent='Produit introuvable ou données indisponibles. Essaie un autre code ou la saisie rapide.'}finally{if(token===session)busy=false}}
+async function lookup(raw){
+  const code=String(raw).trim();
+  if(!/^\d{6,33}$/.test(code)){status.textContent='Code-barres invalide.';return}
+  if(busy)return;
+  busy=true;lookupStarted=true;stop();
+  const token=session;
+  const credit=d.querySelector('[data-credit]');
+  credit.replaceChildren();
+  status.textContent='Recherche du produit…';
+  try {
+    let local;
+    try{local=await stingProducts.byCode(code)}catch{}
+    if(token!==session||!d.open)return;
+    if(local?.excluded){
+      status.textContent='Valeurs nutritionnelles incohérentes dans le catalogue. Utilise la saisie rapide avec l’étiquette.';
+      return;
+    }
+    let product=local?.product;
+    if(!product){
+      let p;
+      const key='sting-barcode-v1:'+code;
+      try{p=JSON.parse(localStorage.getItem(key)||'null')}catch{}
+      if(!p){
+        const res=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,brands,nutriments,nutrition_data_per,serving_size',{signal:AbortSignal.timeout(12000)});
+        if(!res.ok)throw Error('Produit indisponible');
+        p=(await res.json()).product;
+      }
+      if(token!==session||!d.open)return;
+      const n=p?.nutriments||{}, limits=[1000,100,100,100];
+      const values=['energy-kcal_100g','proteins_100g','carbohydrates_100g','fat_100g'].map(k=>n[k]);
+      if(!p?.product_name||values.some((x,i)=>x==null||x===''||!Number.isFinite(Number(x))||Number(x)<0||Number(x)>limits[i])){
+        status.textContent='Fiche nutritionnelle incomplète ou incohérente. Vérifie l’étiquette.';
+        return;
+      }
+      try{localStorage.setItem(key,JSON.stringify(p))}catch{}
+      product={code,name:p.product_name,brand:p.brands,v:values.map(Number),
+        portion:p.serving_size,unit:p.nutrition_data_per==='100ml'?'ml':''};
+    }
+    status.textContent=productName(product)+' · '+fmt(product.v[0],0)+' kcal / 100 '+(product.unit||'g ou ml');
+    const link=document.createElement('a');
+    link.href='https://world.openfoodfacts.org/product/'+product.code;
+    link.target='_blank';link.rel='noopener';link.textContent='Données Open Food Facts — vérifier l’étiquette';
+    const add=document.createElement('button');
+    add.type='button';add.className='btn';add.textContent='Ajouter au repas';
+    add.onclick=()=>{addCatalogProduct(product);d.close()};
+    credit.append(link,document.createElement('br'),add);
+  }catch(error){
+    if(token===session)status.textContent='Produit introuvable ou données indisponibles. Essaie un autre code ou la saisie rapide.';
+  }finally{if(token===session)busy=false}
+}
 d.querySelector('[data-lookup]').onclick=()=>lookup(input.value);
-scan.onclick=async()=>{if(d.open)return;d.showModal();const token=++session;input.value='';d.querySelector('[data-credit]').replaceChildren();status.textContent='Ouverture de la caméra…';try{lib ||= import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/+esm');const z=await lib;if(token!==session||!d.open)return;reader=new z.BrowserMultiFormatReader();const c=await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}},audio:false},video,(result,error,ctl)=>{if(result&&token===session&&d.open&&!busy){ctl.stop();input.value=result.getText();lookup(input.value)}});if(token!==session||!d.open||busy)c.stop();else{controls=c;status.textContent='Place le code-barres devant la caméra.'}}catch(e){if(token===session)status.textContent='Caméra indisponible. Tu peux saisir le code manuellement.'}};
+scan.onclick=async()=>{if(d.open)return;d.showModal();lookupStarted=false;const token=++session;input.value='';d.querySelector('[data-credit]').replaceChildren();status.textContent='Ouverture de la caméra…';try{lib ||= import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/+esm');const z=await lib;if(token!==session||!d.open||lookupStarted)return;reader=new z.BrowserMultiFormatReader();const c=await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}},audio:false},video,(result,error,ctl)=>{if(result&&token===session&&d.open&&!lookupStarted){ctl.stop();input.value=result.getText();lookup(input.value)}});if(token!==session||!d.open||lookupStarted)c.stop();else{controls=c;status.textContent='Place le code-barres devant la caméra.'}}catch(e){if(token===session&&!lookupStarted)status.textContent='Caméra indisponible. Tu peux saisir le code manuellement.'}};
 })();
 
 mealForm.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(button?.hasAttribute('data-more-food')){matchLimit+=40;showFoodMatches();return}
+  if(button?.hasAttribute('data-more-products')){productLimit+=20;showFoodMatches();return}
+  if(button?.hasAttribute('data-pick-product')){
+    const product=productMatches[Number(button.dataset.pickProduct)];
+    if(product)addCatalogProduct(product);
+    return;
+  }
   if(button?.hasAttribute('data-pick')){
     const f=foodIndex[Number(button.dataset.pick)].food;
     const piece=pieceFor(f);
     ingredients.push({byPiece:!!piece,name:f.name,source:f.source,portion:f.portion,v:f.v,approx:f.approx,grams:f.grams||0,amount:piece?.g||f.grams||1});
-    $('#catalogSearch').value='';$('#foodMatches').replaceChildren();drawIngredients();
+    clearCatalogSearch();drawIngredients();
   }else if(button?.hasAttribute('data-drop')){ingredients.splice(Number(button.dataset.drop),1);drawIngredients()}
 });
 mealForm.addEventListener('input',event=>{
@@ -805,10 +918,10 @@ mealForm.addEventListener('input',event=>{
 });
 mealForm.addEventListener('submit',event=>{
   event.preventDefault();
-  if(!ingredients.length||ingredients.some(x=>!Number.isFinite(x.amount)||x.amount<=0))return;
+  if(!ingredients.length||ingredients.some(x=>!Number.isFinite(x.amount)||x.amount<=0||(x.code&&!x.unit)))return;
   const date=mealForm.elements.date.value;if(!validDate(date))return;
   const values=catalogTotal();
-  const entry={id:catalogEditing||uuid(),date,name:mealForm.elements.name.value.trim()||ingredients.map(x=>x.name).join(' + '),qty:ingredients.map(x=>fmt(displayedAmount(x))+(x.grams&&!x.byPiece?' g de ':' × ')+x.name).join(', '),ingredients:ingredients.map(x=>({...x})),...Object.fromEntries(mealKeys.map((k,i)=>[k,Number(values[i].toFixed(i?1:0))]))};
+  const entry={id:catalogEditing||uuid(),date,name:mealForm.elements.name.value.trim()||ingredients.map(x=>x.name).join(' + '),qty:ingredients.map(x=>fmt(displayedAmount(x))+(x.grams&&!x.byPiece?' '+ingredientUnit(x)+' de ':' × ')+x.name).join(', '),ingredients:ingredients.map(x=>({...x})),...Object.fromEntries(mealKeys.map((k,i)=>[k,Number(values[i].toFixed(i?1:0))]))};
   if(update(()=>{
     if(catalogEditing){const i=db.food.findIndex(x=>x.id===catalogEditing);if(i<0)throw Error('Repas introuvable');db.food[i]={...db.food[i],...entry}}
     else db.food.push(entry);
