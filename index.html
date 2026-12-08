@@ -12,10 +12,10 @@
 <header id="labHeader"><div class="brand"><strong>STING LAB</strong><small class="sting-motto" lang="en">Float like a butterfly, sting like a bee.</small><small class="sting-translation"><em>Vole comme un papillon, pique comme une abeille.</em></small></div><button type="button" class="btn outline" id="openLabSettings" aria-label="Paramètres">⚙︎</button></header>
 <dialog id="stingDialog"></dialog><main>
 <section id="home" class="page active" aria-labelledby="home-heading">
- <div class="row"><div><div class="eyebrow" id="homeDate"></div><h1 id="home-heading">Ton évolution.</h1></div><span class="pill">LAB · TEST</span></div>
+ <div class="row"><div><div class="eyebrow" id="homeDate"></div><p id="homeGreeting" class="eyebrow accent strong" hidden></p><h1 id="home-heading">Ton évolution.</h1></div><span class="pill">LAB · TEST</span></div>
  <p class="intro">Chaque jour compte. Suis tes progrès sans pression.</p>
  <div id="homeReminderCard" class="notice slim hidden" role="status"></div>
- <div class="card quote-card"><div class="quote-kicker">✦ MENTALITÉ DU JOUR</div><blockquote id="dailyQuote">Chaque jour est une occasion de progresser.</blockquote><div class="quote-credit" id="dailyQuoteAuthor">— STING</div></div>
+ <div id="homeMindset" class="card quote-card"><div class="quote-kicker">✦ MENTALITÉ DU JOUR</div><blockquote id="dailyQuote">Chaque jour est une occasion de progresser.</blockquote><div class="quote-credit" id="dailyQuoteAuthor">— STING</div></div>
  <div class="grid-2">
   <div class="card metric-card"><div class="metric-label">Calories aujourd'hui</div><div class="metric"><span id="homeKcal">0</span> <span class="unit">kcal</span></div><div class="progress"><i id="homeKcalBar"></i></div></div>
   <div class="card metric-card"><div class="metric-label">Protéines</div><div class="metric"><span id="homeProtein">0</span> <span class="unit">g</span></div><div class="progress"><i id="homeProteinBar"></i></div></div>
@@ -79,6 +79,12 @@
   <div class="settings-heading">
     <button type="button" class="btn outline" id="backFromLabSettings" aria-label="Retour">←</button>
     <h1 id="labSettingsHeading" tabindex="-1">Paramètres<span class="accent">.</span></h1>
+  </div>
+  <div class="card">
+    <h2>Profil</h2>
+    <label class="field">Prénom
+      <input id="labFirstName" type="text" autocomplete="given-name" maxlength="50">
+    </label>
   </div>
   <div class="card">
     <h2>Apparence</h2>
@@ -964,15 +970,18 @@ $('#workoutExercises').addEventListener('click',event=>{
 // Les identifiants restent compatibles avec les préférences enregistrées.
 const labPreferencesKey = 'sting_lab_preferences_v1';
 const labThemeSelect = $('#labTheme');
+const labFirstNameInput = $('#labFirstName');
+const homeGreeting = $('#homeGreeting');
 const labTabs = {food:'Repas', body:'Corps', training:'Sport', stats:'Bilans'};
 const labSections = {
+  homeMindset:'Mentalité du jour sur l’accueil',
   homeRoutines:'Routines sur l’accueil',
   homeReminderCard:'Rappels sur l’accueil',
   homeLastWorkout:'Dernière séance sur l’accueil',
   foodGoalsProgress:'Progression dans Repas',
   routineStats:'Routines dans Bilans',
 };
-let labPreferences = {theme:'gold', hidden:[]};
+let labPreferences = {theme:'gold', hidden:[], firstName:''};
 let labPreviousPage = 'home';
 try {
   const saved = JSON.parse(localStorage.getItem(labPreferencesKey));
@@ -980,6 +989,9 @@ try {
     labPreferences.theme = saved.theme;
   }
   if (Array.isArray(saved?.hidden)) labPreferences.hidden = saved.hidden;
+  if (typeof saved?.firstName === 'string') {
+    labPreferences.firstName = saved.firstName.trim().slice(0, labFirstNameInput.maxLength);
+  }
 } catch {}
 
 function isLabPageHidden(page) {
@@ -1020,6 +1032,9 @@ for (const [heading, options] of [['Onglets', labTabs], ['Sections', labSections
 function applyLabPreferences() {
   document.documentElement.dataset.theme = labPreferences.theme;
   labThemeSelect.value = labPreferences.theme;
+  const firstName = labPreferences.firstName;
+  homeGreeting.textContent = firstName ? 'SALUT ' + firstName.toLocaleUpperCase('fr') + ',' : '';
+  homeGreeting.hidden = !firstName;
   for (const [id, toggle] of labToggles) {
     const hidden = labPreferences.hidden.includes(id);
     toggle.setAttribute('aria-checked', String(!hidden));
@@ -1052,12 +1067,17 @@ $('#backFromLabSettings').onclick = () => {
   go(isLabPageHidden(labPreviousPage) ? 'home' : labPreviousPage);
   $('#openLabSettings').focus();
 };
+labFirstNameInput.value = labPreferences.firstName;
+labFirstNameInput.addEventListener('input', () => {
+  labPreferences.firstName = labFirstNameInput.value.trim();
+  saveLabPreferences();
+});
 labThemeSelect.onchange = () => {
   labPreferences.theme = labThemeSelect.value;
   saveLabPreferences();
 };
 $('#resetLabPreferences').onclick = () => {
-  labPreferences = {theme:'gold', hidden:[]};
+  labPreferences = {...labPreferences, theme:'gold', hidden:[]};
   saveLabPreferences();
 };
 applyLabPreferences();
