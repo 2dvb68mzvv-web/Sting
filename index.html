@@ -804,33 +804,8 @@ function showFoodMatches(){
   const status=productStatus?'<p class="muted small" role="status">'+safe(productStatus)+'</p>':'';
   $('#foodMatches').innerHTML=local+moreLocal+details+status|| (query?'<p class="muted">Aucun aliment trouvé.</p>':'');
 }
-$('#catalogSearch').oninput=()=>{
-  const raw=$('#catalogSearch').value.trim(),query=normalizeFood(raw),version=++searchVersion;
-  clearTimeout(searchTimer);
-  matchLimit=40;productLimit=20;productMatches=[];
-  productStatus=query.length>=3?'Recherche des produits…':'';
-  showFoodMatches();
-  if(query.length<3)return;
-  searchTimer=setTimeout(async()=>{
-    try {
-      if(/^\d{6,33}$/.test(raw)){
-        const result=await stingProducts.byCode(raw);
-        if(version!==searchVersion)return;
-        productMatches=result.product?[result.product]:[];
-        productStatus=result.excluded?'Valeurs nutritionnelles incohérentes dans le catalogue.':'';
-      }else{
-        const matches=await stingProducts.search(dishWords(query),dishWords);
-        if(version!==searchVersion)return;
-        productMatches=matches;
-        productStatus='';
-      }
-    }catch(error){
-      if(version!==searchVersion)return;
-      productStatus='Catalogue de produits indisponible.';
-    }
-    showFoodMatches();
-  },150);
-};
+// Catalogue Open Food Facts suspendu dans la recherche manuelle pendant le nettoyage.
+$('#catalogSearch').oninput=()=>{searchVersion++;clearTimeout(searchTimer);matchLimit=40;productMatches=[];productStatus='';showFoodMatches();};
 /* STING barcode beta */
 (()=>{
 const search=$('#catalogSearch'),wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center;gap:8px';search.before(wrap);wrap.append(search);search.style.minWidth='0';search.style.flex='1';
