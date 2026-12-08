@@ -742,7 +742,7 @@ function updateMealTotal() {
   $('#catalogSave').disabled=!ingredients.length;
 }
 function drawIngredients(){
-  $('#mealIngredients').innerHTML=ingredients.map((f,i)=>`<div class="subcard"><strong>${safe(f.name)}</strong><div class="small muted">${safe(f.source)}${pieceFor(f)?'':' · '+safe(f.portion)}</div>${pieceControls(f,i)}<label class="field">${f.byPiece?'Nombre de pièces':f.grams?'Quantité (g)':'Nombre de portions'}<input data-amount="${i}" type="number" step="any" min="0.001" required value="${safe(displayedAmount(f))}"></label><button type="button" class="btn outline sm" data-drop="${i}">Retirer</button></div>`).join('');
+  $('#mealIngredients').innerHTML=ingredients.map((f,i)=>`<div class="subcard"><strong>${safe(f.name)}</strong><div class="small muted">${pieceFor(f)?'':safe(f.portion)}</div>${pieceControls(f,i)}<label class="field">${f.byPiece?'Nombre de pièces':f.grams?'Quantité (g)':'Nombre de portions'}<input data-amount="${i}" type="number" step="any" min="0.001" required value="${safe(displayedAmount(f))}"></label><button type="button" class="btn outline sm" data-drop="${i}">Retirer</button></div>`).join('');
   updateMealTotal();
 }
 function resetCatalog(){
@@ -759,7 +759,7 @@ $('#catalogCancel').onclick=resetCatalog;
 let matchLimit=40;
 function showFoodMatches(){
   const query=normalizeFood($('#catalogSearch').value),matches=findDishes(query);
-  $('#foodMatches').innerHTML=matches.slice(0,matchLimit).map(({item:{food:f},index})=>`<button class="btn outline food-match" type="button" data-pick="${index}"><strong>${safe(f.name)}</strong><small>${safe(f.source)} · ${safe(servingPreview(f))}</small></button>`).join('')||(query?'<p class="muted">Aucun aliment trouvé.</p>':'');
+  $('#foodMatches').innerHTML=matches.slice(0,matchLimit).map(({item:{food:f},index})=>`<button class="btn outline food-match" type="button" data-pick="${index}"><strong>${safe(f.name)}</strong><small>${safe(servingPreview(f))}</small></button>`).join('')||(query?'<p class="muted">Aucun aliment trouvé.</p>':'');
   if(matches.length>matchLimit) $('#foodMatches').insertAdjacentHTML('beforeend','<button type="button" class="btn outline" data-more-food>Voir plus</button>');
 }
 $('#catalogSearch').oninput=()=>{matchLimit=40;showFoodMatches()};
