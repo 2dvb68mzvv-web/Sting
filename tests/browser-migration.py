@@ -70,6 +70,10 @@ def new_page(browser, storage=None, mobile=False, offline_sw=False):
     page.on("dialog", lambda d: d.accept())
     return ctx, page, errors
 
+def pick_free(page):
+    """Répond « Mode libre » à la question posée au lancement d’une séance."""
+    if page.locator("dialog.mode-dialog[open]").count(): page.click("dialog.mode-dialog [data-mode=free]"); page.wait_for_timeout(150)
+
 def close_reports(page):
     for _ in range(3):
         if page.locator("#evoReport[open]").count():
@@ -137,6 +141,8 @@ with sync_playwright() as p:
     if page.locator("dialog.tb-screen[open]").count(): page.evaluate("document.querySelectorAll('dialog.tb-screen').forEach(d=>d.close())")
     # Séance + résumé
     page.click("[data-open-workout]"); page.wait_for_timeout(300)
+    check("Choix du mode de séance proposé", page.locator("dialog.mode-dialog[open]").count() == 1)
+    pick_free(page)
     check("Chronomètre de séance démarré", "Durée de séance" in page.inner_text("#sessionElapsed"))
     w = page.locator("#workoutExercises .set-weight"); r = page.locator("#workoutExercises .set-reps")
     w.nth(0).fill("50"); r.nth(0).fill("10")
@@ -181,6 +187,7 @@ with sync_playwright() as p:
     check("Historique affiché (2 séances muscu)", "2 séances" in page.inner_text("#workoutCount"), page.inner_text("#workoutCount"))
     # Records avec l'historique existant
     page.click("[data-open-workout=tpl1]"); page.wait_for_timeout(300)
+    pick_free(page)
     w = page.locator("#workoutExercises .set-weight"); r = page.locator("#workoutExercises .set-reps")
     w.nth(0).fill("65"); r.nth(0).fill("8")
     # 3. Séance en cours + rechargement
@@ -191,6 +198,7 @@ with sync_playwright() as p:
     page.click(".tab-bar [data-page=training]"); page.wait_for_timeout(150)
     check("Séance en cours proposée après fermeture", page.locator("#sessionDraftNotice:not([hidden]) #resumeDraft").count() == 1)
     page.click("#resumeDraft"); page.wait_for_timeout(300)
+    pick_free(page)
     check("Reprise : charge restaurée", page.locator("#workoutExercises .set-weight").nth(0).input_value() == "65")
     page.click("#workoutSubmit"); page.wait_for_timeout(400)
     rep = page.inner_text("#evoReport") if page.locator("#evoReport[open]").count() else ""

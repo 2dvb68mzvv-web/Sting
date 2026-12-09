@@ -316,7 +316,7 @@ function setRow(data={},index=0){const w=data.weight??'',r=data.reps??'';return 
 function appendSetRow(body,index){const table=document.createElement("table");table.innerHTML="<tbody>"+setRow({},index)+"</tbody>";body.append(table.querySelector("tr"))}
 function reindexSetRows(block){const count=block.querySelectorAll("tbody tr").length;block.querySelector(".ex-prescription").textContent=count+(count===1?" série":" séries");[...block.querySelectorAll('tbody tr')].forEach((r,i)=>{r.querySelector('.series-n').textContent=String(i+1);r.querySelector('.set-weight').setAttribute('aria-label','Poids série '+(i+1));r.querySelector('.set-reps').setAttribute('aria-label','Répétitions série '+(i+1))})}
 function workoutExerciseHtml(item,id,existing,restore){const old=restore&&existing?.exercises?.find(x=>x.id===item.id);const last=lastSets(id,item.id,existing);const rows=Array.from({length:Math.max(item.sets,old?.sets?.length??0)},(_,i)=>setRow(old?.sets?.[i],i)).join('');return `<div class="exercise" data-exercise="${safe(item.id)}"><div class="ex-header"><div class="ex-title"><button type="button" class="work-detail" data-work-detail="${safe(item.id)}" aria-label="Fiche de ${safe(exerciseLabel(item.id))}">${builder.thumb(item.id)||'ⓘ'}</button>${item.star?'⭐ ':''}${safe(exerciseLabel(item.id))}</div><span class="ex-prescription">${item.sets} séries</span></div>${item.note?`<p class="ex-note">${safe(item.note)}</p>`:''}<p class="compare">${last?`Dernière fois : <strong>${last.sets.map(set=>fmt(set.weight)+' kg × '+fmt(set.reps,0)).join(' / ')}</strong> · ${dayShort(last.date)}`:'Première saisie : tu pourras comparer ta prochaine séance.'}</p><table class="sets-table"><thead><tr><th>Série</th><th>Poids (kg)</th><th>Répétitions</th><th></th></tr></thead><tbody>${rows}</tbody></table><div class="ex-buttons"><button type="button" class="btn outline sm" data-swap>Remplacer</button><button type="button" class="btn outline sm" data-add-set>+ Série</button>${last?`<button type="button" class="btn secondary sm" data-reuse-last="${safe(item.id)}">↻ Copier mes dernières séries</button>`:''}</div></div>`}
-function openWorkout(id,editId=null){if(!allowWorkoutStart())return; const t=templateById(id);const existing=editId?db.training.find(x=>String(x.id)===String(editId)):null;if(!t&&!existing)return;const model=existing?{title:existing.type,icon:'🏋️',exercises:(existing.exercises||[]).map(e=>({id:e.id,sets:e.sets.length}))}:t;view.workoutTemplate=id;view.editingTrainingId=existing?.id??null;go('training');$('#workoutChoices').classList.add('hidden');$('#workoutEditor').classList.remove('hidden');$('#workoutHeading').textContent=model.icon+' '+model.title;$('#workoutWeekday').textContent=[model.groups,model.exercises.length+' exercices'].filter(Boolean).join(' · ');$('#workoutDate').value=existing?.date||today();$('#workoutNotes').value=existing?.notes||'';$('#workoutSubmit').textContent=existing?'✓ Modifier la séance':'✓ Enregistrer la séance';$('#workoutExercises').innerHTML=model.exercises.map(item=>workoutExerciseHtml(item,id,existing,true)).join('');$('#workoutEditor').scrollIntoView({behavior:'smooth',block:'start'});beginSession(existing)}
+function openWorkout(id,editId=null){if(!allowWorkoutStart())return; const t=templateById(id);const existing=editId?db.training.find(x=>String(x.id)===String(editId)):null;if(!t&&!existing)return;const model=existing?{title:existing.type,icon:'🏋️',exercises:(existing.exercises||[]).map(e=>({id:e.id,sets:e.sets.length}))}:t;view.workoutTemplate=id;view.editingTrainingId=existing?.id??null;go('training');$('#workoutChoices').classList.add('hidden');$('#workoutEditor').classList.remove('hidden');$('#workoutHeading').textContent=model.icon+' '+model.title;$('#workoutWeekday').textContent=[model.groups,model.exercises.length+' exercices'].filter(Boolean).join(' · ');$('#workoutDate').value=existing?.date||today();$('#workoutNotes').value=existing?.notes||'';$('#workoutSubmit').textContent=existing?'✓ Modifier la séance':'✓ Enregistrer la séance';$('#workoutExercises').innerHTML=model.exercises.map(item=>workoutExerciseHtml(item,id,existing,true)).join('');$('#workoutEditor').scrollIntoView({behavior:'smooth',block:'start'});beginSession(existing);setTimeout(afterOpenWorkout,0)}
 let restStarted = null;
 let restAccumulated = 0;
 let restFrame;
@@ -351,7 +351,7 @@ $('#restToggle').addEventListener('click', () => {
 });
 $('#restReset').addEventListener('click', resetRestClock);
 document.addEventListener('visibilitychange', renderRestClock);
-function closeWorkout(){sessionStart=null;resetRestClock();view.workoutTemplate=null;view.editingTrainingId=null;$('#workoutChoices').classList.remove('hidden');$('#workoutEditor').classList.add('hidden');$('#workoutForm').reset();window.scrollTo({top:0,behavior:'instant'})}
+function closeWorkout(){exitFocus();sessionStart=null;resetRestClock();view.workoutTemplate=null;view.editingTrainingId=null;$('#workoutChoices').classList.remove('hidden');$('#workoutEditor').classList.add('hidden');$('#workoutForm').reset();window.scrollTo({top:0,behavior:'instant'})}
 function saveWorkout(event){event.preventDefault();const previous=db.training.find(s=>s.id===view.editingTrainingId);const t=templateById(view.workoutTemplate);if(!t&&!previous)return;const date=$('#workoutDate').value;if(!validDate(date)){alert('Choisis une date valide.');return}const exercises=[];let error='';for(const block of $$('#workoutExercises .exercise')){const sets=[];for(const row of block.querySelectorAll('tbody tr')){const ws=row.querySelector('.set-weight').value,rs=row.querySelector('.set-reps').value;if(ws===''&&rs==='')continue;if(ws===''||rs===''){error='Chaque série enregistrée doit avoir un poids et un nombre de répétitions. Supprime ou vide une série non effectuée.';break}const w=Number(ws),r=Number(rs);if(!Number.isFinite(w)||!Number.isInteger(r)||w<0||w>1000||r<1||r>200){error='Poids ou répétitions invalides.';break}sets.push({weight:w,reps:r})}if(error)break;if(sets.length)exercises.push({id:block.dataset.exercise,sets})}if(error){alert(error);return}if(!exercises.length){alert('Renseigne au moins une série effectuée avant d’enregistrer la séance.');return}const oldId=view.editingTrainingId;const record={id:oldId||activeSessionId||uuid(),date,type:previous?.type||t.title,kind:'program',templateId:view.workoutTemplate,exercises,notes:$('#workoutNotes').value.slice(0,900),durationSeconds:sessionDuration(previous,date),createdAt:previous?previous.createdAt:Date.now()};if(update(()=>{if(oldId){const i=db.training.findIndex(x=>String(x.id)===String(oldId));if(i<0)throw Error('Séance introuvable');db.training[i]={...db.training[i],...record}}else if(!db.training.some(x=>x.id===record.id))db.training.push(record)},oldId?'Séance modifiée ✓':'Séance enregistrée ✓')){clearSessionDraft();closeWorkout();renderDraftNotice();showSessionReport(record)}}
 function renderTraining(){const sessions=workouts();$('#workoutCount').textContent=sessions.length+' séances';const visible=sessions.slice(0,view.trainingListLimit);$('#trainingList').innerHTML=visible.length?visible.map(s=>{const program=s.kind==='program';const completed=program?(s.exercises||[]).reduce((total,e)=>total+(e.sets?.length||0),0):0;const text=s.type||'Séance';const detail=program?`${s.exercises?.length||0} exercices · ${completed} séries${s.notes?' · '+s.notes:''}`:`${s.minutes?fmt(s.minutes,0)+' min · ':''}${s.notes||'Ancienne séance (V1)'}`;return `<div class="list-item"><div class="row top"><div style="flex:1;min-width:0"><button type="button" class="btn outline sm" data-session-report="${safe(s.id)}">${dayName(s.date)} · ${safe(text)} ›</button><div class="item-detail pre-wrap">${safe(detail)}</div></div><div class="actions">${program?`<button type="button" class="btn outline sm" data-edit-training="${safe(s.id)}">Modifier</button>`:''}<button type="button" class="btn secondary sm" data-delete-type="training" data-id="${safe(s.id)}" aria-label="Supprimer séance">×</button></div></div></div>`}).join('')+(sessions.length>view.trainingListLimit?'<button type="button" class="btn outline full mt12" data-more-training>Afficher 20 séances de plus</button>':''):'<div class="empty">Pas de séance enregistrée pour le moment.</div>';
  const select=$('#exerciseSelect'),old=select.value||'smith';select.innerHTML=alphabeticalExercises(exerciseLabels()).map(([id,label])=>`<option value="${id}">${safe(label)}</option>`).join('');select.value=exerciseLabel(old)!==old?old:'smith';const id=select.value,history=exerciseHistory(id),exerciseMetric=view.exerciseMetric,unit={weight:'kg',reps:'reps',volume:'kg·reps'}[exerciseMetric],pts=history.map((r,i)=>({date:r.date,label:dayShort(r.date),value:r[exerciseMetric]}));$$('[data-exercise-metric]').forEach(b=>b.classList.toggle('active',b.dataset.exerciseMetric===exerciseMetric));drawChart('#exerciseChart',pts,unit,'exerciseChartInfo',{digits:exerciseMetric==='reps'?0:1,wide:history.length>14});const first=history[0],last=history.at(-1);const personal=history.length?history.reduce((best,r)=>r.weight>best.weight?r:best,history[0]):null;$('#exerciseStats').innerHTML=[infoCell('Meilleure charge',personal?fmt(personal.weight)+' kg':'—',personal?dayShort(personal.date):''),infoCell('Dernière performance',last?`${fmt(last.weight)} kg × ${fmt(last.reps,0)}`:'—',last?dayShort(last.date):''),infoCell('Variation depuis le début',first&&last&&history.length>1?`${last.weight-first.weight>=0?'+':''}${fmt(last.weight-first.weight)} kg`:'—'),infoCell('Séances consignées',history.length)].join('')}
@@ -842,14 +842,32 @@ mealForm.addEventListener('submit',event=>{
 });
 resetCatalog();
 
+// Remplacement : profil musculaire, matériel et suggestions proches (même muscle principal, matériel varié).
+function exerciseProfile(id){return officialMuscles[id]||customMuscles(db.customExercises.find(e=>e.id===id))||{}}
+function exerciseGear(id){return movementData[id]?.gear||db.customExercises.find(e=>e.id===id)?.gear||'Matériel non renseigné'}
+function swapSuggestions(id,used){
+  const p=exerciseProfile(id),primary=Object.keys(p).filter(m=>p[m]===1);if(!primary.length)return [];
+  const ranked=Object.keys(exerciseLabels()).filter(k=>k!==id&&!used.has(k)).map(k=>{
+    const q=exerciseProfile(k),shared=primary.filter(m=>q[m]===1).length;if(!shared)return null;
+    let score=shared*3;for(const m of new Set([...Object.keys(p),...Object.keys(q)]))score-=Math.abs((p[m]||0)-(q[m]||0));
+    return {k,score,gear:exerciseGear(k)};
+  }).filter(Boolean).sort((a,b)=>b.score-a.score||exerciseLabel(a.k).localeCompare(exerciseLabel(b.k),'fr'));
+  const out=[],gears=new Set([exerciseGear(id)]);
+  for(const c of ranked)if(out.length<3&&!gears.has(c.gear)){out.push(c);gears.add(c.gear)}
+  for(const c of ranked)if(out.length<3&&!out.includes(c))out.push(c);
+  return out.map(c=>c.k);
+}
 function changeWorkoutExercise(block){
   const template=templateById(view.workoutTemplate);
   const used=new Set($$('#workoutExercises .exercise').map(el=>el.dataset.exercise));
   const options=alphabeticalExercises(exerciseLabels()).filter(([id])=>!used.has(id));
   if(!options.length){notify('Tous les exercices sont déjà dans la séance');return}
   const scope=template?'<label class="field">Appliquer à<select name="scope"><option value="session">Cette séance uniquement</option><option value="program">Cette séance et le programme</option></select></label>':'';
-  openDialog(`<h2>${block?'Remplacer l’exercice':'Ajouter un exercice'}</h2><label class="field">Exercice<select name="exercise">${options.map(([id,label])=>`<option value="${safe(id)}">${safe(label)}</option>`).join('')}</select></label><label class="field">Nombre de séries<input name="sets" type="number" min="1" max="20" required value="${block?.querySelectorAll('tbody tr').length||3}"></label>${scope}`,form=>{
-    const item={id:String(form.get('exercise')),sets:Number(form.get('sets'))};
+  const ideas=block?swapSuggestions(block.dataset.exercise,used):[];
+  const picker=ideas.length?`<p class="hint">Exercices qui travaillent le même muscle principal :</p><div class="swap-options">${ideas.map((id,i)=>`<label class="swap-option"><input type="radio" name="exercise" value="${safe(id)}" ${i?'':'checked'}>${builder.thumb(id,false,exerciseProfile(id))||''}<span><strong>${safe(exerciseLabel(id))}</strong><small>${safe(exerciseGear(id))}</small></span></label>`).join('')}</div><details class="swap-more"><summary>Choisir un autre exercice</summary><label class="field">Exercice<select name="other"><option value="">—</option>${options.map(([id,label])=>`<option value="${safe(id)}">${safe(label)}</option>`).join('')}</select></label></details>`:`<label class="field">Exercice<select name="exercise">${options.map(([id,label])=>`<option value="${safe(id)}">${safe(label)}</option>`).join('')}</select></label>`;
+  openDialog(`<h2>${block?'Remplacer l’exercice':'Ajouter un exercice'}</h2>${block?`<p class="small muted">Actuel : ${safe(exerciseLabel(block.dataset.exercise))}</p>`:''}${picker}<label class="field">Nombre de séries<input name="sets" type="number" min="1" max="20" required value="${block?.querySelectorAll('tbody tr').length||3}"></label>${scope}`,form=>{
+    const item={id:String(form.get('other')||form.get('exercise')),sets:Number(form.get('sets'))};
+    if(!exerciseLabels()[item.id]){notify('Choisis un exercice');return false}
     if(block&&[...block.querySelectorAll('input')].some(input=>input.value!=='')&&!confirm('Remplacer cet exercice et effacer ses séries saisies ?'))return false;
     if(form.get('scope')==='program'){
       if(template.exercises.some(e=>e.id===item.id)){notify('Cet exercice figure déjà dans le programme');return false}
@@ -1127,6 +1145,113 @@ document.addEventListener('click',e=>{
  const duplicate=e.target.closest('[data-duplicate-template]');if(!duplicate)return;
  const t=templateById(duplicate.dataset.duplicateTemplate);if(t)update(()=>{const copy=JSON.parse(JSON.stringify(t));copy.id=uuid();copy.title=t.title+' · Copie';db.templates.push(copy)},'Séance dupliquée');
 });
+// Mode de séance : « focus » (plein écran, une série à la fois) ou « libre » (navigation avec barre de séance).
+const sessionModes={ask:'Me demander à chaque séance',focus:'Focus (plein écran)',free:'Libre (naviguer pendant le repos)'};
+try{const saved=JSON.parse(localStorage.getItem(appPreferencesKey));if(Object.hasOwn(sessionModes,saved?.sessionMode))appPreferences.sessionMode=saved.sessionMode}catch{}
+const sessionModeCard=document.createElement('div');sessionModeCard.className='card';
+sessionModeCard.innerHTML='<h2>Séances</h2><label class="field">Mode de séance<select id="appSessionMode">'+Object.entries(sessionModes).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label><p class="hint">Focus : plein écran, une série à la fois, repos lancé automatiquement. Libre : tu navigues dans l’appli et la séance reste accessible en bas de l’écran. Tu peux changer de mode à tout moment pendant une séance.</p>';
+$('#appSettings .card').after(sessionModeCard);
+const sessionModeSelect=$('#appSessionMode');
+function syncModeSetting(){sessionModeSelect.value=appPreferences.sessionMode||'ask'}
+syncModeSetting();
+sessionModeSelect.onchange=()=>{appPreferences.sessionMode=sessionModeSelect.value;saveAppPreferences()};
+
+const modeDialog=document.createElement('dialog');modeDialog.className='mode-dialog';modeDialog.setAttribute('aria-labelledby','modeDialogTitle');document.body.append(modeDialog);
+function chooseSessionMode(){
+  modeDialog.innerHTML='<h2 id="modeDialogTitle">Comment veux-tu suivre ta séance ?</h2><div class="mode-options"><button type="button" class="mode-option" data-mode="focus"><strong>⛶ Mode focus</strong><span>Plein écran, une série à la fois, repos lancé automatiquement.</span></button><button type="button" class="mode-option" data-mode="free"><strong>↔ Mode libre</strong><span>Navigue dans l’appli pendant ton repos : la séance reste accessible en bas de l’écran.</span></button></div><label class="check mt12"><input type="checkbox" data-remember><span>Se souvenir de mon choix (modifiable dans Paramètres)</span></label>';
+  modeDialog.showModal();
+}
+modeDialog.onclick=e=>{
+  const b=e.target.closest('[data-mode]');if(!b)return;
+  if(modeDialog.querySelector('[data-remember]').checked){appPreferences.sessionMode=b.dataset.mode;saveAppPreferences();syncModeSetting()}
+  modeDialog.close();if(b.dataset.mode==='focus')enterFocus();
+};
+function afterOpenWorkout(){
+  if($('#workoutEditor').classList.contains('hidden')||view.editingTrainingId)return;
+  const mode=appPreferences.sessionMode||'ask';
+  if(mode==='focus')enterFocus();else if(mode==='ask')chooseSessionMode();
+}
+
+const focusScreen=document.createElement('dialog');focusScreen.id='focusSession';focusScreen.className='focus-screen';focusScreen.setAttribute('aria-label','Séance en mode focus');document.body.append(focusScreen);
+let focusIndex=0,focusSet=null,focusError='',wakeLock=null;
+const focusBlocks=()=>$$('#workoutExercises .exercise');
+const rowFilled=tr=>tr.querySelector('.set-weight').value!==''&&tr.querySelector('.set-reps').value!=='';
+const restMs=()=>restAccumulated+(restStarted!==null?Math.max(0,Date.now()-restStarted):0);
+const shortClock=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),p=v=>String(v).padStart(2,'0');return (h?h+':'+p(Math.floor(s%3600/60)):p(Math.floor(s/60)))+':'+p(s%60)};
+async function keepAwake(){try{if(focusScreen.open&&!wakeLock&&'wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}}catch{}}
+function startRest(){resetRestClock();restStarted=Date.now();restFrame=requestAnimationFrame(animateRestClock);renderRestClock()}
+function enterFocus(){
+  if($('#workoutEditor').classList.contains('hidden'))return;
+  const open=focusBlocks().findIndex(b=>[...b.querySelectorAll('tbody tr')].some(tr=>!rowFilled(tr)));
+  focusIndex=Math.max(0,open);focusSet=null;focusError='';
+  if(!focusScreen.open)focusScreen.showModal();
+  renderFocus();keepAwake();updateSessionBar();
+}
+function exitFocus(){if(focusScreen.open)focusScreen.close()}
+focusScreen.addEventListener('close',()=>{wakeLock?.release().catch(()=>{});wakeLock=null;updateSessionBar()});
+function renderFocus(){
+  if(!focusScreen.open)return;
+  const list=focusBlocks();
+  if(!list.length){focusScreen.innerHTML='<div class="fs-wrap"><header class="fs-top"><button type="button" class="btn outline sm" data-fs="free">↔ Mode libre</button></header><main class="fs-main"><p class="hint">Aucun exercice dans cette séance.</p></main></div>';return}
+  focusIndex=Math.min(Math.max(0,focusIndex),list.length-1);
+  const block=list[focusIndex],id=block.dataset.exercise,rows=[...block.querySelectorAll('tbody tr')];
+  const current=focusSet!==null&&focusSet<rows.length?focusSet:rows.findIndex(tr=>!rowFilled(tr));
+  const last=lastSets(view.workoutTemplate,id,db.training.find(s=>s.id===view.editingTrainingId));
+  const value=(i,key)=>{const own=rows[i].querySelector(key==='weight'?'.set-weight':'.set-reps').value;if(own!=='')return own;const before=i>0?rows[i-1].querySelector(key==='weight'?'.set-weight':'.set-reps').value:'';if(before!=='')return before;const old=last?.sets?.[i]||last?.sets?.at(-1);return old?String(old[key]):''};
+  const chips=rows.map((tr,i)=>{const done=rowFilled(tr);return `<button type="button" class="fs-chip${done?' done':''}${i===current?' current':''}" data-fs-set="${i}" aria-label="Série ${i+1}${done?' faite':''}">${done?'✓ ':''}${i+1}${done?' · '+safe(tr.querySelector('.set-weight').value)+' kg × '+safe(tr.querySelector('.set-reps').value):''}</button>`}).join('');
+  const resting=restStarted!==null,lastIndex=list.length-1;
+  const entry=current>=0?`<div class="fs-inputs"><label>Poids (kg)<input data-fs-weight type="number" inputmode="decimal" min="0" max="1000" step="0.5" value="${safe(value(current,'weight'))}"></label><label>Répétitions<input data-fs-reps type="number" inputmode="numeric" min="1" max="200" step="1" value="${safe(value(current,'reps'))}"></label></div>${focusError?`<p class="fs-error" role="alert">${safe(focusError)}</p>`:''}<button type="button" class="btn fs-big" data-fs="done">✓ Valider la série ${current+1}</button>`
+    :`<p class="fs-complete">✓ Toutes les séries de cet exercice sont faites.</p>${focusIndex<lastIndex?'<button type="button" class="btn fs-big" data-fs="next">Exercice suivant →</button>':'<button type="button" class="btn fs-big" data-fs="finish">✓ Terminer la séance</button>'}`;
+  focusScreen.innerHTML=`<div class="fs-wrap"><header class="fs-top"><button type="button" class="btn outline sm" data-fs="free">↔ Mode libre</button><span class="fs-progress">Exercice ${focusIndex+1} / ${list.length}</span><span class="fs-elapsed" data-fs-elapsed></span></header>
+  <main class="fs-main"><h1 class="fs-title">${safe(exerciseLabel(id))}</h1>${builder.thumb(id,true)||''}${block.querySelector('.ex-note')?`<p class="ex-note">${safe(block.querySelector('.ex-note').textContent)}</p>`:''}<p class="compare">${block.querySelector('.compare')?.innerHTML||''}</p>
+  <div class="fs-chips">${chips}</div>${entry}
+  <div class="fs-rest${resting?' running':''}"><span>Repos</span><strong data-fs-rest role="timer">${shortClock(restMs())}</strong><button type="button" class="btn outline sm" data-fs="rest">${resting?'Arrêter':'Lancer'}</button></div>
+  <div class="fs-tools"><button type="button" class="btn outline sm" data-fs="prev" ${focusIndex?'':'disabled'}>← Précédent</button><button type="button" class="btn outline sm" data-fs="add">+ Série</button><button type="button" class="btn outline sm" data-fs="swap">Remplacer</button><button type="button" class="btn outline sm" data-fs="next" ${focusIndex<lastIndex?'':'disabled'}>Suivant →</button></div></main>
+  <footer class="fs-foot"><button type="button" class="btn full" data-fs="finish">✓ Terminer la séance</button></footer></div>`;
+  tickFocus();
+}
+function tickFocus(){
+  if(!focusScreen.open)return;
+  const el=focusScreen.querySelector('[data-fs-elapsed]');if(el)el.textContent=sessionStart?'⏱ '+shortClock(Date.now()-sessionStart):'';
+  const rest=focusScreen.querySelector('[data-fs-rest]');if(rest)rest.textContent=shortClock(restMs());
+}
+focusScreen.onclick=e=>{
+  const chip=e.target.closest('[data-fs-set]');
+  if(chip){focusSet=Number(chip.dataset.fsSet);focusError='';renderFocus();return}
+  const b=e.target.closest('[data-fs]');if(!b)return;
+  const block=focusBlocks()[focusIndex];
+  switch(b.dataset.fs){
+    case 'free':exitFocus();requestAnimationFrame(()=>block?.scrollIntoView({block:'center'}));return;
+    case 'done':{
+      const rows=[...block.querySelectorAll('tbody tr')],i=focusSet!==null&&focusSet<rows.length?focusSet:rows.findIndex(tr=>!rowFilled(tr));if(i<0)return;
+      const w=focusScreen.querySelector('[data-fs-weight]').value,r=focusScreen.querySelector('[data-fs-reps]').value,wn=Number(w),rn=Number(r);
+      if(w===''||r===''||!Number.isFinite(wn)||wn<0||wn>1000||!Number.isInteger(rn)||rn<1||rn>200){focusError='Renseigne un poids (0 à 1000 kg) et un nombre de répétitions (1 à 200).';renderFocus();return}
+      for(const [sel,v] of [['.set-weight',w],['.set-reps',r]]){const input=rows[i].querySelector(sel);input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}))}
+      focusSet=null;focusError='';startRest();break}
+    case 'rest':if(restStarted!==null)resetRestClock();else startRest();break;
+    case 'prev':focusIndex--;focusSet=null;focusError='';focusScreen.scrollTop=0;break;
+    case 'next':focusIndex++;focusSet=null;focusError='';focusScreen.scrollTop=0;break;
+    case 'add':block.querySelector('[data-add-set]')?.click();focusSet=null;break;
+    case 'swap':changeWorkoutExercise(block);return;
+    case 'finish':exitFocus();$('#workoutForm').requestSubmit();return;
+  }
+  renderFocus();
+};
+$('#stingDialog').addEventListener('close',()=>{if(focusScreen.open)renderFocus()});
+
+const sessionBar=document.createElement('button');sessionBar.type='button';sessionBar.id='sessionBar';sessionBar.hidden=true;document.body.append(sessionBar);
+function updateSessionBar(){
+  const show=!$('#workoutEditor').classList.contains('hidden')&&!focusScreen.open&&view.page!=='training';
+  sessionBar.hidden=!show;if(!show)return;
+  const resting=restStarted!==null,detail=resting?'Repos '+shortClock(restMs()):$('#workoutHeading').textContent;
+  sessionBar.innerHTML='<span class="sb-pulse" aria-hidden="true"></span><span class="sb-text"><strong>Séance en cours</strong><small>'+safe(detail)+'</small></span><span class="sb-go">Reprendre →</span>';
+}
+sessionBar.onclick=()=>{go('training');requestAnimationFrame(()=>$('#workoutEditor').scrollIntoView({block:'start'}))};
+const focusButton=document.createElement('button');focusButton.type='button';focusButton.className='btn sm';focusButton.textContent='⛶ Focus';focusButton.setAttribute('aria-label','Passer en mode focus');focusButton.onclick=enterFocus;
+{const back=$('#workoutBack'),wrap=document.createElement('div');wrap.className='actions';back.before(wrap);wrap.append(focusButton,back)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAwake()});
+setInterval(()=>{tickFocus();updateSessionBar()},500);
+
 // Premier affichage.
 setFormInput($('#foodForm'),'date',view.foodDate);setFormInput($('#bodyForm'),'date',today());$('#calGoal').value=db.goals.cal||'';$('#proGoal').value=db.goals.pro||'';$('#remindersEnabled').checked=!!db.reminders.enabled;$('#creatineReminderTime').value=db.reminders.creatine||'20:00';$('#foodReminderTime').value=db.reminders.food||'21:00';renderTemplateChoices();render();document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 })();

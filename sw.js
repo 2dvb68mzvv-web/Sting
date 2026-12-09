@@ -4,7 +4,7 @@
 // Ce fichier ne lit ni ne modifie jamais localStorage : les données des utilisateurs
 // restent intactes lors des mises à jour.
 importScripts('./movement-data.js');
-const VERSION='2026-12-09-2';
+const VERSION='2026-12-09-3';
 const PREFIX='sting-app-';
 const CACHE=PREFIX+VERSION;
 const shell=['./index.html','./sting-theme.css','./muscle-map.css','./training-builder.css',
