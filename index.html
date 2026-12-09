@@ -102,6 +102,7 @@
         <option value="red">Rouge</option>
       </select>
     </label>
+    <div class="divider"></div><h3>Couleurs par onglet</h3><p class="hint">Garde la couleur générale ou personnalise chaque onglet indépendamment.</p><div id="labTabColors"></div><button type="button" class="btn outline sm mt12" id="resetTabColors">Utiliser la couleur générale partout</button>
   </div>
   <div class="card">
     <h2>Visibilité</h2>
@@ -277,7 +278,7 @@ function summaryValues(pts){const vals=pts.filter(p=>p.value!==null&&Number.isFi
 function numberOrDash(x,d=1){return x===null||x===undefined?'—':fmt(x,d)}
 function diffText(v,prior,unit='',digits=1){if(v===null||prior===null||!Number.isFinite(v)||!Number.isFinite(prior))return 'Comparaison indisponible (données insuffisantes le mois précédent).';const delta=v-prior;return `${delta>0?'+':delta<0?'−':''}${fmt(Math.abs(delta),digits)} ${unit} par rapport au mois précédent`}
 function infoCell(label,value,detail=''){return `<div><div class="label">${safe(label)}</div><div class="number">${safe(value)}</div>${detail?`<div class="sub">${safe(detail)}</div>`:''}</div>`}
-function go(page){if(!$('#'+page)?.classList.contains('page'))return;view.page=page;$('#labHeader').hidden=page==='labSettings';$('.tab-bar').hidden=page==='labSettings';$$('.page').forEach(x=>x.classList.toggle('active',x.id===page));$$('.tab-bar [data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'instant'});render()}
+function go(page){if(!$('#'+page)?.classList.contains('page'))return;view.page=page;applyTabColors();$('#labHeader').hidden=page==='labSettings';$('.tab-bar').hidden=page==='labSettings';$$('.page').forEach(x=>x.classList.toggle('active',x.id===page));$$('.tab-bar [data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'instant'});render()}
 function render(){renderHome();renderFood();renderBody();renderTraining();renderStats();renderReminderStatus();renderBackupStatus();renderSting();renderDraftNotice()}
 function renderHome(){const date=today(),f=foodTotal(date),w=weights(),last=w.length?w[w.length-1]:null;$('#homeDate').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});$('#homeKcal').textContent=fmt(f.kcal,0);$('#homeProtein').textContent=fmt(f.protein);$('#homeCarbs').textContent=fmt(f.carbs)+' g';$('#homeFat').textContent=fmt(f.fat)+' g';$('#homeWater').textContent=fmt(f.water,0);$('#homeWeight').textContent=last?fmt(last.weight):'—';$('#homeWeightDate').textContent=last?'Mesuré le '+dayName(last.date):'';$('#creatineHome').checked=!!db.habits[date];const q=QUOTES[quoteIndex(date)];$('#dailyQuote').textContent='« '+q.text+' »';$('#dailyQuoteAuthor').textContent='— '+q.author;$('#homeKcalBar').style.width=db.goals.cal?Math.min(100,f.kcal/n(db.goals.cal)*100)+'%':'0';$('#homeProteinBar').style.width=db.goals.pro?Math.min(100,f.protein/n(db.goals.pro)*100)+'%':'0';const t=workouts()[0];$('#homeLastWorkout').textContent=t?`${dayName(t.date)} · ${t.type||'Séance'}`:'Aucune séance enregistrée.'}
 
@@ -992,13 +993,14 @@ const labSections = {
   foodGoalsProgress:'Progression dans Repas',
   routineStats:'Routines dans Bilans',
 };
-let labPreferences = {theme:'gold', hidden:[], firstName:''};
+let labPreferences = {theme:'gold', tabColors:{}, hidden:[], firstName:''};
 let labPreviousPage = 'home';
 try {
   const saved = JSON.parse(localStorage.getItem(labPreferencesKey));
   if ([...labThemeSelect.options].some(option => option.value === saved?.theme)) {
     labPreferences.theme = saved.theme;
   }
+  if (saved?.tabColors && typeof saved.tabColors==='object') {for(const key of ['home','food','body','training','stats'])if(['gold','original','ocean','red'].includes(saved.tabColors[key]))labPreferences.tabColors[key]=saved.tabColors[key];}
   if (Array.isArray(saved?.hidden)) labPreferences.hidden = saved.hidden;
   if (typeof saved?.firstName === 'string') {
     labPreferences.firstName = saved.firstName.trim().slice(0, labFirstNameInput.maxLength);
@@ -1008,6 +1010,30 @@ try {
 function isLabPageHidden(page) {
   return Object.hasOwn(labTabs, page) && labPreferences.hidden.includes(page);
 }
+
+
+const tabColorLabels={home:'Accueil',food:'Nutrition',training:'Sport',body:'Corps',stats:'Bilans'};
+const tabColorHues={gold:46,original:89,ocean:213,red:0};
+const tabColorControls=new Map();
+function effectiveTabColor(page){return labPreferences.tabColors?.[page]||labPreferences.theme;}
+function applyTabColors(){
+ const theme=effectiveTabColor(view.page);
+ document.documentElement.dataset.theme=theme;
+ for(const [page,control] of tabColorControls){
+   control.select.value=labPreferences.tabColors?.[page]||'';
+   control.dot.style.background='hsl('+tabColorHues[effectiveTabColor(page)]+' 95% 67%)';
+ }
+}
+for(const [page,label] of Object.entries(tabColorLabels)){
+ const row=document.createElement('label');row.className='visibility-option';
+ const name=document.createElement('span');name.textContent=label;
+ const dot=document.createElement('span');dot.setAttribute('aria-hidden','true');dot.style.cssText='width:14px;height:14px;border-radius:50%;flex:none';
+ const select=document.createElement('select');select.setAttribute('aria-label','Couleur de '+label);select.style.cssText='width:auto;max-width:65%;min-height:44px';
+ select.append(new Option('Couleur générale',''),...[...labThemeSelect.options].map(o=>new Option(o.text,o.value)));
+ select.onchange=()=>{if(select.value)labPreferences.tabColors[page]=select.value;else delete labPreferences.tabColors[page];saveLabPreferences();};
+ row.append(dot,name,select);$('#labTabColors').append(row);tabColorControls.set(page,{select,dot});
+}
+$('#resetTabColors').onclick=()=>{labPreferences.tabColors={};saveLabPreferences();};
 
 const labToggles = new Map();
 for (const [heading, options] of [['Onglets', labTabs], ['Sections', labSections]]) {
@@ -1041,7 +1067,7 @@ for (const [heading, options] of [['Onglets', labTabs], ['Sections', labSections
 }
 
 function applyLabPreferences() {
-  document.documentElement.dataset.theme = labPreferences.theme;
+  applyTabColors();
   labThemeSelect.value = labPreferences.theme;
   const firstName = labPreferences.firstName;
   homeGreeting.textContent = firstName ? 'SALUT ' + firstName.toLocaleUpperCase('fr') + ',' : '';
@@ -1088,7 +1114,7 @@ labThemeSelect.onchange = () => {
   saveLabPreferences();
 };
 $('#resetLabPreferences').onclick = () => {
-  labPreferences = {...labPreferences, theme:'gold', hidden:[]};
+  labPreferences = {...labPreferences, theme:'gold', tabColors:{}, hidden:[]};
   saveLabPreferences();
 };
 applyLabPreferences();
@@ -1170,7 +1196,7 @@ function sessionMetrics(list){let sets=0,reps=0,volume=0,exercises=0,duration=0,
 function priorSessions(t){const sorted=db.training.filter(x=>x.kind==='program'&&x.id!==t.id&&(x.date<t.date||(x.date===t.date&&(Number(x.createdAt)||0)<(Number(t.createdAt)||0))));return sorted;}
 function sessionRecords(t){const previous=priorSessions(t),out=[];for(const e of t.exercises||[]){const sets=e.sets||[],old=previous.flatMap(p=>(p.exercises||[]).filter(x=>x.id===e.id));if(!sets.length||!old.length)continue;const prev=old.flatMap(x=>x.sets||[]);if(!prev.length)continue;const max=ss=>Math.max(...ss.map(x=>n(x.weight))),vol=ss=>ss.reduce((a,x)=>a+n(x.weight)*n(x.reps),0);const a=max(prev),b=max(sets),c=Math.max(...old.map(x=>vol(x.sets||[]))),d=vol(sets);if(b>a)out.push([e.id,'Charge',a,b,'kg']);if(d>c)out.push([e.id,'Volume',c,d,'kg']);const loads=[...new Set(sets.map(x=>n(x.weight)))];let best=null;for(const w of loads){const before=prev.filter(x=>n(x.weight)===w),now=sets.filter(x=>n(x.weight)===w);if(!before.length)continue;const aa=Math.max(...before.map(x=>n(x.reps))),bb=Math.max(...now.map(x=>n(x.reps)));if(bb>aa&&(!best||bb-aa>best[3]-best[2]))best=[e.id,'Répétitions à '+fmt(w)+' kg',aa,bb,'reps'];}if(best)out.push(best);}return out;}
 const reportDialog=document.createElement('dialog');reportDialog.id='evoReport';document.body.append(reportDialog);
-function openReport(html){reportDialog.innerHTML='<div class="report-inner">'+html+'<div class="report-done"><button type="button" class="btn full" data-report-done>Terminer</button></div></div>';if(!reportDialog.open)reportDialog.showModal();}
+function openReport(html){const page=html.includes('STING PERFORMANCE')?'training':'stats';const hue=tabColorHues[effectiveTabColor(page)];reportDialog.style.setProperty('--hue',hue);reportDialog.style.setProperty('--accent','hsl('+hue+' 95% 67%)');reportDialog.style.setProperty('--accent2','hsl('+hue+' 72% 54%)');reportDialog.style.setProperty('--accent-soft','hsl('+hue+' 40% 19%)');reportDialog.style.setProperty('--accent-border','hsl('+hue+' 44% 34%)');reportDialog.style.setProperty('--accent-deep','hsl('+hue+' 52% 10%)');reportDialog.style.setProperty('--accent-ink','hsl('+hue+' 70% 85%)');reportDialog.style.setProperty('--warn','var(--accent-ink)');reportDialog.style.setProperty('--danger','var(--accent)');reportDialog.innerHTML='<div class="report-inner">'+html+'<div class="report-done"><button type="button" class="btn full" data-report-done>Terminer</button></div></div>';if(!reportDialog.open)reportDialog.showModal();}
 reportDialog.addEventListener('click',e=>{if(e.target.closest('[data-report-done]'))reportDialog.close();const b=e.target.closest('[data-week-end]');if(b)showWeekly(b.dataset.weekEnd);const p=e.target.closest('[data-region]');if(p){const detail=reportDialog.querySelector('[data-muscle-report-detail]');if(detail)detail.textContent=muscleNames[p.dataset.region]+' · '+(p.dataset.total||'0')+' séries pondérées';}});
 function reportMap(list,end,days){const rows=muscleTotals(list,db.customExercises,end,days);const host=document.createElement('div');host.className='map-figures';host.innerHTML=muscleFigures;host.querySelectorAll('[data-region]').forEach(p=>{const total=rows[p.dataset.region]?.total||0;p.style.setProperty('--tone','var(--level'+muscleLevel(total)+')');p.dataset.total=fmt(total,2);});const top=Object.entries(rows).filter(([,v])=>v.total>0).sort((a,b)=>b[1].total-a[1].total);return '<div id="muscleMapReport" class="card" style="--level0:#656565;--level1:color-mix(in srgb,#656565,var(--accent) 25%);--level2:color-mix(in srgb,#656565,var(--accent) 45%);--level3:color-mix(in srgb,#656565,var(--accent) 65%);--level4:color-mix(in srgb,#656565,var(--accent) 85%);--level5:var(--accent)"><h2>Muscles sollicités</h2>'+host.outerHTML+'<p class="small muted" data-muscle-report-detail>Sélectionne un muscle.</p>'+top.slice(0,5).map(([k,v])=>'<div class="row"><span>'+muscleNames[k]+'</span><strong>'+fmt(v.total,2)+'</strong></div>').join('')+'<p class="hint">Séries pondérées estimées.</p></div>';}
 function metricBlock(m,count){return '<div class="summary-cells">'+infoCell('Séances',count)+infoCell('Durée',m.known?durationLabel(m.duration)+(m.known<count?' (partielle)':''):'—')+infoCell('Exercices',m.exercises)+infoCell('Séries',m.sets)+infoCell('Répétitions',m.reps)+infoCell('Tonnage',fmt(m.volume,0)+' kg')+'</div>'}
