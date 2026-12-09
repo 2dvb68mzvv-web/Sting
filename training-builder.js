@@ -1,11 +1,39 @@
 'use strict';
+// Dégradés et halo partagés par les silhouettes du créateur (rouge fixe, indépendant du thème).
+const builderArt='<svg id="tb-art" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden"><defs>'+
+ '<linearGradient id="tb-skin" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#3a414c"/><stop offset="1" stop-color="#1d222a"/></linearGradient>'+
+ '<linearGradient id="tb-rest" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#6b727d"/><stop offset=".55" stop-color="#4c525c"/><stop offset="1" stop-color="#353a42"/></linearGradient>'+
+ [['1','#f0b3b5','#c77b80'],['2','#f29296','#c9575e'],['3','#f66d73','#cc3640'],['4','#fb4a53','#d0222d'],['5','#ff3b45','#c8101c']].map(([l,a,b])=>'<linearGradient id="tb-red'+l+'" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>').join('')+
+ '<filter id="tb-glow" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/><feFlood flood-color="#ff1f2d" flood-opacity=".55"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+ '</defs></svg>';
+const bodySide={};
 function trainingBuilder(c){
+ if(!document.getElementById('tb-art')){
+  document.body.insertAdjacentHTML('beforeend',builderArt);
+  // Silhouettes de référence pour les vignettes : chaque muscle prend sa couleur via une variable CSS.
+  const tpl=document.createElement('template'),art=document.getElementById('tb-art'),defs=art.querySelector('defs');tpl.innerHTML=muscleFigures;
+  tpl.content.querySelectorAll('svg').forEach((svg,i)=>{
+   const sym=document.createElementNS('http://www.w3.org/2000/svg','symbol');sym.id='tb-body-'+(i?'back':'front');sym.setAttribute('viewBox',svg.getAttribute('viewBox'));
+   svg.querySelectorAll('[id]').forEach(n=>n.id='tbsym-'+n.id);
+   svg.querySelectorAll('[clip-path]').forEach(n=>n.setAttribute('clip-path',n.getAttribute('clip-path').replace('#','#tbsym-')));
+   svg.querySelectorAll('.anatomy-outline').forEach(n=>{n.removeAttribute('class');n.setAttribute('style','fill:url(#tb-skin);stroke:#6d7684;stroke-width:5')});
+   svg.querySelectorAll('.anatomy-neutral').forEach(n=>{n.removeAttribute('class');n.setAttribute('style','fill:#3b414b;stroke:#14181e;stroke-width:2')});
+   svg.querySelectorAll('[data-region]').forEach(n=>{const r=n.dataset.region;bodySide[r]=bodySide[r]===undefined||bodySide[r]===i?i:2;n.removeAttribute('data-region');n.setAttribute('style','fill:var(--r-'+r+',url(#tb-rest));stroke:var(--s-'+r+',#14181e);stroke-width:2.4;stroke-linejoin:round')});
+   sym.append(...svg.childNodes);defs.append(sym);
+  });
+ }
  const {safe}=c,groups=['Pectoraux','Dos','Épaules','Biceps','Triceps','Jambes','Abdos'];
  const zones={Pectoraux:['upper','pec'],Dos:['trap','lat','mid','lumbar'],Épaules:['ant','side','rear'],Biceps:['bi'],Triceps:['tri'],Jambes:['quad','ham','add','glute','calf'],Abdos:['abs','obl']};
  const title=g=>g==='Abdos'?'Abdominaux':g;
  const button=(act,txt,attr='')=>`<button type="button" class="btn outline sm" data-act="${act}" ${attr}>${txt}</button>`;
  const searchText=s=>s.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- const image=(id,large=false)=>movementData[id]?.art!=='-'&&Object.hasOwn(movementData,id)?`<span class="${large?'motion-full':'motion-mini'}"><img loading="lazy" decoding="async" src="movements/${encodeURIComponent(id)}.svg" alt="${large?'Démonstration du mouvement':''}"></span>`:'';
+ const image=(id,large=false,muscles=null)=>movementData[id]?.art!=='-'&&Object.hasOwn(movementData,id)?`<span class="${large?'motion-full':'motion-mini'}"><img loading="lazy" decoding="async" src="movements/${encodeURIComponent(id)}.svg?v=2" alt="${large?'Démonstration du mouvement':''}">${muscles?body(muscles):''}</span>`:muscles&&Object.keys(muscles).length?`<span class="motion-mini motion-only">${body(muscles)}</span>`:'';
+ // Mini-silhouette : muscles principaux en rouge vif, secondaires en rouge clair, face ou dos selon la zone travaillée.
+ function body(profile){
+  const weight=[0,0];for(const [m,w] of Object.entries(profile)){const side=bodySide[m];if(side===0||side===1)weight[side]+=w}
+  const back=weight[1]>weight[0],vars=Object.entries(profile).map(([m,w])=>{const level=Math.max(1,Math.min(5,Math.ceil(w*5)));return '--r-'+m+':url(#tb-red'+level+');--s-'+m+':#4a0b10'}).join(';');
+  return `<svg class="motion-body" viewBox="0 0 680 1325" aria-hidden="true" focusable="false"><use href="#tb-body-${back?'back':'front'}" style="${vars}"/></svg>`;
+ }
  function diagram(host,score,kind,side){
   host.innerHTML=muscleFigures;
   if(side){const figures=host.querySelectorAll('figure');figures[side==='front'?1:0]?.remove()}
@@ -14,7 +42,7 @@ function trainingBuilder(c){
   host.querySelectorAll('[clip-path]').forEach(p=>p.setAttribute('clip-path',p.getAttribute('clip-path').replace('#','#'+prefix)));
   for(const p of host.querySelectorAll('[data-region]')){
    const v=score[p.dataset.region]||0,level=kind==='sets'?muscleLevel(v):Math.ceil(v*5);
-   p.style.fill=level?'hsl(var(--hue) '+(42+level*10)+'% '+(89-level*8)+'%)':'#505050';
+   p.dataset.level=Math.max(0,Math.min(5,level||0));
    p.style.cursor='inherit';
   }
  }
@@ -46,7 +74,7 @@ function trainingBuilder(c){
    const entries=Object.entries(names).filter(([k,n])=>scopeGroups.includes(group(k))&&(filter==='Tous'||filter===group(k))&&(equipment==='Tous'||gear(k)===equipment)&&searchText(n).includes(fold)).sort((a,b)=>a[1].localeCompare(b[1],'fr',{sensitivity:'base'}));
    dialog.querySelector('[data-list]').innerHTML=entries.map(([k,n])=>{
     const checked=!!selected(k),primary=Object.keys(profile(k)).filter(m=>profile(k)[m]===1).map(m=>muscleNames[m]).join(', ');
-    return `<div class="tb-row"><button type="button" class="tb-info" data-detail="${safe(k)}">${image(k)}<span><strong>${safe(n)}</strong><small>${safe(gear(k))} · ${safe(primary||group(k))}</small></span></button>${button('pick',checked?'✓':'+',`data-key="${safe(k)}" aria-label="${checked?'Retirer':'Ajouter'} ${safe(n)}" aria-pressed="${checked}"`)}</div>`;
+    return `<div class="tb-row"><button type="button" class="tb-info" data-detail="${safe(k)}">${image(k,false,profile(k))}<span><strong>${safe(n)}</strong><small>${safe(gear(k))} · ${safe(primary||group(k))}</small></span></button>${button('pick',checked?'✓':'+',`data-key="${safe(k)}" aria-label="${checked?'Retirer':'Ajouter'} ${safe(n)}" aria-pressed="${checked}"`)}</div>`;
    }).join('')||'<p class="hint">Aucun exercice pour cette recherche.</p>';
    const b=dialog.querySelector('[data-act=next]');b.textContent='Configurer · '+items.length+' exercice'+(items.length>1?'s':'');b.disabled=!items.length;
   }
@@ -68,7 +96,7 @@ function trainingBuilder(c){
      button('custom','Créer mon exercice')+'<div data-list></div>';foot=button('next','Configurer');
    }else{
     html='<label class="field">Nom de la séance<input data-name required maxlength="80" placeholder="Push, Pull, Jambes…" value="'+safe(name)+'"></label>'+button('library','Ajouter des exercices')+'<details><summary>Séries pour tous</summary><label class="field">Nombre de séries<input data-allsets type="number" value="3" min="1" max="20"></label>'+button('apply','Appliquer')+'</details>'+
-    items.map((x,i)=>`<article data-item="${safe(x.id)}" class="card"><button type="button" class="tb-info" data-detail="${safe(x.id)}">${image(x.id)}<strong>${safe(label(x.id))}</strong></button><div class="tb-sets">${button('less','−','aria-label="Une série de moins"')}<label>Séries<input data-field="sets" type="number" min="1" max="20" required value="${safe(x.sets)}"></label>${button('more','+','aria-label="Une série de plus"')}</div><div class="form-row"><label class="field">Répétitions<input maxlength="40" data-field="reps" value="${safe(x.reps||'')}"></label><label class="field">Note<input maxlength="250" data-field="note" value="${safe(x.note||'')}"></label></div><div class="actions">${button('drag','↕','aria-label="Glisser pour déplacer"')}${button('up','↑','aria-label="Monter" '+(i?'':'disabled'))}${button('down','↓','aria-label="Descendre" '+(i===items.length-1?'disabled':''))}${button('remove','Retirer')}</div></article>`).join('')+
+    items.map((x,i)=>`<article data-item="${safe(x.id)}" class="card"><button type="button" class="tb-info" data-detail="${safe(x.id)}">${image(x.id,false,profile(x.id))}<strong>${safe(label(x.id))}</strong></button><div class="tb-sets">${button('less','−','aria-label="Une série de moins"')}<label>Séries<input data-field="sets" type="number" min="1" max="20" required value="${safe(x.sets)}"></label>${button('more','+','aria-label="Une série de plus"')}</div><div class="form-row"><label class="field">Répétitions<input maxlength="40" data-field="reps" value="${safe(x.reps||'')}"></label><label class="field">Note<input maxlength="250" data-field="note" value="${safe(x.note||'')}"></label></div><div class="actions">${button('drag','↕','aria-label="Glisser pour déplacer"')}${button('up','↑','aria-label="Monter" '+(i?'':'disabled'))}${button('down','↓','aria-label="Descendre" '+(i===items.length-1?'disabled':''))}${button('remove','Retirer')}</div></article>`).join('')+
     '<section class="card"><h3>Sollicitation prévue</h3><div class="map-figures tb-map" data-preview></div><p class="hint">Séries pondérées prévues</p><p class="small" data-score></p></section>';
     foot='<small data-summary></small>'+button('save','Enregistrer ma séance',items.length?'':'disabled');
    }

@@ -3,8 +3,34 @@
 #evoReport:modal{position:fixed;inset:0;width:100%;height:100dvh;padding:0 var(--screen-right) 0 var(--screen-left)}#evoReport .report-inner{padding-top:var(--screen-top)}#evoReport .report-done{padding-bottom:var(--screen-bottom)}
 dialog.tb-screen:modal{position:fixed;inset:0;width:100%;height:100dvh;max-height:none;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 .tb-wrap{margin:auto;max-width:760px;min-height:100%;display:flex;flex-direction:column;padding-inline:var(--screen-left) var(--screen-right)}.tb-head{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;padding:var(--screen-top) 0 10px;background:var(--bg);color:var(--muted);font-size:.85rem}.tb-screen .tb-head button{min-width:44px;min-height:44px}.tb-screen button,.work-detail{min-height:44px}.tb-content{flex:1}.tb-foot{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:10px 0 var(--screen-bottom);border-top:1px solid var(--border)}.tb-foot small{display:block;color:var(--muted);margin-bottom:6px}.tb-foot button{width:100%;background:var(--accent);color:var(--accent-on)}
-.tb-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;margin-bottom:12px}.tb-groups button{padding:8px;background:var(--surface);display:grid;align-content:center;justify-items:center}.tb-groups figure{margin:0}.tb-groups figcaption{display:none}.tb-groups svg{width:60px;height:100px;display:block}.tb-groups [data-region]{pointer-events:none}
 .tb-screen [aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.tb-row{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--border)}.tb-row>[data-act]{min-width:44px}.tb-info,.work-detail{background:transparent;color:inherit;border:none;text-align:left}.tb-info{display:flex;gap:10px;align-items:center;padding:0;flex:1;min-width:0}.tb-info small{display:block;color:var(--muted);margin-top:4px}.tb-content h1{overflow-wrap:anywhere}
-.motion-mini{display:inline-flex;align-items:center;flex:none;width:60px;height:60px;overflow:hidden;border-radius:9px;background:#202020}.motion-mini img{height:60px;width:auto;max-width:none;display:block}.motion-full{display:block;overflow:hidden;border-radius:15px;background:#202020}.motion-full img{display:block;width:100%;height:auto;max-height:350px}.work-detail{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:44px;margin-right:8px}.work-detail .motion-mini{width:42px;height:42px}.work-detail img{height:42px}
+.motion-mini{display:inline-flex;align-items:center;flex:none;width:60px;height:60px;overflow:hidden;border-radius:9px;background:#0b1221}.motion-mini img{height:60px;width:auto;max-width:none;display:block}.motion-full{display:block;overflow:hidden;border-radius:15px;background:#0b1221;border:1px solid #1e2a40}.motion-full img{display:block;width:100%;height:auto;max-height:350px}.work-detail{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:44px;margin-right:8px}.work-detail .motion-mini{width:42px;height:42px}.work-detail img{height:42px}
 .tb-map figure{width:47%;min-width:0}.tb-map svg{width:100%}.tb-map path[data-region]{pointer-events:none}.tb-sets{display:flex;align-items:end;gap:8px;margin:12px 0}.tb-sets input{display:block;width:65px}.tb-content details{margin:12px 0}.tb-content [data-act=drag]{touch-action:none;cursor:grab}.tb-content .form-row>*{min-width:0}.tb-screen select{width:100%}
 @media(prefers-reduced-motion:reduce){.page.active,.tb-screen *{animation:none!important;scroll-behavior:auto!important}}
+/* Illustrations anatomiques du créateur de séances : fond bleu nuit, silhouette grise, muscle ciblé en rouge fixe. */
+.tb-screen{--tb-night:radial-gradient(120% 85% at 50% 30%,#18233a 0%,#0c1322 55%,#060a13 100%);--tb-red:#ff3b45}
+.tb-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tb-screen .tb-groups button{position:relative;display:grid;justify-items:center;gap:8px;padding:14px 8px 12px;border:1px solid #1e2a40;border-radius:18px;background:var(--tb-night);color:#e9edf3;box-shadow:inset 0 1px 0 #ffffff0d,0 6px 18px #0007;overflow:hidden}
+.tb-screen .tb-groups button::after{content:"";position:absolute;left:18%;right:18%;bottom:34px;height:10px;border-radius:50%;background:#000;opacity:.55;filter:blur(6px);pointer-events:none}
+.tb-screen .tb-groups button[aria-pressed=true]{background:var(--tb-night);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 6px 18px #0007;color:#fff}
+.tb-screen .tb-groups button strong{position:relative;z-index:1;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
+.tb-groups figure{margin:0;position:relative;z-index:1}.tb-groups figcaption{display:none}
+.tb-groups svg{width:auto;height:178px;display:block;overflow:visible}
+.tb-groups [data-region]{pointer-events:none}
+.tb-screen .tb-map{background:var(--tb-night);border-color:#1e2a40;padding:1rem .4rem .6rem}
+.tb-screen .tb-map figcaption{color:#8d98ab;margin-top:.35rem}
+.tb-screen .tb-map svg{overflow:visible}
+.tb-screen .anatomy-outline{fill:url(#tb-skin);stroke:#6d7684;stroke-width:3.5}
+.tb-screen .anatomy-neutral{fill:#3b414b;stroke:#14181e;stroke-width:1.4}
+.tb-screen [data-region]{fill:url(#tb-rest);stroke:#14181e;stroke-width:1.8;stroke-linejoin:round}
+.tb-screen [data-region][data-level="1"]{fill:url(#tb-red1)}
+.tb-screen [data-region][data-level="2"]{fill:url(#tb-red2)}
+.tb-screen [data-region][data-level="3"]{fill:url(#tb-red3);stroke:#4a0b10}
+.tb-screen [data-region][data-level="4"]{fill:url(#tb-red4);stroke:#4a0b10;filter:url(#tb-glow)}
+.tb-screen [data-region][data-level="5"]{fill:url(#tb-red5);stroke:#4a0b10;filter:url(#tb-glow)}
+
+/* Vignettes d'exercice : pose + mini-silhouette avec le muscle travaillé en rouge. */
+.tb-screen .tb-info .motion-mini:has(.motion-body){width:92px;border:1px solid #1e2a40;background:radial-gradient(120% 100% at 35% 40%,#17223a,#0b1221 60%,#060a13)}
+.tb-screen .tb-info .motion-mini:has(.motion-body) img{flex:none;width:60px;height:60px;object-fit:cover;object-position:left center}
+.motion-body{flex:none;width:28px;height:56px;margin-left:2px}
+.tb-screen .tb-info .motion-only{justify-content:center}.tb-screen .tb-info .motion-only .motion-body{margin:0}

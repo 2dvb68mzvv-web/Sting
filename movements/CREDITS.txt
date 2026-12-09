@@ -1,4 +1,4 @@
-Démonstrations par Everkinetic et Bryl Lim (Workout Guide). Sources sous licence CC BY-SA 4.0, adaptations STING sous la même licence. Recadrage, inversion de contraste des planches Everkinetic et présentation des poses côte à côte.
+Démonstrations par Everkinetic et Bryl Lim (Workout Guide). Sources sous licence CC BY-SA 4.0, adaptations STING sous la même licence. Recadrage, recoloration (fond bleu nuit, silhouette grise, traits clairs) et présentation des poses côte à côte.
 https://creativecommons.org/licenses/by-sa/4.0/
 
 abduction_de_hanches_a_la_machine — everkinetic/data — https://github.com/everkinetic/data/blob/main/dist/svg/0156-relaxation.svg
