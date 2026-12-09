@@ -67,3 +67,14 @@ dialog.focus-screen:modal{position:fixed;inset:0;width:100%;height:100dvh;max-wi
 .sb-text{flex:1;min-width:0}.sb-text strong{display:block;font-size:14px}.sb-text small{display:block;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sb-go{color:var(--accent);font-weight:800;font-size:13px;white-space:nowrap}
 @keyframes sbPulse{50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.sb-pulse{animation:none}}
+
+/* Mode focus : choix libre de l'exercice. */
+.fs-exlist{position:sticky;top:calc(var(--screen-top) + 54px);z-index:2;display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 calc(-1 * var(--screen-right)) 4px calc(-1 * var(--screen-left));padding-inline:var(--screen-left) var(--screen-right);background:var(--bg);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.fs-exlist::-webkit-scrollbar{display:none}
+.fs-ex{flex:none;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;width:150px;min-height:54px;padding:8px 10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--ink);text-align:left;scroll-snap-align:center}
+.fs-ex-n{grid-row:span 2;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--surface2);font-size:12px;font-weight:850}
+.fs-ex-name{font-size:12px;font-weight:750;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-ex small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fs-ex.partial .fs-ex-n{background:var(--accent-soft);color:var(--accent-ink)}
+.fs-ex.done{opacity:.7}.fs-ex.done .fs-ex-n{background:var(--accent);color:var(--accent-on)}
+.fs-ex.current{border-color:var(--accent);background:var(--accent-soft);opacity:1}

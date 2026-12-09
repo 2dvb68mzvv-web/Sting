@@ -1200,15 +1200,19 @@ function renderFocus(){
   const value=(i,key)=>{const own=rows[i].querySelector(key==='weight'?'.set-weight':'.set-reps').value;if(own!=='')return own;const before=i>0?rows[i-1].querySelector(key==='weight'?'.set-weight':'.set-reps').value:'';if(before!=='')return before;const old=last?.sets?.[i]||last?.sets?.at(-1);return old?String(old[key]):''};
   const chips=rows.map((tr,i)=>{const done=rowFilled(tr);return `<button type="button" class="fs-chip${done?' done':''}${i===current?' current':''}" data-fs-set="${i}" aria-label="Série ${i+1}${done?' faite':''}">${done?'✓ ':''}${i+1}${done?' · '+safe(tr.querySelector('.set-weight').value)+' kg × '+safe(tr.querySelector('.set-reps').value):''}</button>`}).join('');
   const resting=restStarted!==null,lastIndex=list.length-1;
+  const progress=b=>{const r=[...b.querySelectorAll('tbody tr')];return [r.filter(rowFilled).length,r.length]};
+  const nextOpen=list.map((b,i)=>i).filter(i=>i!==focusIndex).sort((a,b)=>((a-focusIndex+list.length)%list.length)-((b-focusIndex+list.length)%list.length)).find(i=>{const [d,t]=progress(list[i]);return d<t});
+  const strip=list.map((b,i)=>{const [d,t]=progress(b),state=t&&d===t?' done':d?' partial':'';return `<button type="button" class="fs-ex${state}${i===focusIndex?' current':''}" data-fs-ex="${i}" aria-current="${i===focusIndex}" aria-label="${safe(exerciseLabel(b.dataset.exercise))}, ${d} séries sur ${t}"><span class="fs-ex-n">${t&&d===t?'✓':i+1}</span><span class="fs-ex-name">${safe(exerciseLabel(b.dataset.exercise))}</span><small>${d}/${t}</small></button>`}).join('');
   const entry=current>=0?`<div class="fs-inputs"><label>Poids (kg)<input data-fs-weight type="number" inputmode="decimal" min="0" max="1000" step="0.5" value="${safe(value(current,'weight'))}"></label><label>Répétitions<input data-fs-reps type="number" inputmode="numeric" min="1" max="200" step="1" value="${safe(value(current,'reps'))}"></label></div>${focusError?`<p class="fs-error" role="alert">${safe(focusError)}</p>`:''}<button type="button" class="btn fs-big" data-fs="done">✓ Valider la série ${current+1}</button>`
-    :`<p class="fs-complete">✓ Toutes les séries de cet exercice sont faites.</p>${focusIndex<lastIndex?'<button type="button" class="btn fs-big" data-fs="next">Exercice suivant →</button>':'<button type="button" class="btn fs-big" data-fs="finish">✓ Terminer la séance</button>'}`;
-  focusScreen.innerHTML=`<div class="fs-wrap"><header class="fs-top"><button type="button" class="btn outline sm" data-fs="free">↔ Mode libre</button><span class="fs-progress">Exercice ${focusIndex+1} / ${list.length}</span><span class="fs-elapsed" data-fs-elapsed></span></header>
+    :`<p class="fs-complete">✓ Toutes les séries de cet exercice sont faites.</p>${nextOpen!==undefined?`<button type="button" class="btn fs-big" data-fs="goto" data-to="${nextOpen}">Exercice suivant : ${safe(exerciseLabel(list[nextOpen].dataset.exercise))} →</button>`:'<button type="button" class="btn fs-big" data-fs="finish">✓ Terminer la séance</button>'}`;
+  focusScreen.innerHTML=`<div class="fs-wrap"><header class="fs-top"><button type="button" class="btn outline sm" data-fs="free">↔ Mode libre</button><span class="fs-progress">Exercice ${focusIndex+1} / ${list.length}</span><span class="fs-elapsed" data-fs-elapsed></span></header><nav class="fs-exlist" aria-label="Exercices de la séance">${strip}</nav>
   <main class="fs-main"><h1 class="fs-title">${safe(exerciseLabel(id))}</h1>${builder.thumb(id,true)||''}${block.querySelector('.ex-note')?`<p class="ex-note">${safe(block.querySelector('.ex-note').textContent)}</p>`:''}<p class="compare">${block.querySelector('.compare')?.innerHTML||''}</p>
   <div class="fs-chips">${chips}</div>${entry}
   <div class="fs-rest${resting?' running':''}"><span>Repos</span><strong data-fs-rest role="timer">${shortClock(restMs())}</strong><button type="button" class="btn outline sm" data-fs="rest">${resting?'Arrêter':'Lancer'}</button></div>
   <div class="fs-tools"><button type="button" class="btn outline sm" data-fs="prev" ${focusIndex?'':'disabled'}>← Précédent</button><button type="button" class="btn outline sm" data-fs="add">+ Série</button><button type="button" class="btn outline sm" data-fs="swap">Remplacer</button><button type="button" class="btn outline sm" data-fs="next" ${focusIndex<lastIndex?'':'disabled'}>Suivant →</button></div></main>
   <footer class="fs-foot"><button type="button" class="btn full" data-fs="finish">✓ Terminer la séance</button></footer></div>`;
   tickFocus();
+  focusScreen.querySelector('.fs-ex.current')?.scrollIntoView({block:'nearest',inline:'center'});
 }
 function tickFocus(){
   if(!focusScreen.open)return;
@@ -1216,6 +1220,8 @@ function tickFocus(){
   const rest=focusScreen.querySelector('[data-fs-rest]');if(rest)rest.textContent=shortClock(restMs());
 }
 focusScreen.onclick=e=>{
+  const pickEx=e.target.closest('[data-fs-ex]');
+  if(pickEx){focusIndex=Number(pickEx.dataset.fsEx);focusSet=null;focusError='';renderFocus();focusScreen.scrollTop=0;return}
   const chip=e.target.closest('[data-fs-set]');
   if(chip){focusSet=Number(chip.dataset.fsSet);focusError='';renderFocus();return}
   const b=e.target.closest('[data-fs]');if(!b)return;
@@ -1231,6 +1237,7 @@ focusScreen.onclick=e=>{
     case 'rest':if(restStarted!==null)resetRestClock();else startRest();break;
     case 'prev':focusIndex--;focusSet=null;focusError='';focusScreen.scrollTop=0;break;
     case 'next':focusIndex++;focusSet=null;focusError='';focusScreen.scrollTop=0;break;
+    case 'goto':focusIndex=Number(b.dataset.to);focusSet=null;focusError='';focusScreen.scrollTop=0;break;
     case 'add':block.querySelector('[data-add-set]')?.click();focusSet=null;break;
     case 'swap':changeWorkoutExercise(block);return;
     case 'finish':exitFocus();$('#workoutForm').requestSubmit();return;
