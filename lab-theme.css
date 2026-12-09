@@ -25,7 +25,48 @@
 :root[data-theme="ocean"] { --hue: 213; }
 :root[data-theme="red"] { --hue: 0; }
 
-header { padding-top: env(safe-area-inset-top); }
+/* Shared by every page, including pages that hide the main header. */
+:root {
+  --screen-top: calc(env(safe-area-inset-top, 0px) + 14px);
+  --screen-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  --screen-left: calc(env(safe-area-inset-left, 0px) + 16px);
+  --screen-right: calc(env(safe-area-inset-right, 0px) + 16px);
+}
+html { scroll-padding-top: var(--screen-top); }
+html body {
+  padding-top: var(--screen-top);
+  padding-left: var(--screen-left);
+  padding-right: var(--screen-right);
+}
+#backFromLabSettings { min-width: 44px; min-height: 44px; }
+#labSettings .settings-heading {
+  position: sticky;
+  top: var(--screen-top);
+  z-index: 4;
+  background: var(--bg);
+}
+body .rest-clock { top: var(--screen-top); }
+body .tab-bar {
+  padding-left: calc(env(safe-area-inset-left, 0px) + 6px);
+  padding-right: calc(env(safe-area-inset-right, 0px) + 6px);
+}
+/* Native dialogs, including a future end-of-workout dialog. */
+dialog:modal {
+  position: fixed;
+  inset: var(--screen-top) var(--screen-right) var(--screen-bottom) var(--screen-left);
+  margin: auto;
+  max-width: calc(100vw - var(--screen-left) - var(--screen-right));
+  max-height: min(85dvh, calc(100dvh - var(--screen-top) - var(--screen-bottom)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#stingDialog form > .actions:last-child {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  padding-block: 4px;
+}
+#stingDialog form > .actions:last-child button { min-height: 44px; }
 [hidden], .lab-hidden { display: none !important; }
 #labSettings .settings-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 #labSettings h1 { margin: 0; }
