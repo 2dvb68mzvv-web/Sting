@@ -1,0 +1,572 @@
+const movementData = {
+  "lat_neutral": {
+    "art": "96",
+    "gear": "Poulie",
+    "cue": "Ramène la poignée neutre vers le haut du torse.",
+    "mistake": "Évite de basculer le buste en arrière."
+  },
+  "row_chest": {
+    "art": "chest-supported-row",
+    "gear": "Haltères",
+    "cue": "Garde la poitrine en appui et tire les coudes vers l’arrière.",
+    "mistake": "Évite de décoller le thorax du dossier."
+  },
+  "row_cable": {
+    "art": "25",
+    "gear": "Poulie",
+    "cue": "Assis face à la poulie, tire la poignée vers le ventre.",
+    "mistake": "Évite de balancer le buste pour lancer le tirage."
+  },
+  "pullover": {
+    "art": "92",
+    "gear": "Poulie",
+    "cue": "Bras presque tendus, abaisse la barre vers les cuisses.",
+    "mistake": "Évite de transformer le mouvement en extension des coudes."
+  },
+  "lat_single": {
+    "art": "-",
+    "gear": "Poulie",
+    "cue": "Tire la poignée haute vers le flanc avec un bras.",
+    "mistake": "Évite de tourner les épaules vers la poignée."
+  },
+  "tractions_en_pronation": {
+    "art": "87",
+    "gear": "Poids du corps",
+    "cue": "Mains en pronation, rapproche le haut du torse de la barre.",
+    "mistake": "Évite de donner un coup de jambes."
+  },
+  "tractions_en_prise_neutre": {
+    "art": "90",
+    "gear": "Poids du corps",
+    "cue": "Prends les poignées parallèles et descends les coudes vers le buste.",
+    "mistake": "Évite de tendre le cou pour atteindre les poignées."
+  },
+  "tractions_assistees_a_la_machine": {
+    "art": "assisted-pull-up",
+    "gear": "Machine",
+    "cue": "Installe les genoux sur le support et tire jusqu’en haut.",
+    "mistake": "Évite de rebondir sur la plateforme."
+  },
+  "tirage_vertical_prise_large_en_pronation": {
+    "art": "97",
+    "gear": "Poulie",
+    "cue": "Prends la barre large en pronation et tire devant la poitrine.",
+    "mistake": "Évite de tirer derrière la nuque."
+  },
+  "tirage_vertical_en_supination": {
+    "art": "93",
+    "gear": "Poulie",
+    "cue": "Paumes vers toi, dirige les coudes vers le bas.",
+    "mistake": "Évite de casser les poignets sous la barre."
+  },
+  "rowing_a_un_bras_avec_haltere": {
+    "art": "one-arm-dumbbell-row",
+    "gear": "Haltères",
+    "cue": "En appui sur le banc, ramène l’haltère vers la hanche.",
+    "mistake": "Évite d’ouvrir le buste sur le côté."
+  },
+  "rowing_buste_penche_a_la_barre": {
+    "art": "barbell-row",
+    "gear": "Barre",
+    "cue": "Incline le tronc aux hanches puis tire la barre vers le ventre.",
+    "mistake": "Évite de redresser le buste à chaque répétition."
+  },
+  "rowing_a_la_t_bar": {
+    "art": "29",
+    "gear": "Barre",
+    "cue": "Enjambe la T-bar et tire la poignée vers le bas du torse.",
+    "mistake": "Évite de faire rebondir les disques."
+  },
+  "rowing_inverse_au_poids_du_corps": {
+    "art": "86",
+    "gear": "Poids du corps",
+    "cue": "Sous la barre, garde le corps aligné et monte la poitrine.",
+    "mistake": "Évite de laisser tomber le bassin."
+  },
+  "preacher": {
+    "art": "236",
+    "gear": "Machine",
+    "cue": "Cale le bras sur le pupitre et fléchis le coude.",
+    "mistake": "Évite de lever le coude du coussin."
+  },
+  "hammer": {
+    "art": "216",
+    "gear": "Poulie",
+    "cue": "À la poulie basse, monte la corde en gardant les pouces vers le haut.",
+    "mistake": "Évite de lever les épaules."
+  },
+  "curl_low": {
+    "art": "212",
+    "gear": "Poulie",
+    "cue": "Face à la poulie basse, fléchis les coudes en gardant la poignée devant toi.",
+    "mistake": "Évite de reculer le buste pour tirer."
+  },
+  "curl_a_la_barre_droite": {
+    "art": "211",
+    "gear": "Barre",
+    "cue": "Monte la barre droite en gardant les poignets dans le prolongement des avant-bras.",
+    "mistake": "Évite de pousser avec les hanches."
+  },
+  "curl_a_la_barre_ez_debout": {
+    "art": "226",
+    "gear": "Barre",
+    "cue": "Saisis les parties obliques de la barre EZ et fléchis les coudes.",
+    "mistake": "Évite de balancer la barre depuis les cuisses."
+  },
+  "curl_alterne_aux_halteres": {
+    "art": "223",
+    "gear": "Haltères",
+    "cue": "Fléchis un coude à la fois et tourne progressivement la paume vers toi.",
+    "mistake": "Évite de tourner le tronc à chaque alternance."
+  },
+  "curl_incline_aux_halteres": {
+    "art": "214",
+    "gear": "Haltères",
+    "cue": "Dos sur le banc incliné, fléchis les coudes depuis les bras pendants.",
+    "mistake": "Évite de projeter les coudes en avant."
+  },
+  "curl_marteau_aux_halteres": {
+    "art": "227",
+    "gear": "Haltères",
+    "cue": "Monte les haltères en conservant les paumes face à face.",
+    "mistake": "Évite de tourner les poignets en supination."
+  },
+  "curl_concentre_assis": {
+    "art": "220",
+    "gear": "Haltères",
+    "cue": "Assis, cale le bras contre la cuisse et ramène l’haltère vers toi.",
+    "mistake": "Évite de décoller le bras de son appui."
+  },
+  "curl_a_un_bras_au_pupitre_avec_haltere": {
+    "art": "237",
+    "gear": "Haltères",
+    "cue": "Pose le haut du bras sur le pupitre et monte un haltère à la fois.",
+    "mistake": "Évite de hausser l’épaule en fin de flexion."
+  },
+  "curl_bayesien_a_la_poulie_derriere_le_corps": {
+    "art": "-",
+    "gear": "Poulie",
+    "cue": "Dos à la poulie basse, garde le coude légèrement derrière le buste.",
+    "mistake": "Évite de ramener tout le bras vers l’avant."
+  },
+  "smith": {
+    "art": "81",
+    "gear": "Smith machine",
+    "cue": "Aligne le banc incliné sous les rails et descends la barre vers le haut du torse.",
+    "mistake": "Évite de placer le banc si loin que les poignets se replient."
+  },
+  "chest": {
+    "art": "66",
+    "gear": "Machine",
+    "cue": "Règle le siège pour placer les poignées à hauteur de poitrine et pousse.",
+    "mistake": "Évite de décoller le dos du dossier."
+  },
+  "lowhigh": {
+    "art": "-",
+    "gear": "Poulie",
+    "cue": "Depuis les poulies basses, rapproche les mains devant le haut de la poitrine.",
+    "mistake": "Évite de transformer l’écarté en développé."
+  },
+  "pecdeck": {
+    "art": "pec-deck",
+    "gear": "Machine",
+    "cue": "Garde le dos en appui et rapproche les bras en arc de cercle.",
+    "mistake": "Évite de hausser les épaules sur la fin."
+  },
+  "developpe_couche_a_la_barre": {
+    "art": "42",
+    "gear": "Barre",
+    "cue": "Pieds en appui, descends la barre vers la poitrine puis repousse-la.",
+    "mistake": "Évite de faire rebondir la barre sur le torse."
+  },
+  "developpe_couche_aux_halteres": {
+    "art": "55",
+    "gear": "Haltères",
+    "cue": "Sur le banc plat, descends les haltères de part et d’autre de la poitrine.",
+    "mistake": "Évite de les entrechoquer en haut."
+  },
+  "developpe_incline_a_la_barre": {
+    "art": "43",
+    "gear": "Barre",
+    "cue": "Sur le banc incliné, descends la barre devant le haut du torse.",
+    "mistake": "Évite de soulever les fessiers du banc."
+  },
+  "developpe_incline_aux_halteres": {
+    "art": "61",
+    "gear": "Haltères",
+    "cue": "Sur le banc incliné, pousse les haltères au-dessus du haut de la poitrine.",
+    "mistake": "Évite de perdre l’alignement poignet-coude."
+  },
+  "developpe_decline_a_la_barre": {
+    "art": "51",
+    "gear": "Barre",
+    "cue": "Installe les jambes dans les appuis du banc décliné et pousse la barre.",
+    "mistake": "Évite de décrocher la barre avant de stabiliser tes appuis."
+  },
+  "developpe_couche_a_la_smith_machine": {
+    "art": "78",
+    "gear": "Smith machine",
+    "cue": "Centre le banc plat dans les rails puis règle les butées avant la série.",
+    "mistake": "Évite de descendre la barre vers la gorge."
+  },
+  "developpe_incline_a_la_machine_convergente": {
+    "art": "-",
+    "gear": "Machine",
+    "cue": "Dos au dossier incliné, pousse vers le haut en suivant les bras convergents.",
+    "mistake": "Évite de régler les poignées trop loin derrière les épaules."
+  },
+  "ecartes_couches_aux_halteres": {
+    "art": "56",
+    "gear": "Haltères",
+    "cue": "Sur le banc, ouvre les bras avec une légère flexion des coudes et rapproche-les.",
+    "mistake": "Évite de tendre puis plier les coudes à chaque répétition."
+  },
+  "ecartes_a_la_poulie_vis_a_vis_de_haut_en_bas": {
+    "art": "48",
+    "gear": "Poulie",
+    "cue": "Depuis les poulies hautes, rassemble les mains vers le bas devant le buste.",
+    "mistake": "Évite de balancer le torse pour finir."
+  },
+  "pompes_classiques": {
+    "art": "77",
+    "gear": "Poids du corps",
+    "cue": "Aligne épaules, bassin et chevilles, puis rapproche la poitrine du sol.",
+    "mistake": "Évite que les hanches s’affaissent."
+  },
+  "pompes_pieds_sureleves": {
+    "art": "75",
+    "gear": "Poids du corps",
+    "cue": "Pose les pieds sur un support stable et descends le buste en bloc.",
+    "mistake": "Évite de laisser la tête plonger avant la poitrine."
+  },
+  "dips_aux_barres_paralleles_buste_penche": {
+    "art": "54",
+    "gear": "Poids du corps",
+    "cue": "Entre les barres, incline légèrement le buste en contrôlant la descente.",
+    "mistake": "Évite de rebondir au point bas."
+  },
+  "developpe_couche_a_la_machine_convergente": {
+    "art": "-",
+    "gear": "Machine",
+    "cue": "Règle le siège à hauteur de poitrine et suis la trajectoire convergente des poignées.",
+    "mistake": "Évite de décoller les épaules du dossier."
+  },
+  "pushdown": {
+    "art": "205",
+    "gear": "Poulie",
+    "cue": "En prise sur la barre, garde les coudes près des flancs et pousse vers le bas.",
+    "mistake": "Évite d’appuyer avec tout le poids du buste."
+  },
+  "overhead": {
+    "art": "-",
+    "gear": "Poulie",
+    "cue": "Dos à la poulie, tends les coudes depuis la corde derrière la tête.",
+    "mistake": "Évite de cambrer le dos pour terminer."
+  },
+  "skull": {
+    "art": "183",
+    "gear": "Barre",
+    "cue": "Allongé, fléchis les coudes pour rapprocher la barre du front puis remonte.",
+    "mistake": "Évite de laisser la barre tomber vers le visage."
+  },
+  "extension_a_la_corde_poulie_haute": {
+    "art": "206",
+    "gear": "Poulie",
+    "cue": "À la poulie haute, tends les coudes et sépare légèrement les extrémités de la corde.",
+    "mistake": "Évite d’écarter les bras dès le départ."
+  },
+  "extension_a_un_bras_poulie_haute": {
+    "art": "166",
+    "gear": "Poulie",
+    "cue": "Avec une poignée haute, tends un coude à la fois le long du corps.",
+    "mistake": "Évite de tourner le buste vers la machine."
+  },
+  "extension_au_dessus_de_la_tete_avec_un_haltere_a_deux_mains": {
+    "art": "192",
+    "gear": "Haltères",
+    "cue": "Tiens un haltère à deux mains au-dessus de la tête et fléchis les coudes.",
+    "mistake": "Évite de compenser en creusant le bas du dos."
+  },
+  "extension_couchee_aux_halteres": {
+    "art": "181",
+    "gear": "Haltères",
+    "cue": "Allongé, abaisse les haltères de chaque côté de la tête puis tends les coudes.",
+    "mistake": "Évite de les ramener au-dessus du visage sans contrôle."
+  },
+  "kickback_a_un_bras_avec_haltere": {
+    "art": "204",
+    "gear": "Haltères",
+    "cue": "Buste incliné, maintiens le bras près du flanc et tends le coude derrière toi.",
+    "mistake": "Évite de lancer l’haltère depuis l’épaule."
+  },
+  "developpe_couche_prise_serree_a_la_barre": {
+    "art": "49",
+    "gear": "Barre",
+    "cue": "Sur le banc, prends une prise resserrée confortable et repousse la barre.",
+    "mistake": "Évite une prise si étroite que les poignets se cassent."
+  },
+  "dips_a_la_machine_assise": {
+    "art": "-",
+    "gear": "Machine",
+    "cue": "Assis, pousse les poignées vers le bas en étendant les coudes.",
+    "mistake": "Évite de soulever le bassin du siège."
+  },
+  "pompes_diamant": {
+    "art": "diamond-push-up",
+    "gear": "Poids du corps",
+    "cue": "Rapproche les mains sous la poitrine et descends le corps en bloc.",
+    "mistake": "Évite d’écarter brusquement les coudes."
+  },
+  "lateral_cable": {
+    "art": "-",
+    "gear": "Poulie",
+    "cue": "Avec la poulie basse, lève le bras sur le côté en gardant le coude souple.",
+    "mistake": "Évite de pencher le tronc pour lancer la poignée."
+  },
+  "lateral_machine": {
+    "art": "machine-lateral-raise",
+    "gear": "Machine",
+    "cue": "Place les bras sous les coussins et écarte-les sur les côtés.",
+    "mistake": "Évite de monter les épaules vers les oreilles."
+  },
+  "reverse": {
+    "art": "reverse-pec-deck",
+    "gear": "Machine",
+    "cue": "Poitrine au dossier, ouvre les bras vers l’arrière à hauteur d’épaules.",
+    "mistake": "Évite de reculer le buste pour finir."
+  },
+  "facepull": {
+    "art": "face-pull",
+    "gear": "Poulie",
+    "cue": "Tire la corde vers le visage en séparant les mains.",
+    "mistake": "Évite de tirer les poignets vers le ventre."
+  },
+  "developpe_militaire_debout_a_la_barre": {
+    "art": "overhead-press",
+    "gear": "Barre",
+    "cue": "Debout, pousse la barre verticalement depuis les épaules.",
+    "mistake": "Évite de donner une impulsion avec les genoux."
+  },
+  "developpe_epaules_assis_aux_halteres": {
+    "art": "seated-dumbbell-press",
+    "gear": "Haltères",
+    "cue": "Assis, pousse les deux haltères depuis les épaules.",
+    "mistake": "Évite une cambrure excessive sur la montée."
+  },
+  "developpe_epaules_a_la_machine": {
+    "art": "machine-shoulder-press",
+    "gear": "Machine",
+    "cue": "Place les poignées au niveau des épaules et pousse vers le haut.",
+    "mistake": "Évite de relever le menton pour passer sous les poignées."
+  },
+  "developpe_arnold": {
+    "art": "arnold-press",
+    "gear": "Haltères",
+    "cue": "Démarre paumes vers toi puis tourne progressivement les bras en montant.",
+    "mistake": "Évite de forcer la rotation depuis les seuls poignets."
+  },
+  "elevations_laterales_aux_halteres": {
+    "art": "18",
+    "gear": "Haltères",
+    "cue": "Élève les haltères sur les côtés avec une légère flexion des coudes.",
+    "mistake": "Évite l’élan des jambes."
+  },
+  "elevations_frontales_aux_halteres": {
+    "art": "33",
+    "gear": "Haltères",
+    "cue": "Monte les haltères devant toi sans changer l’angle du buste.",
+    "mistake": "Évite de partir en arrière quand les bras montent."
+  },
+  "oiseau_aux_halteres_sur_banc_incline": {
+    "art": "-",
+    "gear": "Haltères",
+    "cue": "Poitrine sur le banc incliné, écarte les haltères sur les côtés.",
+    "mistake": "Évite de ramener les coudes vers les hanches comme au rowing."
+  },
+  "oiseau_a_la_poulie_vis_a_vis": {
+    "art": "cable-rear-delt-fly",
+    "gear": "Poulie",
+    "cue": "Depuis les câbles opposés, ouvre les bras vers l’extérieur.",
+    "mistake": "Évite de transformer l’ouverture en tirage coudes pliés."
+  },
+  "shrugs_aux_halteres": {
+    "art": "5",
+    "gear": "Haltères",
+    "cue": "Haltères aux côtés, élève les épaules puis redescends sous contrôle.",
+    "mistake": "Évite de rouler les épaules en cercles."
+  },
+  "crunch": {
+    "art": "288",
+    "gear": "Poulie",
+    "cue": "Avec la corde près de la tête, rapproche le thorax du bassin.",
+    "mistake": "Évite de tirer sur la corde uniquement avec les bras."
+  },
+  "pallof": {
+    "art": "pallof-press",
+    "gear": "Poulie",
+    "cue": "De profil à la poulie, pousse la poignée devant toi sans tourner le torse.",
+    "mistake": "Évite de te laisser entraîner vers la pile de poids."
+  },
+  "crunch_au_sol": {
+    "art": "crunch",
+    "gear": "Poids du corps",
+    "cue": "Au sol, décolle les omoplates en rapprochant les côtes du bassin.",
+    "mistake": "Évite de tirer sur la nuque."
+  },
+  "crunch_a_la_machine": {
+    "art": "-",
+    "gear": "Machine",
+    "cue": "Installe le siège et l’appui, puis enroule le thorax vers le bassin.",
+    "mistake": "Évite de pousser seulement avec les mains."
+  },
+  "crunch_inverse": {
+    "art": "reverse-crunch",
+    "gear": "Poids du corps",
+    "cue": "Genoux fléchis, enroule le bassin pour décoller légèrement le sacrum.",
+    "mistake": "Évite de balancer les jambes."
+  },
+  "releves_de_genoux_a_la_chaise_romaine": {
+    "art": "captains-chair-knee-raise",
+    "gear": "Poids du corps",
+    "cue": "Avant-bras sur les appuis, monte les genoux sans balancer le tronc.",
+    "mistake": "Évite de laisser les épaules s’effondrer."
+  },
+  "releves_de_jambes_suspendu_a_la_barre": {
+    "art": "hanging-leg-raise",
+    "gear": "Poids du corps",
+    "cue": "Suspendu, monte les jambes ensemble avec une descente contrôlée.",
+    "mistake": "Évite de te servir du balancement."
+  },
+  "roue_abdominale": {
+    "art": "-",
+    "gear": "Roue abdominale",
+    "cue": "Depuis les genoux, fais rouler la roue dans une amplitude contrôlée.",
+    "mistake": "Évite de laisser le bas du dos se creuser."
+  },
+  "crunch_velo": {
+    "art": "284",
+    "gear": "Poids du corps",
+    "cue": "Alter­ne le rapprochement de l’épaule et du genou opposé.",
+    "mistake": "Évite de tirer le coude avec la main derrière la tête."
+  },
+  "rotations_du_buste_a_la_poulie_woodchopper": {
+    "art": "cable-woodchop",
+    "gear": "Poulie",
+    "cue": "Saisis la poignée à deux mains et conduis-la en diagonale.",
+    "mistake": "Évite une rotation brusque du bas du dos."
+  },
+  "squat": {
+    "art": "122",
+    "gear": "Barre",
+    "cue": "Barre stabilisée sur le dos, fléchis les hanches et les genoux ensemble.",
+    "mistake": "Évite de perdre l’appui des talons."
+  },
+  "leg_press": {
+    "art": "127",
+    "gear": "Machine",
+    "cue": "Place les pieds sur la plateforme et pousse en gardant le bassin en appui.",
+    "mistake": "Évite de laisser le bassin s’enrouler au fond."
+  },
+  "leg_curl": {
+    "art": "117",
+    "gear": "Machine",
+    "cue": "Aligne les genoux sur l’axe de la machine et fléchis-les contre le rouleau.",
+    "mistake": "Évite de soulever les hanches."
+  },
+  "leg_extension": {
+    "art": "142",
+    "gear": "Machine",
+    "cue": "Place le rouleau devant le bas des tibias et tends les genoux.",
+    "mistake": "Évite de décoller le bassin du siège."
+  },
+  "squat_avant_a_la_barre": {
+    "art": "138",
+    "gear": "Barre",
+    "cue": "Pose la barre devant les épaules et garde les coudes hauts à la descente.",
+    "mistake": "Évite de laisser rouler la barre vers l’avant."
+  },
+  "goblet_squat_avec_haltere": {
+    "art": "goblet-squat",
+    "gear": "Haltères",
+    "cue": "Tiens un haltère près de la poitrine et descends entre tes appuis.",
+    "mistake": "Évite de l’éloigner du torse."
+  },
+  "hack_squat_a_la_machine": {
+    "art": "123",
+    "gear": "Machine",
+    "cue": "Dos au dossier du hack squat, fléchis les jambes en suivant les rails.",
+    "mistake": "Évite de laisser les talons se soulever."
+  },
+  "squat_a_la_smith_machine": {
+    "art": "124",
+    "gear": "Smith machine",
+    "cue": "Choisis tes appuis sous la trajectoire guidée puis règle les butées.",
+    "mistake": "Évite de déplacer les pieds sous la charge."
+  },
+  "fentes_bulgares_aux_halteres": {
+    "art": "-",
+    "gear": "Haltères",
+    "cue": "Pied arrière sur un banc, garde les haltères sur les côtés et fléchis la jambe avant.",
+    "mistake": "Évite de pousser principalement avec le pied arrière."
+  },
+  "fentes_marchees_aux_halteres": {
+    "art": "121",
+    "gear": "Haltères",
+    "cue": "Avance en fentes successives avec les haltères le long des cuisses.",
+    "mistake": "Évite de poser les pieds sur une seule ligne."
+  },
+  "fentes_arriere_aux_halteres": {
+    "art": "129",
+    "gear": "Haltères",
+    "cue": "Recule un pied puis remonte en poussant depuis la jambe avant.",
+    "mistake": "Évite de basculer le torse sur le côté."
+  },
+  "presse_a_cuisses_a_une_jambe": {
+    "art": "-",
+    "gear": "Machine",
+    "cue": "Garde un pied sur la plateforme, bassin centré, et repousse avec cette jambe.",
+    "mistake": "Évite de tourner le bassin du côté libre."
+  },
+  "souleve_de_terre_roumain_a_la_barre": {
+    "art": "118",
+    "gear": "Barre",
+    "cue": "Genoux souples, recule les hanches et garde la barre près des jambes.",
+    "mistake": "Évite de chercher le sol en arrondissant le dos."
+  },
+  "hip_thrust_a_la_barre": {
+    "art": "hip-thrust",
+    "gear": "Barre",
+    "cue": "Haut du dos sur le banc, pousse le bassin contre la barre.",
+    "mistake": "Évite d’achever la montée en cambrant les lombaires."
+  },
+  "hip_thrust_a_la_machine": {
+    "art": "-",
+    "gear": "Machine",
+    "cue": "Installe l’appui sur le bassin et tends les hanches en poussant dans les pieds.",
+    "mistake": "Évite de placer le coussin sur l’abdomen."
+  },
+  "abduction_de_hanches_a_la_machine": {
+    "art": "156",
+    "gear": "Machine",
+    "cue": "Assis, écarte les cuisses contre les coussins puis contrôle le retour.",
+    "mistake": "Évite de laisser les poids retomber."
+  },
+  "adduction_de_hanches_a_la_machine": {
+    "art": "157",
+    "gear": "Machine",
+    "cue": "Rapproche les cuisses contre les coussins en gardant le bassin stable.",
+    "mistake": "Évite de refermer les jambes par à-coups."
+  },
+  "mollets_debout_a_la_machine": {
+    "art": "282",
+    "gear": "Machine",
+    "cue": "Debout dans les appuis, monte sur la pointe des pieds puis redescends.",
+    "mistake": "Évite de rebondir au point bas."
+  },
+  "mollets_assis_a_la_machine": {
+    "art": "279",
+    "gear": "Machine",
+    "cue": "Assis, genoux sous les coussins, élève les talons puis abaisse-les.",
+    "mistake": "Évite de donner une impulsion avec les cuisses."
+  }
+};
