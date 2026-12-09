@@ -7,7 +7,7 @@
 .cal-day.workout{background:var(--accent);color:var(--accent-on);border-color:transparent}.cal-day.workout.selected{background:var(--accent);color:var(--accent-on)}dialog{color:var(--ink);background:var(--surface);border:1px solid var(--border);width:min(94vw,540px);max-height:85dvh;border-radius:20px;padding:18px}dialog::backdrop{background:var(--backdrop)}dialog .catalog{max-height:32dvh;overflow:auto}dialog .field{margin-bottom:8px}.template-grid{margin-top:12px}[hidden]{display:none!important}.brand .sting-motto{font-size:13px;letter-spacing:normal;color:var(--ink);margin-top:8px}.brand .sting-translation{font-size:11px;letter-spacing:normal;line-height:1.35}
 .rest-clock{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--surface);padding:10px 12px}
 .rest-clock strong{display:block;font-variant-numeric:tabular-nums;font-size:1.4rem}
-#foodMatches{display:grid;gap:4px;max-height:17rem;overflow:auto}.food-match{display:grid;text-align:left;white-space:normal}.food-match small{font-weight:400}.food-match strong{overflow-wrap:anywhere}#catalogCancel[hidden]{display:none}</style><style>#evoReport{width:100%;height:100%;max-width:none;max-height:none;inset:0;margin:0;padding:var(--screen-top,24px) var(--screen-right,16px) var(--screen-bottom,24px) var(--screen-left,16px);border:0;border-radius:0;background:var(--bg);overflow:auto}#evoReport .report-inner{max-width:730px;margin:auto}#evoReport .report-head{padding:24px 0;text-align:center}#evoReport .report-head h1{font-size:clamp(28px,8vw,48px)}#evoReport .report-done{position:sticky;bottom:0;padding:12px 0;background:var(--bg)}#evoReport .map-figures{display:flex;gap:8px}#evoReport .map-figures>*{min-width:0;flex:1}#evoReport .map-figures svg{width:100%;height:auto}#evoReport [data-region]{fill:var(--tone,var(--level0))}#weeklyHistory{margin-bottom:12px}</style></head>
+#foodMatches{display:grid;gap:4px;max-height:17rem;overflow:auto}.food-match{display:grid;text-align:left;white-space:normal}.food-match small{font-weight:400}.food-match strong{overflow-wrap:anywhere}#catalogCancel[hidden]{display:none}</style><style>#evoReport{width:100%;height:100%;max-width:none;max-height:none;inset:0;margin:0;padding:var(--screen-top,24px) var(--screen-right,16px) var(--screen-bottom,24px) var(--screen-left,16px);border:0;border-radius:0;background:var(--bg);overflow:auto}#evoReport .report-inner{max-width:730px;margin:auto}#evoReport .report-head{padding:24px 0;text-align:center}#evoReport .report-head h1{font-size:clamp(28px,8vw,48px)}#evoReport .report-done{position:sticky;bottom:0;padding:12px 0;background:var(--bg)}#evoReport .map-figures{display:flex;gap:8px}#evoReport .map-figures>*{min-width:0;flex:1}#evoReport .map-figures svg{width:100%;height:auto}#evoReport [data-region]{fill:var(--tone,var(--level0))}#weeklyHistory{margin-bottom:12px}</style><style>#stingDialog.program-builder:modal{width:100%;height:100%;max-width:none;max-height:none;inset:0;margin:0;border:0;border-radius:0;padding:var(--screen-top,24px) var(--screen-right,16px) var(--screen-bottom,24px) var(--screen-left,16px);background:var(--bg)}.program-builder form{max-width:760px;margin:auto}.builder-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}.builder-exercise{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;color:var(--ink);flex:1;min-width:0;padding:0}.builder-exercise small{display:block;margin-top:5px}.builder-thumb{flex:0 0 74px;background:var(--surface2);border-radius:10px;padding:4px}.builder-muscles{display:flex;align-items:center;justify-content:center;gap:4px}.builder-muscles svg{width:48%;height:auto;max-height:300px}.builder-thumb .builder-muscles svg{max-height:72px}.builder-footer{position:sticky;bottom:55px;padding:10px 0;background:var(--bg);z-index:2}.builder-row>[data-builder-toggle]{min-width:44px;min-height:44px}.program-builder .chip-group .chip{flex:none}</style></head>
 <body>
 <header id="labHeader"><div class="brand"><strong>STING LAB</strong><small class="sting-motto" lang="en">Float like a butterfly, sting like a bee.</small><small class="sting-translation"><em>Vole comme un papillon, pique comme une abeille.</em></small></div><button type="button" class="btn outline" id="openLabSettings" aria-label="Paramètres">⚙︎</button></header>
 <dialog id="stingDialog"></dialog><main>
@@ -481,110 +481,62 @@ function openDialog(markup,submit) {
   dialog.showModal();
 }
 
+
 function editTemplate(id) {
-  const old=templateById(id);
-  const selected=new Map((old?.exercises||[]).map(e=>[e.id,e.sets]));
-  const names=exerciseLabels();
-  const pending=[];
-  const groupOf=key=>pending.find(e=>e.id===key)?.group||db.customExercises.find(e=>e.id===key)?.group||EX_MUSCLE[key]||'Autres';
-  const baseGroups=['Pectoraux','Triceps','Biceps','Dos','Jambes','Épaules','Abdos'];
-  const oldGroups=(old?.groups||'').split(/[,;/+]/).map(g=>g.trim()).filter(Boolean);
-  const active=new Set([...oldGroups,...Array.from(selected.keys(),groupOf)]);
-  const groups=[...new Set([...baseGroups,...Object.keys(names).map(groupOf),...active])];
-  openDialog(`<h2>${old?'Modifier la séance':'Créer une séance'}</h2>
-    <label class="field">Nom de la séance<input name="title" required maxlength="80" value="${safe(old?.title||'')}"></label>
-    <label class="field">Groupes musculaires<select id="musclePicker" multiple size="1" style="appearance:auto;min-height:44px;font-size:16px">${groups.map(g=>`<option value="${safe(g)}" ${active.has(g)?'selected':''}>${safe(g==='Pectoraux'?'Pecs':g)}</option>`).join('')}</select></label>
-    <p class="hint" id="pickedGroups"></p>
-    <div id="selectedExercises"></div>
-    <div id="picker" class="mt12"><label class="field">Rechercher un exercice<input type="search" id="exerciseSearch"></label><div id="exerciseCatalog"></div></div>`,form=>{
-    const title=String(form.get('title')).trim();
-    if(!title||!active.size){notify('Choisis un nom et au moins un groupe.');return false}
-    const record={...old,id:old?.id||uuid(),title,groups:[...active].join(', '),icon:old?.icon||'🏋️',
-      exercises:[...selected].map(([key,sets])=>({...old?.exercises.find(e=>e.id===key),id:key,sets}))};
-    return update(()=>{
-      db.customExercises.push(...pending.filter(e=>selected.has(e.id)));
-      if(old) db.templates[db.templates.indexOf(old)]=record;
-      else db.templates.push(record);
-    },'Séance enregistrée ✓');
-  });
-  function renderSelection() {
-    $('#selectedExercises').innerHTML=[...selected].map(([key,sets],index)=>
-      `<div class="list-item"><strong>${safe(names[key])}</strong><div class="actions mt12"><button type="button" class="btn sm outline" data-step="-1" aria-label="Une série de moins">−</button><label>Séries <input style="width:70px" type="number" min="1" max="20" required value="${sets}" data-plan-sets="${safe(key)}"></label><button type="button" class="btn sm outline" data-step="1" aria-label="Une série de plus">+</button><button class="btn outline sm" type="button" data-plan-move="${safe(key)}" ${index?'':'disabled'} aria-label="Monter">↑</button><button class="btn outline sm" type="button" data-plan-remove="${safe(key)}" aria-label="Retirer">×</button></div></div>`).join('');
-  }
-  function renderCatalog() {
-    const query=$('#exerciseSearch').value.toLocaleLowerCase('fr');
-    const catalog=$('#exerciseCatalog');
-    $('#pickedGroups').textContent=active.size?[...active].join(' · '):'Choisis un ou plusieurs groupes.';
-    $('#picker').hidden=!active.size;
-    catalog.replaceChildren();
-    for(const g of active){
-      const section=document.createElement('div');
-      section.className='mt12';section.dataset.group=g;
-      const rows=alphabeticalExercises(names).filter(([k,name])=>groupOf(k)===g&&!selected.has(k)&&name.toLocaleLowerCase('fr').includes(query));
-      section.innerHTML=`<label class="field">${safe(g)}<select data-exercise-picker style="appearance:auto;min-height:44px;font-size:16px">
-        <option value="">Choisir un exercice…</option>
-        ${rows.map(([k,name])=>`<option value="${safe(k)}">${safe(name)}</option>`).join('')}
-        <option value=":custom">＋ Créer mon exercice</option></select></label>
-        <div data-custom-fields hidden><label class="field">Nom de l’exercice<input data-custom-name maxlength="80"></label>
-        <label class="field">Séries<input data-custom-sets type="number" min="1" max="20" value="3"></label>
-        ${associationFields()}<button type="button" class="btn sm" data-custom-add>Ajouter à la séance</button></div>`;
-      catalog.append(section);
-    }
-  }
-  const form=$('#stingDialog form');
-  form.addEventListener('change',({target})=>{
-    if(target.id==='musclePicker'){
-      const chosen=new Set(Array.from(target.selectedOptions,o=>o.value));
-      const removed=[...selected.keys()].filter(k=>!chosen.has(groupOf(k)));
-      if(removed.length&&!confirm('Retirer les exercices des groupes décochés ?')){
-        for(const option of target.options) option.selected=active.has(option.value);
-        return;
-      }
-      active.clear();chosen.forEach(g=>active.add(g));removed.forEach(k=>selected.delete(k));
-    } else if(target.hasAttribute('data-exercise-picker')){
-      const section=target.closest('[data-group]');
-      if(target.value===':custom'){
-        section.querySelector('[data-custom-fields]').hidden=false;
-        section.querySelector('[data-custom-name]').focus();return;
-      }
-      if(target.value) selected.set(target.value,3);
-    } else return;
-    renderSelection();renderCatalog();
-  });
-  form.addEventListener('input',event=>{
-    if(event.target.id==='exerciseSearch') renderCatalog();
-    const key=event.target.dataset.planSets;
-    if(key) selected.set(key,Number(event.target.value)||1);
-  });
-  form.addEventListener('click',event=>{
-    const button=event.target.closest('button');
-    if(!button) return;
-    const {planAdd,planRemove,planMove}=button.dataset;
-    if(planAdd) selected.set(planAdd,3);
-    else if(planRemove) selected.delete(planRemove);
-    else if(planMove) {
-      const entries=[...selected], index=entries.findIndex(([key])=>key===planMove);
-      if(index<1) return;
-      [entries[index-1],entries[index]]=[entries[index],entries[index-1]];
-      selected.clear();
-      entries.forEach(([key,sets])=>selected.set(key,sets));
-    } else if(button.hasAttribute('data-custom-add')) {
-      const section=button.closest('[data-group]'),name=section.querySelector('[data-custom-name]').value.trim();
-      const sets=Number(section.querySelector('[data-custom-sets]').value);
-      if(!name||!Number.isInteger(sets)||sets<1||sets>20){notify('Indique un nom et 1 à 20 séries.');return}
-      const key=uuid();
-      const muscles=readAssociation(section);
-      if(!muscles){notify('Choisis le muscle principal.');section.querySelector('[data-primary]').focus();return}
-      pending.push({id:key,name,group:section.dataset.group,muscles});names[key]=name;selected.set(key,sets);
-    } else if(button.dataset.step) {
-      const input=button.parentElement.querySelector('[data-plan-sets]');
-      selected.set(input.dataset.planSets,Math.max(1,Math.min(20,Number(input.value)+Number(button.dataset.step))));
-    } else return;
-    renderSelection();
-    renderCatalog();
-  });
-  renderSelection();
-  renderCatalog();
+ const old=templateById(id), names=exerciseLabels(), pending=[];
+ const selected=new Map((old?.exercises||[]).map(e=>[e.id,{...e}]));
+ const groupOf=k=>pending.find(e=>e.id===k)?.group||db.customExercises.find(e=>e.id===k)?.group||EX_MUSCLE[k]||'Autres';
+ const groups=[...new Set([...Object.keys(exerciseCatalogByGroup),...Object.keys(names).map(groupOf)])];
+ const d=$('#stingDialog');let filter='Tous',stage='catalog';
+ openDialog('<h2>'+ (old?'Modifier la séance':'Créer une séance')+'</h2><label class="field">Nom de la séance<input name="title" maxlength="80" required value="'+safe(old?.title||'')+'" placeholder="Push, Pull, Jambes…"></label><div id="builderCatalog"><label class="field">Rechercher un exercice<input type="search" id="builderSearch" placeholder="Rechercher…"></label><div id="builderFilters" class="chip-group" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px"></div><div id="builderRows"></div><details class="card mt12"><summary>Créer mon exercice personnalisé</summary><label class="field">Nom<input id="builderCustomName" maxlength="80"></label><label class="field">Groupe<select id="builderCustomGroup">'+groups.map(g=>'<option>'+safe(g)+'</option>').join('')+'</select></label>'+associationFields()+'<button type="button" class="btn sm" id="builderCustomAdd">Ajouter à la sélection</button></details></div><div id="builderConfig" hidden><div class="row"><h3>Composition de la séance</h3><button type="button" class="btn outline sm" id="builderBack">+ Exercices</button></div><div class="row mt12"><label class="field">Séries pour tous<input type="number" id="builderAllSets" min="1" max="20" value="3"></label><button type="button" class="btn outline sm" id="builderApplySets">Appliquer</button></div><div id="builderSelected"></div></div><div id="builderDetail" hidden></div><div class="builder-footer"><button type="button" class="btn full" id="builderNext"></button></div>',form=>{
+   const title=String(form.get('title')||'').trim();
+   if(stage!=='config'||!title||!selected.size){notify('Indique un nom et sélectionne tes exercices.');return false;}
+   const exercises=[...selected.values()];
+   if(exercises.some(e=>!Number.isInteger(e.sets)||e.sets<1||e.sets>20)){notify('Chaque exercice doit avoir 1 à 20 séries.');return false;}
+   const record={...old,id:old?.id||uuid(),title,groups:[...new Set(exercises.map(e=>groupOf(e.id)))].join(', '),icon:old?.icon||'🏋️',exercises};
+   return update(()=>{db.customExercises.push(...pending.filter(e=>selected.has(e.id)));if(old){const i=db.templates.findIndex(t=>t.id===old.id);if(i<0)throw Error('Programme introuvable');db.templates[i]=record;}else db.templates.push(record);},'Séance enregistrée ✓');
+ });
+ d.classList.add('program-builder');
+ const form=d.querySelector('form'),actions=form.lastElementChild,save=actions.querySelector('button');
+ save.textContent='Enregistrer ma séance';
+ const cancel=actions.querySelector('[data-close-dialog]');cancel.textContent='Annuler';
+ d.addEventListener('close',()=>d.classList.remove('program-builder'),{once:true});
+ function profileOf(k){return officialMuscles[k]||customMuscles(pending.find(e=>e.id===k)||db.customExercises.find(e=>e.id===k))||{};}
+ function mapFor(k){
+   const profile=profileOf(k),host=document.createElement('div');host.className='builder-muscles';host.innerHTML=muscleFigures;
+   host.querySelectorAll('[data-region]').forEach(p=>{const w=profile[p.dataset.region]||0;p.style.fill=w===1?'var(--accent)':w?'var(--accent-border)':'#505050';});
+   return host.outerHTML;
+ }
+ function preview(k){return '<span class="builder-thumb" aria-hidden="true">'+mapFor(k)+'</span>';}
+ function updateCount(){const count=selected.size;$('#builderNext').textContent='Ajouter '+count+' exercice'+(count===1?'':'s');$('#builderNext').disabled=!count;}
+ function catalog(){
+   const q=$('#builderSearch').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+   $('#builderFilters').innerHTML=['Tous',...groups].map(g=>'<button type="button" class="chip '+(g===filter?'active':'')+'" data-builder-filter="'+safe(g)+'">'+safe(g)+'</button>').join('');
+   const rows=alphabeticalExercises(names).filter(([k,name])=>(filter==='Tous'||groupOf(k)===filter)&&name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q));
+   $('#builderRows').innerHTML=rows.map(([k,name])=>'<div class="builder-row"><button type="button" class="builder-exercise" data-builder-detail="'+safe(k)+'">'+preview(k)+'<span><strong>'+safe(name)+'</strong><small class="muted">'+safe(groupOf(k))+'</small></span></button><button type="button" class="btn sm '+(selected.has(k)?'':'outline')+'" aria-pressed="'+selected.has(k)+'" aria-label="'+(selected.has(k)?'Retirer ':'Ajouter ')+safe(name)+'" data-builder-toggle="'+safe(k)+'">'+(selected.has(k)?'✓':'+')+'</button></div>').join('')||'<p class="muted">Aucun exercice correspondant.</p>';
+   updateCount();
+ }
+ function config(){
+   $('#builderSelected').innerHTML=[...selected.values()].map((e,i)=>'<div class="card builder-config-card" data-config-id="'+safe(e.id)+'"><div class="row"><button type="button" class="builder-exercise" data-builder-detail="'+safe(e.id)+'">'+preview(e.id)+'<strong>'+safe(names[e.id])+'</strong></button><button type="button" class="btn outline sm" data-builder-remove="'+safe(e.id)+'" aria-label="Retirer">×</button></div><div class="form-row"><label class="field">Séries<input data-builder-field="sets" type="number" min="1" max="20" required value="'+safe(e.sets)+'"></label><label class="field">Objectif reps<input data-builder-field="reps" maxlength="40" placeholder="8–12" value="'+safe(e.reps||'')+'"></label></div><label class="field">Note<input data-builder-field="note" maxlength="250" value="'+safe(e.note||'')+'"></label><div class="actions"><button type="button" class="btn outline sm" data-builder-move="-1" '+(i===0?'disabled':'')+' aria-label="Monter">↑</button><button type="button" class="btn outline sm" data-builder-move="1" '+(i===selected.size-1?'disabled':'')+' aria-label="Descendre">↓</button></div></div>').join('')||'<p class="muted">Ajoute au moins un exercice.</p>';
+   save.disabled=!selected.size;
+ }
+ let returnStage='catalog';
+ function show(next){stage=next;$('#builderCatalog').hidden=next!=='catalog';$('#builderConfig').hidden=next!=='config';$('#builderDetail').hidden=next!=='detail';$('#builderNext').parentElement.hidden=next!=='catalog';save.hidden=next!=='config';if(next==='catalog')catalog();if(next==='config')config();}
+ function detail(k){returnStage=stage;const p=profileOf(k),list=flag=>Object.entries(p).filter(([,w])=>flag?w===1:w<1).map(([m])=>safe(muscleNames[m])).join(', ')||'Non renseigné';$('#builderDetail').innerHTML='<button type="button" class="btn outline sm" id="builderDetailBack">← Retour</button><h2 class="mt12">'+safe(names[k])+'</h2>'+mapFor(k)+'<p class="hint">Carte anatomique des muscles sollicités (pas une démonstration du mouvement).</p><div class="card"><h3>Muscles principaux</h3><p>'+list(true)+'</p><h3>Muscles secondaires</h3><p>'+list(false)+'</p></div>';show('detail');}
+ form.addEventListener('input',e=>{if(e.target.id==='builderSearch')catalog();const key=e.target.dataset.builderField;if(key){const item=selected.get(e.target.closest('[data-config-id]').dataset.configId);if(item)item[key]=key==='sets'?Number(e.target.value):e.target.value;}});
+ form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const data=b.dataset;
+   if(data.builderFilter){filter=data.builderFilter;catalog();}
+   else if(data.builderToggle){const k=data.builderToggle;if(selected.has(k))selected.delete(k);else selected.set(k,{id:k,sets:3});catalog();}
+   else if(data.builderDetail)detail(data.builderDetail);
+   else if(data.builderRemove){selected.delete(data.builderRemove);config();}
+   else if(data.builderMove){const k=b.closest('[data-config-id]').dataset.configId,items=[...selected],i=items.findIndex(([id])=>id===k),j=i+Number(data.builderMove);if(j>=0&&j<items.length){[items[i],items[j]]=[items[j],items[i]];selected.clear();items.forEach(([id,item])=>selected.set(id,item));config();}}
+   else if(b.id==='builderNext')show('config');
+   else if(b.id==='builderBack')show('catalog');
+   else if(b.id==='builderDetailBack')show(returnStage);
+   else if(b.id==='builderApplySets'){const n=Number($('#builderAllSets').value);if(!Number.isInteger(n)||n<1||n>20){notify('Choisis 1 à 20 séries');return;}selected.forEach(v=>v.sets=n);config();}
+   else if(b.id==='builderCustomAdd'){const name=$('#builderCustomName').value.trim(),group=$('#builderCustomGroup').value,muscles=readAssociation(b.closest('details'));if(!name||!muscles){notify('Renseigne le nom et le muscle principal.');return;}const id=uuid();pending.push({id,name,group,muscles});names[id]=name;selected.set(id,{id,sets:3});filter='Tous';$('#builderSearch').value='';$('#builderCustomName').value='';catalog();}
+ });
+ show('catalog');
 }
 
 function routineDay(r,date) {
