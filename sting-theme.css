@@ -38,8 +38,8 @@ html body {
   padding-left: var(--screen-left);
   padding-right: var(--screen-right);
 }
-#backFromLabSettings { min-width: 44px; min-height: 44px; }
-#labSettings .settings-heading {
+#backFromAppSettings { min-width: 44px; min-height: 44px; }
+#appSettings .settings-heading {
   position: sticky;
   top: var(--screen-top);
   z-index: 4;
@@ -67,11 +67,11 @@ dialog:modal {
   padding-block: 4px;
 }
 #stingDialog form > .actions:last-child button { min-height: 44px; }
-[hidden], .lab-hidden { display: none !important; }
-#labSettings .settings-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-#labSettings h1 { margin: 0; }
-#labSettings select { width: 100%; }
-#labSettings .visibility-group + .visibility-group { margin-top: 20px; }
+[hidden], .app-hidden { display: none !important; }
+#appSettings .settings-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+#appSettings h1 { margin: 0; }
+#appSettings select { width: 100%; }
+#appSettings .visibility-group + .visibility-group { margin-top: 20px; }
 .visibility-option {
   display: flex;
   align-items: center;

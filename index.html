@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101010"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest?v=3"><title>STING LAB</title><meta name="apple-mobile-web-app-title" content="STING LAB"><link rel="apple-touch-icon" sizes="192x192" href="sting-192.png?v=2"><link rel="icon" type="image/png" href="sting-192.png?v=2"><link rel="stylesheet" href="lab-theme.css"><link rel="stylesheet" href="muscle-map.css"><style>:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16px}
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101010"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest?v=3"><title>STING</title><meta name="apple-mobile-web-app-title" content="STING"><link rel="apple-touch-icon" sizes="192x192" href="sting-192.png?v=2"><link rel="icon" type="image/png" href="sting-192.png?v=2"><link rel="stylesheet" href="sting-theme.css"><link rel="stylesheet" href="muscle-map.css"><style>:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);margin:0;padding:22px 16px calc(100px + env(safe-area-inset-bottom));margin-inline:auto;max-width:790px}button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}a{color:var(--accent)}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 26px}.brand{font-size:22px;letter-spacing:.11em;font-weight:900;line-height:1.1}.brand strong{color:var(--accent)}.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:500;margin-top:5px}.badge,.pill{color:var(--accent);background:var(--accent-soft);border-radius:999px;font-size:12px;padding:8px 12px;font-weight:700;white-space:nowrap}.badge{letter-spacing:.06em}.eyebrow{font-size:13px;color:var(--muted);margin:0 0 5px}.page{display:none}.page.active{display:block;animation:arrive .2s ease-out}@keyframes arrive{from{opacity:.6}to{opacity:1}}h1{font-size:clamp(27px,5.5vw,37px);letter-spacing:-.035em;margin:0 0 8px;font-weight:830}h2{font-size:19px;letter-spacing:-.025em;margin:0 0 14px}h3{font-size:16px;margin:0 0 10px}p{line-height:1.5}.intro{font-size:14px;color:var(--muted);margin:5px 0 20px}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.45}.tiny{font-size:11px}.accent{color:var(--accent)}.soft{color:var(--accent-ink)}.danger-text{color:var(--danger)}.strong{font-weight:800}.card{background:var(--surface);border:1px solid var(--border);border-radius:21px;padding:18px;margin:0 0 14px;min-width:0}.card-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.card-title h2{margin:0}.subcard{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.row.top{align-items:flex-start}.wrap{flex-wrap:wrap}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric-card{min-height:132px}.metric-label{font-size:13px;color:var(--muted)}.metric{font-size:clamp(24px,6vw,36px);font-weight:850;margin:15px 0 3px;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.unit{font-size:13px;font-weight:500;color:var(--muted)}.progress{height:6px;border-radius:100px;background:var(--surface2);margin-top:17px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--accent)}.notice{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:12px;padding:13px 15px;margin:12px 0 23px;font-size:13px;line-height:1.5}.notice.slim{margin:0 0 14px}.notice.warning{border-color:var(--warn)}.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:0;background:var(--accent);color:var(--accent-on);border-radius:12px;font-size:14px;font-weight:850;padding:12px 15px;min-height:43px;line-height:1.2;transition:background .15s}.btn:active{transform:scale(.99)}.btn.secondary{background:var(--surface2);color:var(--ink)}.btn.outline{border:1px solid var(--border);background:transparent;color:var(--ink)}.btn.danger{background:var(--accent-soft);color:var(--white)}.btn.sm{min-height:36px;padding:8px 11px;font-size:12px}.btn.full{width:100%}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.button-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.button-grid>*{width:100%}.check{display:flex;align-items:center;gap:10px;border-radius:12px;background:var(--surface2);padding:11px;min-height:48px;color:var(--ink);font-size:13px;font-weight:750;cursor:pointer}.check input{width:23px;height:23px;margin:0;accent-color:var(--accent);flex-shrink:0}.check:has(input:checked){background:var(--accent-soft)}.divider{border:0;border-top:1px solid var(--border);margin:13px 0}.field{display:block;font-size:13px;color:var(--muted);font-weight:650;min-width:0}.field input,.field select,.field textarea,.input{display:block;width:100%;margin:7px 0 13px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--ink);min-height:47px;font-size:16px;padding:11px 12px;max-width:100%;min-width:0}.field textarea{min-height:70px;resize:vertical}.field input::placeholder{color:var(--placeholder)}.field select{appearance:auto}.field input[type=file]{padding:10px;font-size:12px;min-height:0}.field input[type=date]{-webkit-appearance:none;min-width:0}.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}.form-row.five{grid-template-columns:repeat(5,minmax(0,1fr))}.form-row.five .field{grid-column:span 1}.hint{font-size:12px;color:var(--muted);margin:0 0 13px}.list-item{border-bottom:1px solid var(--border);padding:13px 0}.list-item:last-child{border-bottom:0;padding-bottom:3px}.list-item:first-child{padding-top:3px}.item-title{font-weight:800;font-size:14px}.item-detail{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.55}.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.tag{background:var(--accent-soft);color:var(--accent-ink);border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}.tag.blue{background:var(--accent-soft);color:var(--accent-ink)}.tag.gold{background:var(--accent-soft);color:var(--accent-ink)}.empty{padding:24px 12px;text-align:center;border:1px dashed var(--border);border-radius:15px;color:var(--muted);font-size:13px}.section-head{margin:23px 0 13px}.section-head h2{margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.chip-group{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.chip{border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:11px;font-size:12px;padding:9px 11px;min-height:39px;font-weight:750}.chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-on)}.period-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.period-nav{display:flex;align-items:center;gap:5px}.period-nav button{background:var(--surface2);color:var(--ink);border:0;border-radius:10px;min-width:38px;min-height:38px;font-size:18px}.period-label{font-weight:800;min-width:120px;text-align:center;text-transform:capitalize;font-size:14px}.spark{width:100%;display:block}.chart-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.chart-scroll svg{width:100%;height:auto;min-height:178px;display:block}.chart-foot{font-size:12px;color:var(--muted);min-height:18px;margin:3px 0 0}.summary-cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.summary-cells>div{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px;min-width:0}.summary-cells .label{color:var(--muted);font-size:11px}.summary-cells .number{font-size:20px;font-weight:800;margin-top:5px;overflow-wrap:anywhere}.summary-cells .sub{font-size:11px;color:var(--muted);margin-top:3px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}.weekday{text-align:center;color:var(--muted);font-size:11px;font-weight:800;padding:7px 0}.cal-space{min-height:42px}.cal-day{width:100%;aspect-ratio:1;min-height:40px;display:flex;justify-content:center;align-items:center;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:12px;font-size:13px;font-weight:800;position:relative;padding:0}.cal-day .dot{position:absolute;width:5px;height:5px;border-radius:50%;bottom:6px;background:var(--accent)}.cal-day.checked{background:var(--accent);color:var(--accent-on);border-color:var(--accent)}.cal-day.workout{background:var(--accent2);color:var(--white);border-color:var(--accent-border)}.cal-day.selected{outline:2px solid var(--white);outline-offset:2px}.cal-day.future{opacity:.45}.cal-legend{font-size:12px;color:var(--muted);display:flex;gap:13px;flex-wrap:wrap;margin:12px 0}.legend-dot{width:10px;height:10px;display:inline-block;border-radius:3px;vertical-align:-1px;margin-right:5px;background:var(--accent2)}.legend-dot.green{background:var(--accent)}.legend-dot.blue{background:var(--accent)}.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.template-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;text-align:left;color:var(--ink);min-height:113px}.template-card:hover,.template-card:focus-visible{border-color:var(--accent)}.template-card .template-icon{font-size:25px;display:block;margin-bottom:11px}.template-card .template-title{display:block;font-size:14px;font-weight:850;margin-bottom:4px}.template-card .template-description{display:block;font-size:11px;color:var(--muted);line-height:1.45}.exercise{padding:16px 13px;margin-bottom:12px;background:var(--bg);border:1px solid var(--border);border-radius:16px}.exercise .ex-header{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;margin-bottom:7px}.exercise .ex-title{font-size:15px;font-weight:850;line-height:1.3}.exercise .ex-prescription{font-size:12px;color:var(--accent);font-weight:700;white-space:nowrap}.exercise .ex-note{font-size:11px;color:var(--muted);margin-bottom:11px;line-height:1.35}.sets-table{width:100%;border-spacing:0 7px;table-layout:fixed}.sets-table th{color:var(--muted);font-size:11px;text-align:left;padding-bottom:2px;font-weight:650}.sets-table th:first-child{width:44px}.sets-table th:last-child{width:37px}.sets-table td{padding-right:7px}.sets-table td:last-child{padding-right:0}.sets-table input{background:var(--surface);border:1px solid var(--border);border-radius:9px;width:100%;min-width:0;min-height:43px;color:var(--white);font-size:16px;padding:8px}.sets-table .series-n{font-size:12px;color:var(--muted)}.sets-table .remove-set{border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-weight:800;border-radius:9px;width:32px;height:39px}.exercise .ex-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.compare{color:var(--muted);font-size:12px;line-height:1.45;margin:6px 0 10px}.tab-bar{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--border);padding:9px 6px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:stretch;justify-content:space-around;gap:2px;z-index:10}.tab-bar button{border:0;background:none;color:var(--muted);flex:1;min-width:0;padding:6px 2px 3px;font-size:11px;font-weight:650}.tab-bar button.active{color:var(--accent)}.tab-bar .ico{display:block;margin-bottom:4px;height:25px}.tab-bar .ico svg{height:24px;width:24px;display:block;margin:0 auto}.quote-card{border-color:var(--accent-border);background:linear-gradient(145deg,var(--accent-soft),var(--bg));padding:21px}.quote-kicker{font-size:11px;font-weight:850;letter-spacing:.16em;color:var(--accent)}.quote-card blockquote{font-size:clamp(19px,5vw,26px);line-height:1.38;font-weight:800;margin:15px 0 12px}.quote-credit{font-size:12px;color:var(--muted);text-align:right}.goal-stack{display:grid;gap:15px}.goal-line{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.goal-line strong{color:var(--accent)}.goal-detail{font-size:12px;color:var(--muted);margin:5px 0}.goal-track{height:9px;border-radius:20px;background:var(--surface2);overflow:hidden}.goal-track i{display:block;height:100%;background:var(--accent);border-radius:20px}.tab-bar button[aria-current=page]{color:var(--accent)}#toast{position:fixed;left:50%;bottom:calc(85px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(420px,calc(100% - 26px));border-radius:12px;padding:12px 18px;background:var(--accent);color:var(--accent-on);font-size:14px;font-weight:800;display:none;z-index:30;text-align:center;box-shadow:0 7px 26px var(--shadow)}.flash{animation:pulse .5s}@keyframes pulse{0%{background:var(--accent-soft)}100%{background:transparent}}.hidden{display:none!important}.w-100{width:100%}.mb0{margin-bottom:0}.mt12{margin-top:12px}.mt16{margin-top:16px}.text-right{text-align:right}.no-margin{margin:0}.pre-wrap{white-space:pre-wrap;overflow-wrap:anywhere}.sr-only{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(min-width:660px){body{padding:28px 23px 105px}.card{padding:23px}.metric-card{min-height:140px}.template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cal-day{aspect-ratio:auto;min-height:60px}.form-row.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:360px){body{padding-inline:12px}.card{padding:14px}.grid-2{gap:8px}.template-grid{gap:7px}.template-card{padding:11px}.metric{font-size:26px}.period-label{min-width:102px}.form-row.five{grid-template-columns:repeat(2,minmax(0,1fr))}.form-row.five .field:last-child{grid-column:span 2}.stat-grid{gap:7px}.cal-day{min-height:35px;border-radius:9px}}
@@ -9,10 +9,10 @@
 .rest-clock strong{display:block;font-variant-numeric:tabular-nums;font-size:1.4rem}
 #foodMatches{display:grid;gap:4px;max-height:17rem;overflow:auto}.food-match{display:grid;text-align:left;white-space:normal}.food-match small{font-weight:400}.food-match strong{overflow-wrap:anywhere}#catalogCancel[hidden]{display:none}</style><style>#evoReport{width:100%;height:100%;max-width:none;max-height:none;inset:0;margin:0;padding:var(--screen-top,24px) var(--screen-right,16px) var(--screen-bottom,24px) var(--screen-left,16px);border:0;border-radius:0;background:var(--bg);overflow:auto}#evoReport .report-inner{max-width:730px;margin:auto}#evoReport .report-head{padding:24px 0;text-align:center}#evoReport .report-head h1{font-size:clamp(28px,8vw,48px)}#evoReport .report-done{position:sticky;bottom:0;padding:12px 0;background:var(--bg)}#evoReport .map-figures{display:flex;gap:8px}#evoReport .map-figures>*{min-width:0;flex:1}#evoReport .map-figures svg{width:100%;height:auto}#evoReport [data-region]{fill:var(--tone,var(--level0))}#weeklyHistory{margin-bottom:12px}</style><style>#stingDialog.program-builder:modal{width:100%;height:100%;max-width:none;max-height:none;inset:0;margin:0;border:0;border-radius:0;padding:var(--screen-top,24px) var(--screen-right,16px) var(--screen-bottom,24px) var(--screen-left,16px);background:var(--bg)}.program-builder form{max-width:760px;margin:auto}.builder-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}.builder-exercise{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;color:var(--ink);flex:1;min-width:0;padding:0}.builder-exercise small{display:block;margin-top:5px}.builder-thumb{flex:0 0 74px;background:var(--surface2);border-radius:10px;padding:4px}.builder-muscles{display:flex;align-items:center;justify-content:center;gap:4px}.builder-muscles svg{width:48%;height:auto;max-height:300px}.builder-thumb .builder-muscles svg{max-height:72px}.builder-footer{position:sticky;bottom:55px;padding:10px 0;background:var(--bg);z-index:2}.builder-row>[data-builder-toggle]{min-width:44px;min-height:44px}.program-builder .chip-group .chip{flex:none}</style><link rel="stylesheet" href="training-builder.css"></head>
 <body>
-<header id="labHeader"><div class="brand"><strong>STING LAB</strong><small class="sting-motto" lang="en">Float like a butterfly, sting like a bee.</small><small class="sting-translation"><em>Vole comme un papillon, pique comme une abeille.</em></small></div><button type="button" class="btn outline" id="openLabSettings" aria-label="Paramètres">⚙︎</button></header>
+<header id="appHeader"><div class="brand"><strong>STING</strong><small class="sting-motto" lang="en">Float like a butterfly, sting like a bee.</small><small class="sting-translation"><em>Vole comme un papillon, pique comme une abeille.</em></small></div><button type="button" class="btn outline" id="openAppSettings" aria-label="Paramètres">⚙︎</button></header>
 <dialog id="stingDialog"></dialog><main>
 <section id="home" class="page active" aria-labelledby="home-heading">
- <div class="row"><div><div class="eyebrow" id="homeDate"></div><p id="homeGreeting" class="eyebrow accent strong" hidden></p><h1 id="home-heading">Ton évolution.</h1></div><span class="pill">LAB · TEST</span></div>
+ <div class="row"><div><div class="eyebrow" id="homeDate"></div><p id="homeGreeting" class="eyebrow accent strong" hidden></p><h1 id="home-heading">Ton évolution.</h1></div><span class="pill">BÊTA</span></div>
  <p class="intro">Chaque jour compte. Suis tes progrès sans pression.</p>
  <div id="homeReminderCard" class="notice slim hidden" role="status"></div>
  <div id="homeMindset" class="card quote-card"><div class="quote-kicker">✦ MENTALITÉ DU JOUR</div><blockquote id="dailyQuote">Chaque jour est une occasion de progresser.</blockquote><div class="quote-credit" id="dailyQuoteAuthor">— STING</div></div>
@@ -81,35 +81,35 @@
  <div class="card"><h2>🔔 Rappels intelligents</h2><p class="hint">Rappels conditionnels dans STING quand tu ouvres l’application. Les notifications sur iPhone verrouillé ne sont pas encore disponibles : elles nécessitent un service push externe et une synchronisation sécurisée.</p><label class="check"><input id="remindersEnabled" type="checkbox"><span>Afficher mes rappels dans l’application</span></label><div class="form-row mt12"><label class="field">Créatine à partir de<input id="creatineReminderTime" type="time" value="20:00"></label><label class="field">Repas à partir de<input id="foodReminderTime" type="time" value="21:00"></label></div><button type="button" class="btn secondary" id="saveReminderSettings">Enregistrer les rappels</button><div id="reminderStatus" class="small muted mt12"></div></div>
  <div class="card"><h2>💾 Sauvegarde et paramètres</h2><div id="trackingControls"></div><div class="notice slim">Tes données sont enregistrées dans ce navigateur, sur cet appareil. Effacer les données Safari peut les supprimer. <strong>Exporte une sauvegarde chaque dimanche dans Fichiers/iCloud Drive.</strong></div><div class="actions"><button type="button" class="btn" id="exportBtn">↓ Exporter JSON</button></div><p class="small muted mt12" id="backupStatus">Dernière sauvegarde : non renseignée.</p><p class="hint">La sauvegarde doit être conservée hors de l’application (Fichiers / iCloud Drive). Un rappel s’affichera ici si elle date de plus de 7 jours.</p><label class="field mt16">Importer une sauvegarde JSON<input id="importFile" type="file" accept=".json,application/json"></label><p class="hint">L'importation remplace les données présentes après confirmation. Compatible avec les sauvegardes STING V1.</p><hr class="divider"><h3>Objectifs facultatifs</h3><p class="hint">À définir uniquement quand ton professionnel de santé aura validé ta reprise alimentaire et sportive.</p><div class="form-row"><label class="field">Calories quotidiennes<input id="calGoal" type="number" min="0" max="10000" step="10" placeholder="Non défini"></label><label class="field">Protéines (g)<input id="proGoal" type="number" min="0" max="1000" step="1" placeholder="Non défini"></label></div><button class="btn secondary" type="button" id="saveGoals">Enregistrer les objectifs</button></div>
 </section>
-<section id="labSettings" class="page" aria-labelledby="labSettingsHeading">
+<section id="appSettings" class="page" aria-labelledby="appSettingsHeading">
   <div class="settings-heading">
-    <button type="button" class="btn outline" id="backFromLabSettings" aria-label="Retour">←</button>
-    <h1 id="labSettingsHeading" tabindex="-1">Paramètres<span class="accent">.</span></h1>
+    <button type="button" class="btn outline" id="backFromAppSettings" aria-label="Retour">←</button>
+    <h1 id="appSettingsHeading" tabindex="-1">Paramètres<span class="accent">.</span></h1>
   </div>
   <div class="card">
     <h2>Profil</h2>
     <label class="field">Prénom
-      <input id="labFirstName" type="text" autocomplete="given-name" maxlength="50">
+      <input id="appFirstName" type="text" autocomplete="given-name" maxlength="50">
     </label>
   </div>
   <div class="card">
     <h2>Apparence</h2>
     <label class="field">Thème
-      <select id="labTheme">
+      <select id="appTheme">
         <option value="original">Vert STING</option>
         <option value="gold">Doré</option>
         <option value="ocean">Bleu océan</option>
         <option value="red">Rouge</option>
       </select>
     </label>
-    <div class="divider"></div><h3>Couleurs par onglet</h3><p class="hint">Garde la couleur générale ou personnalise chaque onglet indépendamment.</p><div id="labTabColors"></div><button type="button" class="btn outline sm mt12" id="resetTabColors">Utiliser la couleur générale partout</button>
+    <div class="divider"></div><h3>Couleurs par onglet</h3><p class="hint">Garde la couleur générale ou personnalise chaque onglet indépendamment.</p><div id="appTabColors"></div><button type="button" class="btn outline sm mt12" id="resetTabColors">Utiliser la couleur générale partout</button>
   </div>
   <div class="card">
     <h2>Visibilité</h2>
-    <p class="hint" id="labVisibilityHint">ON : visible. OFF : masqué. Tes données restent enregistrées.</p>
-    <div id="labVisibility" aria-describedby="labVisibilityHint"></div>
+    <p class="hint" id="appVisibilityHint">ON : visible. OFF : masqué. Tes données restent enregistrées.</p>
+    <div id="appVisibility" aria-describedby="appVisibilityHint"></div>
   </div>
-  <button type="button" class="btn outline" id="resetLabPreferences">Réinitialiser l’apparence et la visibilité</button>
+  <button type="button" class="btn outline" id="resetAppPreferences">Réinitialiser l’apparence et la visibilité</button>
 </section>
 </main>
 <nav class="tab-bar" aria-label="Navigation principale"><button type="button" class="active" data-page="home" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Accueil</button><button type="button" data-page="food" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v8m3-8v8M4 7h3m-1.5 4v10M16 3c-4 3-4 9 0 11h3V3zM18 14v7"/></svg></span>Repas</button><button type="button" data-page="body" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-3 0-5 2-5 5v2l-3 4v7h16v-7l-3-4V8c0-3-2-5-5-5zM9 9h6M9 14h6"/></svg></span>Corps</button><button type="button" data-page="training" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9v6m3-9v12m3-9v6m8-6v6m3-9v12m3-9v6M8 12h8"/></svg></span>Sport</button><button type="button" data-page="stats" ><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V12m5 8V8m5 12V4m5 16v-9M2 21h20"/></svg></span>Bilans</button></nav>
@@ -123,7 +123,7 @@
 <script>(()=>{
 'use strict';
 // STING utilise une clé de stockage propre à la bêta.
-const STORAGE_KEY='sting_lab_v1';
+const STORAGE_KEY='sting_v1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const QUOTES=[{"text": "Le progrès ne demande pas la permission.", "author": "STING · citation originale"}, {"text": "Ta seule compétition, c’est celui que tu étais hier.", "author": "STING · citation originale"}, {"text": "La discipline commence quand l’envie s’arrête.", "author": "STING · citation originale"}, {"text": "Chaque répétition construit une version de toi.", "author": "STING · citation originale"}, {"text": "Les résultats se gagnent les jours ordinaires.", "author": "STING · citation originale"}, {"text": "Ne négocie pas avec tes excuses.", "author": "STING · citation originale"}, {"text": "Ce que tu répètes finit par te définir.", "author": "STING · citation originale"}, {"text": "Le travail silencieux produit les victoires visibles.", "author": "STING · citation originale"}, {"text": "Ton futur se construit dans la séance d’aujourd’hui.", "author": "STING · citation originale"}, {"text": "Une journée difficile reste une journée où tu peux avancer.", "author": "STING · citation originale"}, {"text": "La constance bat les élans de motivation.", "author": "STING · citation originale"}, {"text": "Fais aujourd’hui ce que ton futur toi te remerciera d’avoir fait.", "author": "STING · citation originale"}, {"text": "Un entraînement à la fois. Un progrès à la fois.", "author": "STING · citation originale"}, {"text": "Tu ne contrôles pas tout, mais tu contrôles ton engagement.", "author": "STING · citation originale"}, {"text": "Le mental se travaille autant que le corps.", "author": "STING · citation originale"}, {"text": "La victoire commence par le fait de se présenter.", "author": "STING · citation originale"}, {"text": "L’effort d’aujourd’hui prépare la force de demain.", "author": "STING · citation originale"}, {"text": "Ne cherche pas la facilité. Cherche la régularité.", "author": "STING · citation originale"}, {"text": "Les petites victoires finissent par peser lourd.", "author": "STING · citation originale"}, {"text": "Quand tu ralentis, continue d’avancer.", "author": "STING · citation originale"}, {"text": "La patience est une forme de puissance.", "author": "STING · citation originale"}, {"text": "Ne compte pas les excuses. Compte les séances.", "author": "STING · citation originale"}, {"text": "Ce qui semble impossible devient familier avec la pratique.", "author": "STING · citation originale"}, {"text": "La réussite n’est pas un hasard répété.", "author": "STING · citation originale"}, {"text": "Construis des habitudes, pas des promesses.", "author": "STING · citation originale"}, {"text": "Une séance imparfaite vaut mieux qu’une excuse parfaite.", "author": "STING · citation originale"}, {"text": "Sois plus fidèle à ton objectif qu’à ton humeur.", "author": "STING · citation originale"}, {"text": "Ton effort n’a pas besoin de témoins.", "author": "STING · citation originale"}, {"text": "Le travail d’aujourd’hui est la confiance de demain.", "author": "STING · citation originale"}, {"text": "Ta discipline est ton avantage quand personne ne regarde.", "author": "STING · citation originale"}, {"text": "Un jour de plus à tenir tes engagements.", "author": "STING · citation originale"}, {"text": "Le courage, c’est aussi recommencer doucement.", "author": "STING · citation originale"}, {"text": "La force se construit avec du temps et de la méthode.", "author": "STING · citation originale"}, {"text": "Le progrès durable ne se précipite pas.", "author": "STING · citation originale"}, {"text": "Répète les bons gestes jusqu’à ce qu’ils deviennent naturels.", "author": "STING · citation originale"}, {"text": "Ton engagement est plus important que ta vitesse.", "author": "STING · citation originale"}, {"text": "L’ambition donne la direction. La régularité fait le chemin.", "author": "STING · citation originale"}, {"text": "Une répétition de plus dans le bon sens.", "author": "STING · citation originale"}, {"text": "Ta meilleure version se construit, elle ne s’improvise pas.", "author": "STING · citation originale"}, {"text": "Fais de la constance ton superpouvoir.", "author": "STING · citation originale"}, {"text": "Chaque effort compte, même quand il ne se voit pas.", "author": "STING · citation originale"}, {"text": "Avance avec intention, pas avec précipitation.", "author": "STING · citation originale"}, {"text": "Ce n’est pas la séance parfaite qui compte, c’est le retour.", "author": "STING · citation originale"}, {"text": "Le résultat vient après le travail, jamais avant.", "author": "STING · citation originale"}, {"text": "Ce que tu fais souvent compte plus que ce que tu fais parfois.", "author": "STING · citation originale"}, {"text": "Ne laisse pas une mauvaise journée devenir une mauvaise semaine.", "author": "STING · citation originale"}, {"text": "Travaille avec patience. Progresse avec fierté.", "author": "STING · citation originale"}, {"text": "La détermination se mesure dans la durée.", "author": "STING · citation originale"}, {"text": "Le plus dur est parfois de commencer. Commence.", "author": "STING · citation originale"}, {"text": "Ton histoire s’écrit dans tes habitudes.", "author": "STING · citation originale"}, {"text": "Ce n’est pas la puissance de tes coups qui compte, mais ta capacité à avancer malgré les coups.", "author": "Rocky Balboa · Rocky Balboa (2006) · adaptation libre"}, {"text": "Un pas après l’autre. Un coup après l’autre.", "author": "Rocky Balboa · Creed II · formulation inspirée, non littérale"}, {"text": "Reste dur.", "author": "David Goggins · adaptation de « Stay hard »"}, {"text": "Rien n’est impossible.", "author": "Muhammad Ali · adaptation du slogan « Impossible is nothing »"}, {"text": "Bâtis ton endurance jour après jour.", "author": "STING · citation originale"}, {"text": "Protège ta discipline quand personne ne regarde.", "author": "STING · citation originale"}, {"text": "Honore tes engagements envers toi-même.", "author": "STING · citation originale"}, {"text": "Renforce ton mental par des actions concrètes.", "author": "STING · citation originale"}, {"text": "Respecte ton rythme et poursuis tes efforts.", "author": "STING · citation originale"}, {"text": "Poursuis tes objectifs avec patience.", "author": "STING · citation originale"}, {"text": "Affirme ta volonté dans les petits choix.", "author": "STING · citation originale"}, {"text": "Défends ton temps d’entraînement.", "author": "STING · citation originale"}, {"text": "Cultive l’habitude de recommencer.", "author": "STING · citation originale"}, {"text": "Entretiens la flamme de ton ambition.", "author": "STING · citation originale"}, {"text": "Élève ton niveau sans brûler les étapes.", "author": "STING · citation originale"}, {"text": "Développe ta constance au quotidien.", "author": "STING · citation originale"}, {"text": "Soutiens ta progression avec lucidité.", "author": "STING · citation originale"}, {"text": "Affûte ton attention sur le prochain effort.", "author": "STING · citation originale"}, {"text": "Préserve ton énergie pour durer.", "author": "STING · citation originale"}, {"text": "Assume les jours difficiles avec courage.", "author": "STING · citation originale"}, {"text": "Travaille pour le progrès, pas pour les applaudissements.", "author": "STING · citation originale"}, {"text": "Améliore un détail à chaque séance.", "author": "STING · citation originale"}, {"text": "Nourris ton corps avec intelligence.", "author": "STING · citation originale"}, {"text": "Garde les yeux sur ton chemin.", "author": "STING · citation originale"}, {"text": "Consolide tes bases avant de viser plus haut.", "author": "STING · citation originale"}, {"text": "Accueille chaque progrès, même discret.", "author": "STING · citation originale"}, {"text": "Prépare ta prochaine victoire en silence.", "author": "STING · citation originale"}, {"text": "Choisis la discipline plutôt que l’excuse.", "author": "STING · citation originale"}, {"text": "Mets ton énergie au service de ton objectif.", "author": "STING · citation originale"}, {"text": "Transforme tes intentions en habitudes.", "author": "STING · citation originale"}, {"text": "Fais du sport un rendez-vous avec toi-même.", "author": "STING · citation originale"}, {"text": "Cherche la progression, pas la perfection.", "author": "STING · citation originale"}, {"text": "Pratique la patience du combattant.", "author": "STING · citation originale"}, {"text": "Accepte les pauses nécessaires sans abandonner.", "author": "STING · citation originale"}, {"text": "Reconnais le chemin déjà parcouru.", "author": "STING · citation originale"}, {"text": "Recommence même après un jour difficile.", "author": "STING · citation originale"}, {"text": "Grandis en respectant tes limites.", "author": "STING · citation originale"}, {"text": "Persévère quand le chemin semble long.", "author": "STING · citation originale"}, {"text": "Résiste à la tentation d’abandonner.", "author": "STING · citation originale"}, {"text": "Avance sans te comparer aux autres.", "author": "STING · citation originale"}, {"text": "Reste fidèle à ta méthode.", "author": "STING · citation originale"}, {"text": "Tiens tes promesses raisonnables.", "author": "STING · citation originale"}, {"text": "Continue à avancer avec méthode.", "author": "STING · citation originale"}, {"text": "Apprends de chaque séance.", "author": "STING · citation originale"}, {"text": "Reviens au travail dès que tu le peux.", "author": "STING · citation originale"}, {"text": "Engage ton énergie dans l’essentiel.", "author": "STING · citation originale"}, {"text": "Ose un nouveau départ aujourd’hui.", "author": "STING · citation originale"}, {"text": "Crée des victoires que personne ne voit.", "author": "STING · citation originale"}, {"text": "Décide d’être régulier.", "author": "STING · citation originale"}, {"text": "Investis dans tes efforts futurs.", "author": "STING · citation originale"}];
 function quoteIndex(date){const day=Math.floor(Date.UTC(...date.split("-").map((x,i)=>i===1?Number(x)-1:Number(x)))/86400000);const cycle=Math.floor(day/100);let order=Array.from({length:QUOTES.length},(_,i)=>i);let seed=(cycle+1987)>>>0;for(let i=order.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[order[i],order[j]]=[order[j],order[i]]}return order[((day%100)+100)%100]}
@@ -279,14 +279,14 @@ function summaryValues(pts){const vals=pts.filter(p=>p.value!==null&&Number.isFi
 function numberOrDash(x,d=1){return x===null||x===undefined?'—':fmt(x,d)}
 function diffText(v,prior,unit='',digits=1){if(v===null||prior===null||!Number.isFinite(v)||!Number.isFinite(prior))return 'Comparaison indisponible (données insuffisantes le mois précédent).';const delta=v-prior;return `${delta>0?'+':delta<0?'−':''}${fmt(Math.abs(delta),digits)} ${unit} par rapport au mois précédent`}
 function infoCell(label,value,detail=''){return `<div><div class="label">${safe(label)}</div><div class="number">${safe(value)}</div>${detail?`<div class="sub">${safe(detail)}</div>`:''}</div>`}
-function go(page){if(!$('#'+page)?.classList.contains('page'))return;view.page=page;applyTabColors();$('#labHeader').hidden=page==='labSettings';$('.tab-bar').hidden=page==='labSettings';$$('.page').forEach(x=>x.classList.toggle('active',x.id===page));$$('.tab-bar [data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'instant'});render()}
+function go(page){if(!$('#'+page)?.classList.contains('page'))return;view.page=page;applyTabColors();$('#appHeader').hidden=page==='appSettings';$('.tab-bar').hidden=page==='appSettings';$$('.page').forEach(x=>x.classList.toggle('active',x.id===page));$$('.tab-bar [data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'instant'});render()}
 function render(){renderHome();renderFood();renderBody();renderTraining();renderStats();renderReminderStatus();renderBackupStatus();renderSting();renderDraftNotice()}
 function renderHome(){const date=today(),f=foodTotal(date),w=weights(),last=w.length?w[w.length-1]:null;$('#homeDate').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});$('#homeKcal').textContent=fmt(f.kcal,0);$('#homeProtein').textContent=fmt(f.protein);$('#homeCarbs').textContent=fmt(f.carbs)+' g';$('#homeFat').textContent=fmt(f.fat)+' g';$('#homeWater').textContent=fmt(f.water,0);$('#homeWeight').textContent=last?fmt(last.weight):'—';$('#homeWeightDate').textContent=last?'Mesuré le '+dayName(last.date):'';$('#creatineHome').checked=!!db.habits[date];const q=QUOTES[quoteIndex(date)];$('#dailyQuote').textContent='« '+q.text+' »';$('#dailyQuoteAuthor').textContent='— '+q.author;$('#homeKcalBar').style.width=db.goals.cal?Math.min(100,f.kcal/n(db.goals.cal)*100)+'%':'0';$('#homeProteinBar').style.width=db.goals.pro?Math.min(100,f.protein/n(db.goals.pro)*100)+'%':'0';const t=workouts()[0];$('#homeLastWorkout').textContent=t?`${dayName(t.date)} · ${t.type||'Séance'}`:'Aucune séance enregistrée.'}
 
 function renderGoalProgress(){const date=$('#foodForm').elements.namedItem('date').value||today(),f=foodTotal(date);$('#foodGoalDate').textContent=dayShort(date);const goals=[['🔥 Calories',f.kcal,n(db.goals.cal),'kcal',0],['🥩 Protéines',f.protein,n(db.goals.pro),'g',1]];$('#foodGoalsProgress').closest('.card').hidden=!db.tracking.kcal&&!db.tracking.protein;$('#foodGoalsProgress').innerHTML=goals.filter((_,index)=>db.tracking[index===0?'kcal':'protein']).map(([label,consumed,goal,unit,digits])=>{if(!goal)return `<div class="subcard"><div class="goal-line"><span>${label}</span><strong>${fmt(consumed,digits)} ${unit}</strong></div><div class="goal-detail">Objectif non défini · ouvre « Calculer mes objectifs » ci-dessous.</div></div>`;const remain=Math.max(0,goal-consumed),over=Math.max(0,consumed-goal),progress=Math.min(100,consumed/goal*100);return `<div><div class="goal-line"><span>${label}</span><strong>${over?fmt(over,digits)+' '+unit+' au-dessus':remain?fmt(remain,digits)+' '+unit+' restants':'Objectif atteint ✓'}</strong></div><div class="goal-detail">${fmt(consumed,digits)} / ${fmt(goal,digits)} ${unit} · ${Math.round(consumed/goal*100)} %</div><div class="goal-track"><i style="background:${(unit==='kcal'&&db.goals.profile?.mode==='loss'?consumed<=goal:consumed>=goal)?'var(--accent)':'var(--accent-border)'};width:${progress}%"></i></div></div>`}).join('')}
 function reminderMessages(){if(!db.reminders.enabled)return [];const t=new Date(),time=pad2(t.getHours())+':'+pad2(t.getMinutes()),day=today(),r=db.reminders,out=[];if(db.tracking.creatine&&time>=(r.creatine||'20:00')&&!db.habits[day])out.push('💊 Créatine non cochée');if((db.tracking.kcal||db.tracking.protein)&&time>=(r.food||'21:00')&&foodTotal(day).entries===0)out.push('🍽️ Aucun repas enregistré');return out}
 function renderReminderStatus(){const el=$('#reminderStatus'),home=$('#homeReminderCard');if(!db.reminders.enabled){el.textContent='Rappels désactivés.';home.classList.add('hidden');return}const messages=reminderMessages();el.textContent=messages.length?'À vérifier aujourd’hui : '+messages.join(' · '):'Aucun rappel en attente pour le moment.';home.classList.toggle('hidden',!messages.length);home.textContent=messages.length?'🔔 Rappels du jour : '+messages.join(' · '):''}
-function renderBackupStatus(){const d=localStorage.getItem('sting_lab_lastExportDate');const old=!d||!validDate(d)||Math.floor((Date.now()-new Date(d+'T12:00:00').getTime())/86400000)>=7;$('#backupStatus').textContent=(d?'Dernier export demandé : '+dayName(d)+'. ':'Aucune sauvegarde exportée enregistrée. ')+(old?'⚠️ Pense à exporter ton JSON vers Fichiers / iCloud Drive.':'✓ Pense à conserver ton fichier hors de STING.')}
+function renderBackupStatus(){const d=localStorage.getItem('sting_lastExportDate');const old=!d||!validDate(d)||Math.floor((Date.now()-new Date(d+'T12:00:00').getTime())/86400000)>=7;$('#backupStatus').textContent=(d?'Dernier export demandé : '+dayName(d)+'. ':'Aucune sauvegarde exportée enregistrée. ')+(old?'⚠️ Pense à exporter ton JSON vers Fichiers / iCloud Drive.':'✓ Pense à conserver ton fichier hors de STING.')}
 
 function setFormInput(form,key,value){const item=form.elements.namedItem(key);if(item)item.value=value===null||value===undefined?'':value}
 function resetFoodForm(){const f=$('#foodForm');f.reset();setFormInput(f,'date',view.foodDate);setFormInput(f,'editingId','');$('#foodFormHeading').textContent='Saisie rapide';$('#foodSave').textContent='+ Enregistrer';$('#foodCancel').classList.add('hidden')}
@@ -352,7 +352,7 @@ $('#restToggle').addEventListener('click', () => {
 $('#restReset').addEventListener('click', resetRestClock);
 document.addEventListener('visibilitychange', renderRestClock);
 function closeWorkout(){sessionStart=null;resetRestClock();view.workoutTemplate=null;view.editingTrainingId=null;$('#workoutChoices').classList.remove('hidden');$('#workoutEditor').classList.add('hidden');$('#workoutForm').reset();window.scrollTo({top:0,behavior:'instant'})}
-function saveWorkout(event){event.preventDefault();const previous=db.training.find(s=>s.id===view.editingTrainingId);const t=templateById(view.workoutTemplate);if(!t&&!previous)return;const date=$('#workoutDate').value;if(!validDate(date)){alert('Choisis une date valide.');return}const exercises=[];let error='';for(const block of $$('#workoutExercises .exercise')){const sets=[];for(const row of block.querySelectorAll('tbody tr')){const ws=row.querySelector('.set-weight').value,rs=row.querySelector('.set-reps').value;if(ws===''&&rs==='')continue;if(ws===''||rs===''){error='Chaque série enregistrée doit avoir un poids et un nombre de répétitions. Supprime ou vide une série non effectuée.';break}const w=Number(ws),r=Number(rs);if(!Number.isFinite(w)||!Number.isInteger(r)||w<0||w>1000||r<1||r>200){error='Poids ou répétitions invalides.';break}sets.push({weight:w,reps:r})}if(error)break;if(sets.length)exercises.push({id:block.dataset.exercise,sets})}if(error){alert(error);return}if(!exercises.length){alert('Renseigne au moins une série effectuée avant d’enregistrer la séance.');return}const oldId=view.editingTrainingId;const record={id:oldId||activeSessionId||uuid(),date,type:previous?.type||t.title,kind:'program',templateId:view.workoutTemplate,exercises,notes:$('#workoutNotes').value.slice(0,900),durationSeconds:sessionDuration(previous,date),createdAt:previous?.createdAt||Date.now()};if(update(()=>{if(oldId){const i=db.training.findIndex(x=>String(x.id)===String(oldId));if(i<0)throw Error('Séance introuvable');db.training[i]={...db.training[i],...record}}else if(!db.training.some(x=>x.id===record.id))db.training.push(record)},oldId?'Séance modifiée ✓':'Séance enregistrée ✓')){clearSessionDraft();closeWorkout();renderDraftNotice();showSessionReport(record)}}
+function saveWorkout(event){event.preventDefault();const previous=db.training.find(s=>s.id===view.editingTrainingId);const t=templateById(view.workoutTemplate);if(!t&&!previous)return;const date=$('#workoutDate').value;if(!validDate(date)){alert('Choisis une date valide.');return}const exercises=[];let error='';for(const block of $$('#workoutExercises .exercise')){const sets=[];for(const row of block.querySelectorAll('tbody tr')){const ws=row.querySelector('.set-weight').value,rs=row.querySelector('.set-reps').value;if(ws===''&&rs==='')continue;if(ws===''||rs===''){error='Chaque série enregistrée doit avoir un poids et un nombre de répétitions. Supprime ou vide une série non effectuée.';break}const w=Number(ws),r=Number(rs);if(!Number.isFinite(w)||!Number.isInteger(r)||w<0||w>1000||r<1||r>200){error='Poids ou répétitions invalides.';break}sets.push({weight:w,reps:r})}if(error)break;if(sets.length)exercises.push({id:block.dataset.exercise,sets})}if(error){alert(error);return}if(!exercises.length){alert('Renseigne au moins une série effectuée avant d’enregistrer la séance.');return}const oldId=view.editingTrainingId;const record={id:oldId||activeSessionId||uuid(),date,type:previous?.type||t.title,kind:'program',templateId:view.workoutTemplate,exercises,notes:$('#workoutNotes').value.slice(0,900),durationSeconds:sessionDuration(previous,date),createdAt:previous?previous.createdAt:Date.now()};if(update(()=>{if(oldId){const i=db.training.findIndex(x=>String(x.id)===String(oldId));if(i<0)throw Error('Séance introuvable');db.training[i]={...db.training[i],...record}}else if(!db.training.some(x=>x.id===record.id))db.training.push(record)},oldId?'Séance modifiée ✓':'Séance enregistrée ✓')){clearSessionDraft();closeWorkout();renderDraftNotice();showSessionReport(record)}}
 function renderTraining(){const sessions=workouts();$('#workoutCount').textContent=sessions.length+' séances';const visible=sessions.slice(0,view.trainingListLimit);$('#trainingList').innerHTML=visible.length?visible.map(s=>{const program=s.kind==='program';const completed=program?(s.exercises||[]).reduce((total,e)=>total+(e.sets?.length||0),0):0;const text=s.type||'Séance';const detail=program?`${s.exercises?.length||0} exercices · ${completed} séries${s.notes?' · '+s.notes:''}`:`${s.minutes?fmt(s.minutes,0)+' min · ':''}${s.notes||'Ancienne séance (V1)'}`;return `<div class="list-item"><div class="row top"><div style="flex:1;min-width:0"><button type="button" class="btn outline sm" data-session-report="${safe(s.id)}">${dayName(s.date)} · ${safe(text)} ›</button><div class="item-detail pre-wrap">${safe(detail)}</div></div><div class="actions">${program?`<button type="button" class="btn outline sm" data-edit-training="${safe(s.id)}">Modifier</button>`:''}<button type="button" class="btn secondary sm" data-delete-type="training" data-id="${safe(s.id)}" aria-label="Supprimer séance">×</button></div></div></div>`}).join('')+(sessions.length>view.trainingListLimit?'<button type="button" class="btn outline full mt12" data-more-training>Afficher 20 séances de plus</button>':''):'<div class="empty">Pas de séance enregistrée pour le moment.</div>';
  const select=$('#exerciseSelect'),old=select.value||'smith';select.innerHTML=alphabeticalExercises(exerciseLabels()).map(([id,label])=>`<option value="${id}">${safe(label)}</option>`).join('');select.value=exerciseLabel(old)!==old?old:'smith';const id=select.value,history=exerciseHistory(id),exerciseMetric=view.exerciseMetric,unit={weight:'kg',reps:'reps',volume:'kg·reps'}[exerciseMetric],pts=history.map((r,i)=>({date:r.date,label:dayShort(r.date),value:r[exerciseMetric]}));$$('[data-exercise-metric]').forEach(b=>b.classList.toggle('active',b.dataset.exerciseMetric===exerciseMetric));drawChart('#exerciseChart',pts,unit,'exerciseChartInfo',{digits:exerciseMetric==='reps'?0:1,wide:history.length>14});const first=history[0],last=history.at(-1);const personal=history.length?history.reduce((best,r)=>r.weight>best.weight?r:best,history[0]):null;$('#exerciseStats').innerHTML=[infoCell('Meilleure charge',personal?fmt(personal.weight)+' kg':'—',personal?dayShort(personal.date):''),infoCell('Dernière performance',last?`${fmt(last.weight)} kg × ${fmt(last.reps,0)}`:'—',last?dayShort(last.date):''),infoCell('Variation depuis le début',first&&last&&history.length>1?`${last.weight-first.weight>=0?'+':''}${fmt(last.weight-first.weight)} kg`:'—'),infoCell('Séances consignées',history.length)].join('')}
 function calendarMarkup(month,kind){const [y,m]=month.split('-').map(Number),offset=(new Date(y,m-1,1).getDay()+6)%7,total=lastDay(month),selected=kind==='creatine'?view.calendarCreatineDate:view.calendarSportDate;const days=['L','M','M','J','V','S','D'];let s=days.map(d=>`<span class="weekday">${d}</span>`).join('');for(let j=0;j<offset;j++)s+='<span class="cal-space"></span>';for(let d=1;d<=total;d++){const date=month+'-'+pad2(d),on=!!db.habits[date],sessions=db.training.filter(x=>x.date===date),gym=sessions.some(isGym);let clazz='cal-day';if(kind==='creatine'&&on)clazz+=' checked';if(kind==='sport'&&gym)clazz+=' workout';if(date===selected)clazz+=' selected';if(date>today())clazz+=' future';const label=kind==='creatine'?(on?'créatine prise':'pas de créatine enregistrée'):(gym?`${sessions.filter(isGym).length} séance(s) salle`:'aucune séance');s+=`<button type="button" class="${clazz}" data-calendar="${kind}" data-day="${date}" ${kind==='creatine'&&date>today()?'disabled':''} aria-label="${safe(dayName(date))} : ${safe(label)}" aria-pressed="${date===selected}">${d}</button>`}return `<div class="calendar">${s}</div>`}
@@ -377,7 +377,7 @@ function saveFood(e){e.preventDefault();const f=new FormData(e.target),date=Stri
  const nutritionProvided=['kcal','protein','carbs','fat'].some(k=>String(f.get(k)??'')!=='');if(!nutritionProvided&&obj.waterMl===0&&!String(f.get('name')||'').trim()){alert('Renseigne au moins une valeur. Pour l’eau uniquement, tu peux utiliser les boutons + eau.');return}
  const editingId=String(f.get('editingId')||'');const old=editingId?db.food.find(x=>String(x.id)===editingId):null;const entry={date,...obj,id:old?.id||uuid(),name:String(f.get('name')||'').trim(),qty:String(f.get('qty')||'').trim()};if(update(()=>{if(old){const idx=db.food.findIndex(x=>String(x.id)===editingId);db.food[idx]={...db.food[idx],...entry}}else db.food.push(entry)},old?'Saisie modifiée ✓':'Saisie nutritionnelle ajoutée ✓')){view.foodDate=date;resetFoodForm();view.foodMonth=date.slice(0,7);render()}}
 function deleteRecord(type,id){if(!['food','body','training'].includes(type))return;const arr=db[type];if(!arr.find(x=>String(x.id)===String(id)))return;if(!confirm('Supprimer définitivement cette entrée ?'))return;if(update(()=>{db[type]=arr.filter(x=>String(x.id)!==String(id))},'Entrée supprimée')){if(type==='food')resetFoodForm();if(type==='body')resetBodyForm();if(type==='training'&&view.editingTrainingId===id)closeWorkout()}}
-function saveExport(){const str=JSON.stringify(db,null,2),blob=new Blob([str],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='sting-lab-sauvegarde-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),12000);localStorage.setItem('sting_lab_lastExportDate',today());renderBackupStatus();notify('Sauvegarde prête · garde-la sur iCloud Drive')}
+function saveExport(){const str=JSON.stringify(db,null,2),blob=new Blob([str],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='sting-sauvegarde-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),12000);localStorage.setItem('sting_lastExportDate',today());renderBackupStatus();notify('Sauvegarde prête · garde-la sur iCloud Drive')}
 async function saveImport(e){const file=e.target.files?.[0];if(!file)return;if(file.size>70*1024*1024){alert('Sauvegarde trop volumineuse (70 Mo maximum).');e.target.value='';return}try{const data=JSON.parse(await file.text());if(!data||typeof data!=='object'||!Array.isArray(data.food)||!Array.isArray(data.body)||!Array.isArray(data.training)||!data.habits||typeof data.habits!=='object')throw Error('Ce fichier ne ressemble pas à une sauvegarde STING.');if(!confirm('Cette opération va REMPLACER tes données actuelles par le contenu de la sauvegarde. Continuer ?'))return;const backup=JSON.stringify(db);db=data;initDb();initSting();if(!persist()){db=JSON.parse(backup);return}view.foodDate=today();view.trainingListLimit=15;resetFoodForm();resetBodyForm();closeWorkout();render();$('#calGoal').value=db.goals.cal||'';$('#proGoal').value=db.goals.pro||'';$('#remindersEnabled').checked=!!db.reminders.enabled;$('#creatineReminderTime').value=db.reminders.creatine||'20:00';$('#foodReminderTime').value=db.reminders.food||'21:00';notify('Sauvegarde importée ✓')}catch(err){alert('Importation impossible : '+err.message)}finally{e.target.value=''}}
 function changeMonth(area,step){if(area==='food'){const m=shiftMonth(view.foodDate.slice(0,7),step);selectFoodDay(m+'-'+pad2(Math.min(Number(view.foodDate.slice(8)),lastDay(m))));return;}const key=area+'Month';view[key]=shiftMonth(view[key],step);if(area==='stats'){view.calendarCreatineDate=null;view.calendarSportDate=null;}render()}
 // Contrôles dynamiques (les listes, calendriers et exercices sont reconstruits après sauvegarde).
@@ -772,7 +772,7 @@ async function lookup(raw){
     let product=local?.product;
     if(!product){
       let p;
-      const key='sting-lab-barcode-v1:'+code;
+      const key='sting-barcode-v1:'+code;
       try{p=JSON.parse(localStorage.getItem(key)||'null')}catch{}
       if(!p){
         const res=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,brands,nutriments,nutrition_data_per,serving_size',{signal:AbortSignal.timeout(12000)});
@@ -877,12 +877,12 @@ $('#workoutExercises').addEventListener('click',event=>{
 
 
 // Les identifiants restent compatibles avec les préférences enregistrées.
-const labPreferencesKey = 'sting_lab_preferences_v1';
-const labThemeSelect = $('#labTheme');
-const labFirstNameInput = $('#labFirstName');
+const appPreferencesKey = 'sting_preferences_v1';
+const appThemeSelect = $('#appTheme');
+const appFirstNameInput = $('#appFirstName');
 const homeGreeting = $('#homeGreeting');
-const labTabs = {food:'Repas', body:'Corps', training:'Sport', stats:'Bilans'};
-const labSections = {
+const appTabs = {food:'Repas', body:'Corps', training:'Sport', stats:'Bilans'};
+const appSections = {
   homeMindset:'Mentalité du jour sur l’accueil',
   homeRoutines:'Routines sur l’accueil',
   homeReminderCard:'Rappels sur l’accueil',
@@ -890,34 +890,34 @@ const labSections = {
   foodGoalsProgress:'Progression dans Repas',
   routineStats:'Routines dans Bilans',
 };
-let labPreferences = {theme:'gold', tabColors:{}, hidden:[], firstName:''};
-let labPreviousPage = 'home';
+let appPreferences = {theme:'gold', tabColors:{}, hidden:[], firstName:''};
+let appPreviousPage = 'home';
 try {
-  const saved = JSON.parse(localStorage.getItem(labPreferencesKey));
-  if ([...labThemeSelect.options].some(option => option.value === saved?.theme)) {
-    labPreferences.theme = saved.theme;
+  const saved = JSON.parse(localStorage.getItem(appPreferencesKey));
+  if ([...appThemeSelect.options].some(option => option.value === saved?.theme)) {
+    appPreferences.theme = saved.theme;
   }
-  if (saved?.tabColors && typeof saved.tabColors==='object') {for(const key of ['home','food','body','training','stats'])if(['gold','original','ocean','red'].includes(saved.tabColors[key]))labPreferences.tabColors[key]=saved.tabColors[key];}
-  if (Array.isArray(saved?.hidden)) labPreferences.hidden = saved.hidden;
+  if (saved?.tabColors && typeof saved.tabColors==='object') {for(const key of ['home','food','body','training','stats'])if(['gold','original','ocean','red'].includes(saved.tabColors[key]))appPreferences.tabColors[key]=saved.tabColors[key];}
+  if (Array.isArray(saved?.hidden)) appPreferences.hidden = saved.hidden;
   if (typeof saved?.firstName === 'string') {
-    labPreferences.firstName = saved.firstName.trim().slice(0, labFirstNameInput.maxLength);
+    appPreferences.firstName = saved.firstName.trim().slice(0, appFirstNameInput.maxLength);
   }
 } catch {}
 
-function isLabPageHidden(page) {
-  return Object.hasOwn(labTabs, page) && labPreferences.hidden.includes(page);
+function isAppPageHidden(page) {
+  return Object.hasOwn(appTabs, page) && appPreferences.hidden.includes(page);
 }
 
 
 const tabColorLabels={home:'Accueil',food:'Nutrition',training:'Sport',body:'Corps',stats:'Bilans'};
 const tabColorHues={gold:46,original:89,ocean:213,red:0};
 const tabColorControls=new Map();
-function effectiveTabColor(page){return labPreferences.tabColors?.[page]||labPreferences.theme;}
+function effectiveTabColor(page){return appPreferences.tabColors?.[page]||appPreferences.theme;}
 function applyTabColors(){
  const theme=effectiveTabColor(view.page);
  document.documentElement.dataset.theme=theme;
  for(const [page,control] of tabColorControls){
-   control.select.value=labPreferences.tabColors?.[page]||'';
+   control.select.value=appPreferences.tabColors?.[page]||'';
    control.dot.style.background='hsl('+tabColorHues[effectiveTabColor(page)]+' 95% 67%)';
  }
 }
@@ -926,14 +926,14 @@ for(const [page,label] of Object.entries(tabColorLabels)){
  const name=document.createElement('span');name.textContent=label;
  const dot=document.createElement('span');dot.setAttribute('aria-hidden','true');dot.style.cssText='width:14px;height:14px;border-radius:50%;flex:none';
  const select=document.createElement('select');select.setAttribute('aria-label','Couleur de '+label);select.style.cssText='width:auto;max-width:65%;min-height:44px';
- select.append(new Option('Couleur générale',''),...[...labThemeSelect.options].map(o=>new Option(o.text,o.value)));
- select.onchange=()=>{if(select.value)labPreferences.tabColors[page]=select.value;else delete labPreferences.tabColors[page];saveLabPreferences();};
- row.append(dot,name,select);$('#labTabColors').append(row);tabColorControls.set(page,{select,dot});
+ select.append(new Option('Couleur générale',''),...[...appThemeSelect.options].map(o=>new Option(o.text,o.value)));
+ select.onchange=()=>{if(select.value)appPreferences.tabColors[page]=select.value;else delete appPreferences.tabColors[page];saveAppPreferences();};
+ row.append(dot,name,select);$('#appTabColors').append(row);tabColorControls.set(page,{select,dot});
 }
-$('#resetTabColors').onclick=()=>{labPreferences.tabColors={};saveLabPreferences();};
+$('#resetTabColors').onclick=()=>{appPreferences.tabColors={};saveAppPreferences();};
 
-const labToggles = new Map();
-for (const [heading, options] of [['Onglets', labTabs], ['Sections', labSections]]) {
+const appToggles = new Map();
+for (const [heading, options] of [['Onglets', appTabs], ['Sections', appSections]]) {
   const group = document.createElement('div');
   group.className = 'visibility-group';
   const title = document.createElement('h3');
@@ -944,84 +944,84 @@ for (const [heading, options] of [['Onglets', labTabs], ['Sections', labSections
     row.className = 'visibility-option';
     const name = document.createElement('span');
     name.textContent = label;
-    name.id = 'lab-label-' + id;
+    name.id = 'app-label-' + id;
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'visibility-switch';
     toggle.setAttribute('role', 'switch');
     toggle.setAttribute('aria-labelledby', name.id);
     toggle.onclick = () => {
-      labPreferences.hidden = labPreferences.hidden.includes(id)
-        ? labPreferences.hidden.filter(value => value !== id)
-        : [...labPreferences.hidden, id];
-      saveLabPreferences();
+      appPreferences.hidden = appPreferences.hidden.includes(id)
+        ? appPreferences.hidden.filter(value => value !== id)
+        : [...appPreferences.hidden, id];
+      saveAppPreferences();
     };
-    labToggles.set(id, toggle);
+    appToggles.set(id, toggle);
     row.append(name, toggle);
     group.append(row);
   }
-  $('#labVisibility').append(group);
+  $('#appVisibility').append(group);
 }
 
-function applyLabPreferences() {
+function applyAppPreferences() {
   applyTabColors();
-  labThemeSelect.value = labPreferences.theme;
-  const firstName = labPreferences.firstName;
+  appThemeSelect.value = appPreferences.theme;
+  const firstName = appPreferences.firstName;
   homeGreeting.textContent = firstName ? 'SALUT ' + firstName.toLocaleUpperCase('fr') + ',' : '';
   homeGreeting.hidden = !firstName;
-  for (const [id, toggle] of labToggles) {
-    const hidden = labPreferences.hidden.includes(id);
+  for (const [id, toggle] of appToggles) {
+    const hidden = appPreferences.hidden.includes(id);
     toggle.setAttribute('aria-checked', String(!hidden));
     toggle.textContent = hidden ? 'OFF' : 'ON';
-    if (Object.hasOwn(labTabs, id)) {
-      document.querySelectorAll('[data-page="' + id + '"]').forEach(link => link.classList.toggle('lab-hidden', hidden));
+    if (Object.hasOwn(appTabs, id)) {
+      document.querySelectorAll('[data-page="' + id + '"]').forEach(link => link.classList.toggle('app-hidden', hidden));
     } else {
       const element = $('#' + id);
       const target = id === 'foodGoalsProgress' || id === 'homeLastWorkout' ? element?.closest('.card') : element;
-      target?.classList.toggle('lab-hidden', hidden);
+      target?.classList.toggle('app-hidden', hidden);
     }
   }
 }
 
-function saveLabPreferences() {
+function saveAppPreferences() {
   try {
-    localStorage.setItem(labPreferencesKey, JSON.stringify(labPreferences));
+    localStorage.setItem(appPreferencesKey, JSON.stringify(appPreferences));
   } catch {
     notify('Impossible d’enregistrer les préférences sur cet appareil.');
   }
-  applyLabPreferences();
+  applyAppPreferences();
 }
 
-$('#openLabSettings').onclick = () => {
-  labPreviousPage = view.page;
-  go('labSettings');
-  $('#labSettings').scrollTop=0;$('#labSettingsHeading').focus({preventScroll:true});
+$('#openAppSettings').onclick = () => {
+  appPreviousPage = view.page;
+  go('appSettings');
+  $('#appSettings').scrollTop=0;$('#appSettingsHeading').focus({preventScroll:true});
 };
-$('#backFromLabSettings').onclick = () => {
-  go(isLabPageHidden(labPreviousPage) ? 'home' : labPreviousPage);
-  $('#openLabSettings').focus();
+$('#backFromAppSettings').onclick = () => {
+  go(isAppPageHidden(appPreviousPage) ? 'home' : appPreviousPage);
+  $('#openAppSettings').focus();
 };
-labFirstNameInput.value = labPreferences.firstName;
-labFirstNameInput.addEventListener('input', () => {
-  labPreferences.firstName = labFirstNameInput.value.trim();
-  saveLabPreferences();
+appFirstNameInput.value = appPreferences.firstName;
+appFirstNameInput.addEventListener('input', () => {
+  appPreferences.firstName = appFirstNameInput.value.trim();
+  saveAppPreferences();
 });
-labThemeSelect.onchange = () => {
-  labPreferences.theme = labThemeSelect.value;
-  saveLabPreferences();
+appThemeSelect.onchange = () => {
+  appPreferences.theme = appThemeSelect.value;
+  saveAppPreferences();
 };
-$('#resetLabPreferences').onclick = () => {
-  labPreferences = {...labPreferences, theme:'gold', tabColors:{}, hidden:[]};
-  saveLabPreferences();
+$('#resetAppPreferences').onclick = () => {
+  appPreferences = {...appPreferences, theme:'gold', tabColors:{}, hidden:[]};
+  saveAppPreferences();
 };
-applyLabPreferences();
+applyAppPreferences();
 
 validateCatalogue(EX);
 const refreshMuscles=setupMuscleMap({
   sessions:workouts,customs:()=>db.customExercises,labels:exerciseLabels,today,
   save:(id,profile)=>update(()=>{db.customExercises.find(e=>e.id===id).muscles=profile},'Association enregistrée ✓')
 });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./muscle-sw.js').catch(()=>{});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 function syncFoodDay(){
  const date=view.foodDate;
@@ -1072,7 +1072,7 @@ $('#weightGoalCreate').onclick=$('#weightGoalEdit').onclick=()=>{
 
 
 let sessionStart=null,activeSessionId=null,resumingSession=false;
-const draftKey='sting_lab_workout_draft_v2';
+const draftKey='sting_workout_draft_v2';
 function loadSessionDraft(){try{return JSON.parse(localStorage.getItem(draftKey)||'null')}catch{return null}}
 function clearSessionDraft(){try{localStorage.removeItem(draftKey)}catch{}activeSessionId=null;}
 function allowWorkoutStart(){const d=loadSessionDraft();if(!d||resumingSession)return true;return confirm('Une séance est déjà en cours. Abandonner ce brouillon ?')?(clearSessionDraft(),true):false}
@@ -1108,14 +1108,14 @@ function hasWeek(w){return w.sessions.length||w.food.some(f=>f.entries||f.water)
 function weeklyEnds(){const end=latestWeekEnd(),all=[...db.training,...db.food,...db.body].map(x=>x.date).concat(Object.keys(db.habits),Object.keys(db.water),...db.routines.map(r=>Object.keys(r.checks||{}))).filter(validDate).sort();if(!all.length)return [];const out=[];for(let d=end;d>=all[0];d=shiftFoodDate(d,-7))if(hasWeek(weeklyData(d)))out.push(d);return out;}
 function avg(values){return values.length?values.reduce((a,b)=>a+b,0)/values.length:null;}
 function weeklyCompare(label,a,b,unit){return infoCell(label,a===null?'—':fmt(a,1)+' '+unit,b===null||a===null?'Comparaison indisponible':(a-b>=0?'+':'')+fmt(a-b,1)+' '+unit+' vs semaine précédente');}
-function showWeekly(end){const w=weeklyData(end),p=weeklyData(shiftFoodDate(end,-7)),m=sessionMetrics(w.sessions),pm=sessionMetrics(p.sessions),hidden=labPreferences.hidden;let html='<div class="report-head"><p class="accent strong">STING WEEKLY</p><h1>Ta semaine en chiffres.</h1><p>'+safe(dayShort(w.first))+' – '+safe(dayShort(end))+'</p></div>';
+function showWeekly(end){const w=weeklyData(end),p=weeklyData(shiftFoodDate(end,-7)),m=sessionMetrics(w.sessions),pm=sessionMetrics(p.sessions),hidden=appPreferences.hidden;let html='<div class="report-head"><p class="accent strong">STING WEEKLY</p><h1>Ta semaine en chiffres.</h1><p>'+safe(dayShort(w.first))+' – '+safe(dayShort(end))+'</p></div>';
 if(!hidden.includes('training')&&w.sessions.length){html+='<div class="card"><h2>Sport</h2>'+metricBlock(m,w.sessions.length)+weeklyCompare('Séances',w.sessions.length,p.sessions.length,'')+weeklyCompare('Tonnage',m.volume,pm.volume,'kg')+infoCell('Records',w.sessions.reduce((a,t)=>a+sessionRecords(t).length,0))+'</div>'+reportMap(w.sessions,end,7);}
 if(!hidden.includes('food')&&w.food.some(f=>f.entries||f.water)){html+='<div class="card"><h2>Nutrition</h2><div class="summary-cells">'+[['kcal','Calories','kcal'],['protein','Protéines','g'],['carbs','Glucides','g'],['fat','Lipides','g'],['water','Hydratation','ml']].filter(([k])=>db.tracking[k]!==false).map(([k,label,u])=>weeklyCompare(label,avg(w.food.filter(f=>k==='water'?f.water>0:f.entries).map(f=>f[k])),avg(p.food.filter(f=>k==='water'?f.water>0:f.entries).map(f=>f[k])),u)).join('')+infoCell('Jours renseignés',w.food.filter(f=>f.entries).length+'/7')+'</div></div>';}
 if(!hidden.includes('body')&&w.body.length){const v=w.body.map(x=>n(x.weight));html+='<div class="card"><h2>Corps</h2><div class="summary-cells">'+weeklyCompare('Poids moyen',avg(v),avg(p.body.map(x=>n(x.weight))),'kg')+infoCell('Minimum',fmt(Math.min(...v))+' kg')+infoCell('Maximum',fmt(Math.max(...v))+' kg')+infoCell('Évolution',fmt(v.at(-1)-v[0])+' kg')+'</div></div>';}
 if(!hidden.includes('routineStats')&&!hidden.includes('body')&&(db.tracking.creatine||w.routines.length)){html+='<div class="card"><h2>Routines</h2>'+(db.tracking.creatine?infoCell('Créatine',w.creatine+'/7',p.creatine+'/7 semaine précédente'):'')+w.routines.filter(r=>r.days.length).map(r=>infoCell(safe(r.name),r.days.filter(d=>r.checks[d]).length+'/'+r.days.length,'Jours cochés')).join('')+'</div>';}openReport(html);}
 $('#weeklyHistory').onclick=()=>openReport('<div class="report-head"><h1>Rapports hebdomadaires</h1></div><div class="card">'+(weeklyEnds().map(end=>'<button type="button" class="btn outline full mt12" data-week-end="'+end+'">'+dayShort(shiftFoodDate(end,-6))+' – '+dayShort(end)+'</button>').join('')||'<p class="muted">Aucun rapport disponible.</p>')+'</div>');
 const weeklySettings=document.createElement('div');weeklySettings.className='card';weeklySettings.innerHTML='<h2>Rapport hebdomadaire</h2><label class="check"><input type="checkbox" id="weeklyAuto">Afficher automatiquement le dimanche</label><label class="field">Heure<input type="time" id="weeklyTime"></label>';
-$('#labSettings').append(weeklySettings);
+$('#appSettings').append(weeklySettings);
 function syncWeeklySettings(){const c=weeklyConfig();$('#weeklyAuto').checked=c.enabled;$('#weeklyTime').value=c.time;}
 weeklySettings.addEventListener('change',()=>{update(()=>{db.weeklyConfig={enabled:$('#weeklyAuto').checked,time:$('#weeklyTime').value||'21:00'}});});
 function checkWeekly(){if(document.querySelector('.tb-screen[open]')||!weeklyConfig().enabled||reportDialog.open||$('#stingDialog').open||!$('#workoutEditor').classList.contains('hidden'))return;const end=latestWeekEnd();if(!hasWeek(weeklyData(end))||db.weeklySeen===end)return;if(update(()=>{db.weeklySeen=end}))showWeekly(end);}
