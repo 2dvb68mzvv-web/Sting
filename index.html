@@ -393,7 +393,7 @@ document.addEventListener('click',e=>{
  if(btn.dataset.openWorkout){if(!templateById(btn.dataset.openWorkout)?.exercises.length){editTemplate(btn.dataset.openWorkout);return}openWorkout(btn.dataset.openWorkout);return}
  if(btn.dataset.editTraining){const r=db.training.find(x=>String(x.id)===String(btn.dataset.editTraining));if(r?.templateId)openWorkout(r.templateId,r.id);return}
  if(btn.hasAttribute('data-add-set')){const block=btn.closest('.exercise'),body=block.querySelector('tbody'),rows=body.querySelectorAll('tr');if(rows.length>=20){notify('Maximum 20 séries par exercice');return}appendSetRow(body,rows.length);reindexSetRows(block);return}
- if(btn.hasAttribute('data-remove-set')){const block=btn.closest('.exercise');btn.closest('tr').remove();reindexSetRows(block);return}
+ if(btn.hasAttribute('data-remove-set')){const block=btn.closest('.exercise'),tr=btn.closest('tr'),w=tr.querySelector('.set-weight').value,r=tr.querySelector('.set-reps').value;if((w!==''||r!=='')&&!confirm('Supprimer la série '+tr.querySelector('.series-n').textContent+(w!==''&&r!==''?' ('+w+' kg × '+r+')':'')+' ? Les valeurs saisies seront effacées.'))return;tr.remove();reindexSetRows(block);return}
  if(btn.dataset.reuseLast){const block=btn.closest('.exercise');const existing=db.training.find(s=>s.id===view.editingTrainingId);const exRec=lastSets(view.workoutTemplate,btn.dataset.reuseLast,existing);if(!exRec)return;const body=block.querySelector('tbody');while(body.querySelectorAll('tr').length<exRec.sets.length)appendSetRow(body,body.querySelectorAll('tr').length);reindexSetRows(block);body.querySelectorAll('tr').forEach((row,i)=>{row.querySelector('.set-weight').value=exRec.sets[i]?.weight??'';row.querySelector('.set-reps').value=exRec.sets[i]?.reps??''});notify('Dernières séries recopiées');return}
  if(btn.dataset.calendar){const kind=btn.dataset.calendar,date=btn.dataset.day;if(kind==='creatine'){if(!validDate(date)||date>today())return;view.calendarCreatineDate=date;update(()=>{db.habits[date]=!db.habits[date]},'Créatine mise à jour');}else{view.calendarSportDate=date;renderStats();}return}
  if(btn.dataset.historyRange){view.historyRange=btn.dataset.historyRange;renderHistory();return}
@@ -1209,7 +1209,7 @@ function renderFocus(){
   <main class="fs-main"><h1 class="fs-title">${safe(exerciseLabel(id))}</h1>${builder.thumb(id,true)||''}${block.querySelector('.ex-note')?`<p class="ex-note">${safe(block.querySelector('.ex-note').textContent)}</p>`:''}<p class="compare">${block.querySelector('.compare')?.innerHTML||''}</p>
   <div class="fs-chips">${chips}</div>${entry}
   <div class="fs-rest${resting?' running':''}"><span>Repos</span><strong data-fs-rest role="timer">${shortClock(restMs())}</strong><button type="button" class="btn outline sm" data-fs="rest">${resting?'Arrêter':'Lancer'}</button></div>
-  <div class="fs-tools"><button type="button" class="btn outline sm" data-fs="prev" ${focusIndex?'':'disabled'}>← Précédent</button><button type="button" class="btn outline sm" data-fs="add">+ Série</button><button type="button" class="btn outline sm" data-fs="swap">Remplacer</button><button type="button" class="btn outline sm" data-fs="next" ${focusIndex<lastIndex?'':'disabled'}>Suivant →</button></div></main>
+  <div class="fs-tools"><button type="button" class="btn outline sm" data-fs="remove" ${rows.length>1?'':'disabled'} aria-label="${focusSet!==null&&focusSet<rows.length?'Supprimer la série '+(focusSet+1):'Supprimer la dernière série'}">− Série${focusSet!==null&&focusSet<rows.length?' '+(focusSet+1):''}</button><button type="button" class="btn outline sm" data-fs="add">+ Série</button><button type="button" class="btn outline sm" data-fs="swap">Remplacer</button></div><div class="fs-tools fs-nav"><button type="button" class="btn outline sm" data-fs="prev" ${focusIndex?'':'disabled'}>← Précédent</button><button type="button" class="btn outline sm" data-fs="next" ${focusIndex<lastIndex?'':'disabled'}>Suivant →</button></div></main>
   <footer class="fs-foot"><button type="button" class="btn full" data-fs="finish">✓ Terminer la séance</button></footer></div>`;
   tickFocus();
   focusScreen.querySelector('.fs-ex.current')?.scrollIntoView({block:'nearest',inline:'center'});
@@ -1239,6 +1239,7 @@ focusScreen.onclick=e=>{
     case 'next':focusIndex++;focusSet=null;focusError='';focusScreen.scrollTop=0;break;
     case 'goto':focusIndex=Number(b.dataset.to);focusSet=null;focusError='';focusScreen.scrollTop=0;break;
     case 'add':block.querySelector('[data-add-set]')?.click();focusSet=null;break;
+    case 'remove':{const rows=[...block.querySelectorAll('tbody tr')];if(rows.length<2)return;const i=focusSet!==null&&focusSet<rows.length?focusSet:rows.length-1;const before=rows.length;rows[i].querySelector('[data-remove-set]')?.click();if(block.querySelectorAll('tbody tr').length<before)focusSet=null;break}
     case 'swap':changeWorkoutExercise(block);return;
     case 'finish':exitFocus();$('#workoutForm').requestSubmit();return;
   }
