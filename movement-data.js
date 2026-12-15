@@ -568,5 +568,161 @@ const movementData = {
     "gear": "Machine",
     "cue": "Assis, genoux sous les coussins, élève les talons puis abaisse-les.",
     "mistake": "Évite de donner une impulsion avec les cuisses."
+  },
+  "planche": {
+    "art": "plank",
+    "gear": "Poids du corps",
+    "cue": "Sur les avant-bras, coudes sous les épaules, corps aligné de la tête aux talons. Serre les fessiers et les abdos.",
+    "mistake": "Évite de creuser le bas du dos ou de monter les fesses."
+  },
+  "planche_laterale": {
+    "art": "side-plank",
+    "gear": "Poids du corps",
+    "cue": "Sur un avant-bras, coude sous l’épaule, hanches hautes et corps aligné. Fais les deux côtés.",
+    "mistake": "Évite de laisser tomber la hanche vers le sol."
+  },
+  "hollow_body": {
+    "art": "hollow-body-hold",
+    "gear": "Poids du corps",
+    "cue": "Sur le dos, bas du dos plaqué au sol, bras et jambes tendus décollés.",
+    "mistake": "Évite de décoller le bas du dos : remonte les jambes si besoin."
+  },
+  "dead_bug": {
+    "art": "dead-bug",
+    "gear": "Poids du corps",
+    "cue": "Sur le dos, bras et genoux en l’air : allonge un bras et la jambe opposée en gardant le dos plaqué.",
+    "mistake": "Évite de cambrer le bas du dos pendant l’extension."
+  },
+  "bird_dog": {
+    "art": "bird-dog",
+    "gear": "Poids du corps",
+    "cue": "À quatre pattes, tends un bras et la jambe opposée sans bouger le bassin, puis alterne.",
+    "mistake": "Évite de tourner le bassin ou de creuser le dos."
+  },
+  "mountain_climbers": {
+    "art": "mountain-climber",
+    "gear": "Poids du corps",
+    "cue": "En position de pompe, ramène les genoux vers la poitrine en alternant, vite et sans lever les fesses.",
+    "mistake": "Évite de laisser les épaules reculer derrière les mains."
+  },
+  "superman": {
+    "art": "superman-hold",
+    "gear": "Poids du corps",
+    "cue": "Allongé sur le ventre, décolle bras et jambes tendus et tiens la position.",
+    "mistake": "Évite de forcer sur la nuque : regarde le sol."
+  },
+  "chaise_murale": {
+    "art": "wall-sit",
+    "gear": "Poids du corps",
+    "cue": "Dos contre le mur, cuisses parallèles au sol, genoux au-dessus des chevilles. Tiens la position.",
+    "mistake": "Évite de pousser avec les mains sur les cuisses."
+  },
+  "rameur": {
+    "art": "rowing",
+    "gear": "Machine",
+    "cue": "Pousse d’abord avec les jambes, puis bascule le buste et tire la poignée vers le bas des côtes.",
+    "mistake": "Évite de tirer avec les bras avant que les jambes aient poussé."
+  },
+  "skierg": {
+    "art": "skierg",
+    "gear": "Machine",
+    "cue": "Bras tendus en haut, tire les poignées vers les hanches en fléchissant hanches et genoux.",
+    "mistake": "Évite de tirer seulement avec les bras sans engager le tronc."
+  },
+  "tapis_de_course": {
+    "art": "running",
+    "gear": "Machine",
+    "cue": "Cours relâché, buste droit, pose le pied sous le bassin.",
+    "mistake": "Évite de te tenir aux poignées."
+  },
+  "velo_elliptique": {
+    "art": "elliptical",
+    "gear": "Machine",
+    "cue": "Garde le buste droit et pousse aussi avec les bras sur les poignées.",
+    "mistake": "Évite de t’affaisser sur les poignées."
+  },
+  "assault_bike": {
+    "art": "assault-bike",
+    "gear": "Machine",
+    "cue": "Pousse et tire les bras en rythme avec les jambes ; plus tu vas vite, plus c’est dur.",
+    "mistake": "Évite de partir trop vite : l’air bike punit vite."
+  },
+  "velo_appartement": {
+    "art": "cycling",
+    "gear": "Machine",
+    "cue": "Règle la selle à hauteur de hanche, genou presque tendu en bas.",
+    "mistake": "Évite une selle trop basse qui charge les genoux."
+  },
+  "corde_a_sauter": {
+    "art": "jump-rope",
+    "gear": "Accessoire",
+    "cue": "Petits sauts sur l’avant des pieds, la corde tourne avec les poignets.",
+    "mistake": "Évite de sauter trop haut ou de tourner avec les bras."
+  },
+  "battle_rope": {
+    "art": "battle-ropes",
+    "gear": "Accessoire",
+    "cue": "Genoux fléchis, gainé : fais onduler les cordes avec les bras, en rythme.",
+    "mistake": "Évite de te redresser et de te cambrer."
+  },
+  "burpees": {
+    "art": "burpee",
+    "gear": "Poids du corps",
+    "cue": "Poitrine au sol, ramène les pieds, saute bras en l’air.",
+    "mistake": "Évite de te relever en creusant le dos."
+  },
+  "kettlebell_swing": {
+    "art": "kettlebell-swing",
+    "gear": "Kettlebell",
+    "cue": "Bascule les hanches vers l’arrière puis projette-les vers l’avant : ce sont les hanches qui lancent la kettlebell.",
+    "mistake": "Évite de squatter ou de lever avec les bras."
+  },
+  "thruster": {
+    "art": "front-squat",
+    "gear": "Barre",
+    "cue": "Front squat complet puis pousse la barre au-dessus de la tête dans le même élan.",
+    "mistake": "Évite de laisser tomber les coudes en bas du squat."
+  },
+  "wall_ball": {
+    "art": "-",
+    "gear": "Accessoire",
+    "cue": "Squat sous la parallèle, ballon à la poitrine, puis lance-le sur la cible en te relevant.",
+    "mistake": "Évite de lancer seulement avec les bras."
+  },
+  "box_jump": {
+    "art": "-",
+    "gear": "Accessoire",
+    "cue": "Saute à deux pieds sur la box, réception souple, relève-toi complètement.",
+    "mistake": "Évite de redescendre en sautant en arrière : descends en marchant."
+  },
+  "wall_walk": {
+    "art": "wall-walk",
+    "gear": "Poids du corps",
+    "cue": "Pieds contre le mur, remonte en marchant avec les mains jusqu’à l’appui renversé, puis redescends.",
+    "mistake": "Évite de creuser le dos en haut."
+  },
+  "montee_de_corde": {
+    "art": "-",
+    "gear": "Accessoire",
+    "cue": "Bloque la corde entre les pieds, pousse avec les jambes et reprends plus haut avec les mains.",
+    "mistake": "Évite de grimper à la force des bras seulement."
+  },
+  "farmers_carry": {
+    "art": "farmer-carry",
+    "gear": "Haltères",
+    "cue": "Marche droit, épaules basses, charges tenues fermement le long du corps.",
+    "mistake": "Évite de pencher sur le côté."
+  },
+  "sled_push": {
+    "art": "-",
+    "gear": "Machine",
+    "cue": "Bras fléchis ou tendus, buste incliné, pousse par petits pas puissants.",
+    "mistake": "Évite de te redresser : reste bas."
+  },
+  "sled_pull": {
+    "art": "-",
+    "gear": "Machine",
+    "cue": "Recule et tire la corde main après main, jambes fléchies.",
+    "mistake": "Évite de tirer seulement avec les bras."
   }
 };

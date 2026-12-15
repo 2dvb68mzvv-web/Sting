@@ -155,7 +155,7 @@ with sync_playwright() as p:
     check("Brouillon nettoyé après enregistrement", ls(page, "sting_workout_draft_v2") is None)
     # Objectif de poids
     page.click(".tab-bar [data-page=body]"); page.wait_for_timeout(150)
-    page.click("#weightGoalCreate"); page.wait_for_timeout(150)
+    page.evaluate("document.querySelector('#weightGoalCreate').click()"); page.wait_for_timeout(150)  # bouton masqué depuis la 1.6 : l’objectif se règle depuis le récapitulatif
     page.select_option("#stingDialog select[name=mode]", "gain"); page.fill("#stingDialog [name=start]", "70"); page.fill("#stingDialog [name=target]", "75")
     page.locator("#stingDialog form button[type=submit], #stingDialog form .actions button:not([type=button])").last.click(); page.wait_for_timeout(250)
     db = json.loads(ls(page, "sting_v1"))

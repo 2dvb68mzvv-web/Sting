@@ -1,4 +1,4 @@
-Démonstrations par Everkinetic et Bryl Lim (Workout Guide). Sources sous licence CC BY-SA 4.0, adaptations STING sous la même licence. Recadrage, recoloration (fond bleu nuit, silhouette grise, traits clairs) et présentation des poses côte à côte.
+Démonstrations par Everkinetic et Bryl Lim (Workout Guide). Sources sous licence CC BY-SA 4.0, adaptations STING LAB sous la même licence. Recadrage, recoloration (fond bleu nuit, silhouette grise, traits clairs) et présentation des poses côte à côte.
 https://creativecommons.org/licenses/by-sa/4.0/
 
 abduction_de_hanches_a_la_machine — everkinetic/data — https://github.com/everkinetic/data/blob/main/dist/svg/0156-relaxation.svg
@@ -82,3 +82,25 @@ tirage_vertical_prise_large_en_pronation — bryllim/workout-guide — https://g
 tractions_assistees_a_la_machine — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/assisted-pull-up/frame-1.svg
 tractions_en_prise_neutre — everkinetic/data — https://github.com/everkinetic/data/blob/main/dist/svg/0090-relaxation.svg
 tractions_en_pronation — everkinetic/data — https://github.com/everkinetic/data/blob/main/dist/svg/0087-relaxation.svg
+planche — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/plank/frame-1.svg
+planche_laterale — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/side-plank/frame-1.svg
+hollow_body — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/hollow-body-hold/frame-1.svg
+dead_bug — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/dead-bug/frame-1.svg
+bird_dog — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/bird-dog/frame-1.svg
+mountain_climbers — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/mountain-climber/frame-1.svg
+superman — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/superman-hold/frame-1.svg
+chaise_murale — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/wall-sit/frame-1.svg
+rameur — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/rowing/frame-1.svg
+skierg — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/skierg/frame-1.svg
+tapis_de_course — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/running/frame-1.svg
+velo_elliptique — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/elliptical/frame-1.svg
+assault_bike — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/assault-bike/frame-1.svg
+velo_appartement — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/cycling/frame-1.svg
+corde_a_sauter — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/jump-rope/frame-1.svg
+battle_rope — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/battle-ropes/frame-1.svg
+burpees — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/burpee/frame-1.svg
+kettlebell_swing — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/kettlebell-swing/frame-1.svg
+thruster — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/front-squat/frame-1.svg
+wall_walk — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/wall-walk/frame-1.svg
+farmers_carry — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/farmer-carry/frame-1.svg
+thruster — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/push-press/frame-1.svg (2e pose)

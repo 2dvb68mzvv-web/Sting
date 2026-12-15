@@ -22,8 +22,8 @@ function trainingBuilder(c){
    sym.append(...svg.childNodes);defs.append(sym);
   });
  }
- const {safe}=c,groups=['Pectoraux','Dos','Épaules','Biceps','Triceps','Jambes','Abdos'];
- const zones={Pectoraux:['upper','pec'],Dos:['trap','lat','mid','lumbar'],Épaules:['ant','side','rear'],Biceps:['bi'],Triceps:['tri'],Jambes:['quad','ham','add','glute','calf'],Abdos:['abs','obl']};
+ const {safe}=c,groups=['Pectoraux','Dos','Épaules','Biceps','Triceps','Jambes','Abdos','CrossFit'];
+ const zones={Pectoraux:['upper','pec'],Dos:['trap','lat','mid','lumbar'],Épaules:['ant','side','rear'],Biceps:['bi'],Triceps:['tri'],Jambes:['quad','ham','add','glute','calf'],Abdos:['abs','obl'],CrossFit:['quad','glute','abs','ant','pec','calf']};
  const title=g=>g==='Abdos'?'Abdominaux':g;
  const button=(act,txt,attr='')=>`<button type="button" class="btn outline sm" data-act="${act}" ${attr}>${txt}</button>`;
  const searchText=s=>s.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -60,7 +60,7 @@ function trainingBuilder(c){
   const label=k=>names[k]||k;
   const selected=k=>items.find(x=>x.id===k);
   const scope=()=>all?[...new Set([...groups,...Object.keys(names).map(group)])]:[...selectedGroups];
-  function toggle(k){const at=items.findIndex(x=>x.id===k);if(at>=0)items.splice(at,1);else items.push({id:k,sets:3});changed=true}
+  function toggle(k){const at=items.findIndex(x=>x.id===k);if(at>=0)items.splice(at,1);else items.push({id:k,sets:3,...(c.itemDefaults?.(k)||{})});changed=true}
   function preview(){
    const host=dialog.querySelector('[data-preview]');if(!host)return;
    const sums={};let total=0;
@@ -77,6 +77,14 @@ function trainingBuilder(c){
     return `<div class="tb-row"><button type="button" class="tb-info" data-detail="${safe(k)}">${image(k,false,profile(k))}<span><strong>${safe(n)}</strong><small>${safe(gear(k))} · ${safe(primary||group(k))}</small></span></button>${button('pick',checked?'✓':'+',`data-key="${safe(k)}" aria-label="${checked?'Retirer':'Ajouter'} ${safe(n)}" aria-pressed="${checked}"`)}</div>`;
    }).join('')||'<p class="hint">Aucun exercice pour cette recherche.</p>';
    const b=dialog.querySelector('[data-act=next]');b.textContent='Configurer · '+items.length+' exercice'+(items.length>1?'s':'');b.disabled=!items.length;
+  }
+  const VOL_LABELS={normal:'Charge × répétitions',two:'2 haltères (charge par haltère)',side:'Un côté à la fois (reps par côté)',both:'2 haltères + reps par côté'};
+  function config(x){
+   const mode=['load','bw','time'].includes(x.mode)?x.mode:'load',vol=x.vol||c.volDefault(x.id);
+   const modes=[['load','Charge'],['bw','Poids du corps'],['time','Durée']].map(([k,l])=>`<button type="button" class="chip${mode===k?' active':''}" data-act="mode" data-mode="${k}" aria-pressed="${mode===k}">${l}</button>`).join('');
+   const first=mode==='time'?`<label class="field">Durée (secondes)<input data-field="secs" type="number" inputmode="numeric" min="1" max="3600" step="1" placeholder="45" value="${safe(x.secs??'')}"></label>`:`<label class="field">Répétitions<input maxlength="40" data-field="reps" placeholder="10 ou 8-12" value="${safe(x.reps||'')}"></label>`;
+   const second=`<label class="field">${mode==='load'?'Charge (kg)':'Lest (kg)'}<input data-field="weight" type="number" inputmode="decimal" min="0" max="1000" step="0.5" placeholder="${mode==='load'?'facultatif':'aucun'}" value="${safe(x.weight??'')}"></label>`;
+   return `<div class="tb-mode chip-group" role="group" aria-label="Type d’exercice">${modes}</div><div class="form-row">${first}${second}</div>`+(mode==='load'?`<label class="field">Tonnage<select data-field="vol">${Object.entries(VOL_LABELS).map(([k,l])=>`<option value="${k}"${k===vol?' selected':''}>${l}</option>`).join('')}</select></label>`:'');
   }
   function draw(){
    let html='',foot='',heading=detail?label(detail):['Groupes musculaires','Bibliothèque','Ma séance'][step-1];
@@ -96,7 +104,7 @@ function trainingBuilder(c){
      button('custom','Créer mon exercice')+'<div data-list></div>';foot=button('next','Configurer');
    }else{
     html='<label class="field">Nom de la séance<input data-name required maxlength="80" placeholder="Push, Pull, Jambes…" value="'+safe(name)+'"></label>'+button('library','Ajouter des exercices')+'<details><summary>Séries pour tous</summary><label class="field">Nombre de séries<input data-allsets type="number" value="3" min="1" max="20"></label>'+button('apply','Appliquer')+'</details>'+
-    items.map((x,i)=>`<article data-item="${safe(x.id)}" class="card"><button type="button" class="tb-info" data-detail="${safe(x.id)}">${image(x.id,false,profile(x.id))}<strong>${safe(label(x.id))}</strong></button><div class="tb-sets">${button('less','−','aria-label="Une série de moins"')}<label>Séries<input data-field="sets" type="number" min="1" max="20" required value="${safe(x.sets)}"></label>${button('more','+','aria-label="Une série de plus"')}</div><div class="form-row"><label class="field">Répétitions<input maxlength="40" data-field="reps" value="${safe(x.reps||'')}"></label><label class="field">Note<input maxlength="250" data-field="note" value="${safe(x.note||'')}"></label></div><div class="actions">${button('drag','↕','aria-label="Glisser pour déplacer"')}${button('up','↑','aria-label="Monter" '+(i?'':'disabled'))}${button('down','↓','aria-label="Descendre" '+(i===items.length-1?'disabled':''))}${button('remove','Retirer')}</div></article>`).join('')+
+    items.map((x,i)=>`<article data-item="${safe(x.id)}" class="card${x.link&&i<items.length-1?' tb-linked':''}${i&&items[i-1].link?' tb-linked-after':''}"><button type="button" class="tb-info" data-detail="${safe(x.id)}">${image(x.id,false,profile(x.id))}<strong>${safe(label(x.id))}</strong></button><div class="tb-sets">${button('less','−','aria-label="Une série de moins"')}<label>Séries<input data-field="sets" type="number" min="1" max="20" required value="${safe(x.sets)}"></label>${button('more','+','aria-label="Une série de plus"')}</div>${config(x)}<label class="field">Note<input maxlength="250" data-field="note" value="${safe(x.note||'')}"></label><div class="actions">${button('drag','↕','aria-label="Glisser pour déplacer"')}${button('up','↑','aria-label="Monter" '+(i?'':'disabled'))}${button('down','↓','aria-label="Descendre" '+(i===items.length-1?'disabled':''))}${button('remove','Retirer')}${i<items.length-1?button('link',x.link?'🔗 Superset ✓':'🔗 Superset',`aria-pressed="${!!x.link}" aria-label="${x.link?'Ne plus enchaîner':'Enchaîner'} avec l’exercice suivant"`):''}</div></article>${x.link&&i<items.length-1?'<div class="tb-link-bar">🔗 Superset · enchaîné sans repos avec l’exercice suivant</div>':''}`).join('')+
     '<section class="card"><h3>Sollicitation prévue</h3><div class="map-figures tb-map" data-preview></div><p class="hint">Séries pondérées prévues</p><p class="small" data-score></p></section>';
     foot='<small data-summary></small>'+button('save','Enregistrer ma séance',items.length?'':'disabled');
    }
@@ -120,7 +128,7 @@ function trainingBuilder(c){
    const t=e.target;
    if(t.matches('[data-query]')){query=t.value;list()}
    if(t.matches('[data-name]')){name=t.value;changed=true}
-   if(t.dataset.field){const x=selected(t.closest('[data-item]').dataset.item);x[t.dataset.field]=t.dataset.field==='sets'?Number(t.value):t.value;changed=true;if(t.dataset.field==='sets')preview()}
+   if(t.dataset.field){const x=selected(t.closest('[data-item]').dataset.item);if(t.dataset.field==='weight'||t.dataset.field==='secs'){if(t.value===''||!Number.isFinite(Number(t.value)))delete x[t.dataset.field];else x[t.dataset.field]=Number(t.value)}else x[t.dataset.field]=t.dataset.field==='sets'?Number(t.value):t.value;changed=true;if(t.dataset.field==='sets')preview()}
   };
   dialog.onchange=e=>{if(e.target.matches('[data-group-filter]'))filter=e.target.value;else if(e.target.matches('[data-gear]'))equipment=e.target.value;else return;list()};
   dialog.onclick=e=>{
@@ -137,6 +145,8 @@ function trainingBuilder(c){
     case 'more':case 'less':items[i].sets=Math.max(1,Math.min(20,items[i].sets+(action==='more'?1:-1)));changed=true;break;
     case 'apply':{const input=dialog.querySelector('[data-allsets]');if(!input.value||!input.reportValidity())return;items.forEach(x=>x.sets=Number(input.value));changed=true;break}
     case 'remove':items.splice(i,1);changed=true;break;
+    case 'link':items[i].link=!items[i].link;if(!items[i].link)delete items[i].link;changed=true;{const y=dialog.scrollTop;draw();dialog.scrollTop=y}return;
+    case 'mode':if(b.dataset.mode==='load')delete items[i].mode;else items[i].mode=b.dataset.mode;changed=true;{const y=dialog.scrollTop;draw();dialog.scrollTop=y}return;
     case 'up':case 'down':move(k,i+(action==='up'?-1:1));return;
     case 'custom':c.openDialog('<h2>Mon exercice</h2><label class="field">Nom<input name="name" required maxlength="80"></label><label class="field">Groupe<select name="group">'+groups.map(g=>'<option>'+safe(g)+'</option>').join('')+'</select></label>'+associationFields(),f=>{
      const muscles=readAssociation(document.querySelector('#stingDialog')),n=f.get('name').trim();if(!n||!muscles){c.notify('Choisis un nom et un muscle principal.');return false}
@@ -144,6 +154,9 @@ function trainingBuilder(c){
     case 'save':{
      if(!name.trim()){dialog.querySelector('[data-name]').focus();return}
      if(!items.length||items.some(x=>!Number.isInteger(x.sets)||x.sets<1||x.sets>20)){c.notify('Choisis de 1 à 20 séries par exercice.');return}
+     if(items.some(x=>x.weight!==undefined&&(!Number.isFinite(x.weight)||x.weight<0||x.weight>1000))){c.notify('La charge doit être entre 0 et 1000 kg.');return}
+     if(items.some(x=>x.secs!==undefined&&(!Number.isInteger(x.secs)||x.secs<1||x.secs>3600))){c.notify('La durée doit être entre 1 et 3600 secondes.');return}
+     items.forEach((x,j)=>{if(x.vol===c.volDefault(x.id))delete x.vol;if(!x.link||j===items.length-1)delete x.link});
      const record={...old,id:old?.id||c.uuid(),title:name.trim(),icon:old?.icon||'🏋️',groups:[...new Set(items.map(x=>group(x.id)))].join(', '),exercises:items};
      if(c.update(()=>{c.db.customExercises.push(...pending.filter(x=>selected(x.id)));if(old){const i=c.db.templates.findIndex(x=>x.id===old.id);if(i<0)throw Error('Séance introuvable');c.db.templates[i]=record}else c.db.templates.push(record)},'Séance enregistrée'))dialog.close();return}
     default:return;
