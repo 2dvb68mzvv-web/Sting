@@ -397,7 +397,7 @@ function calendarMarkup(month,kind){const [y,m]=month.split('-').map(Number),off
 function monthSessions(month){return db.training.filter(t=>String(t.date||'').startsWith(month))}
 function monthStats(month){const s=monthSessions(month);return {gym:s.filter(isGym),creatine:Object.keys(db.habits).filter(k=>k.startsWith(month)&&db.habits[k]).length,calories:summaryValues(metricDays(month,'kcal')),protein:summaryValues(metricDays(month,'protein')),weights:monthWeights(month)}}
 function countsByMuscle(sessions){const muscles=['Pectoraux','Dos','Épaules','Biceps','Triceps','Abdos'],obj=Object.fromEntries(muscles.map(k=>[k,0]));for(const s of sessions){if(s.kind!=='program'||!Array.isArray(s.exercises))continue;const done=new Set(s.exercises.filter(e=>Array.isArray(e.sets)&&e.sets.length>0).map(e=>db.customExercises.find(x=>x.id===e.id)?.group||EX_MUSCLE[e.id]).filter(Boolean));for(const g of done)obj[g]=(obj[g]||0)+1}return obj}
-function renderStats(){refreshMuscles();const month=view.statsMonth;$('#statsMonthLabel').textContent=monthName(month);const s=monthStats(month),prior=monthStats(shiftMonth(month,-1));const calAvg=s.calories.count?s.calories.average:null,proAvg=s.protein.count?s.protein.average:null,weightFirst=s.weights[0]||null,weightLast=s.weights.at(-1)||null,prevWeight=prior.weights.at(-1)||null,weightDiff=weightFirst&&weightLast&&s.weights.length>1?weightLast.weight-weightFirst.weight:null;
+function renderStats(){refreshMuscles();renderWrappedCard();const month=view.statsMonth;$('#statsMonthLabel').textContent=monthName(month);const s=monthStats(month),prior=monthStats(shiftMonth(month,-1));const calAvg=s.calories.count?s.calories.average:null,proAvg=s.protein.count?s.protein.average:null,weightFirst=s.weights[0]||null,weightLast=s.weights.at(-1)||null,prevWeight=prior.weights.at(-1)||null,weightDiff=weightFirst&&weightLast&&s.weights.length>1?weightLast.weight-weightFirst.weight:null;
  $('#statsOverview').innerHTML=[infoCell('🔥 Calories / jour',calAvg===null?'—':fmt(calAvg,0)+' kcal',prior.calories.count?diffText(calAvg,prior.calories.average,'kcal',0):'Mois précédent non renseigné'),infoCell('🥩 Protéines / jour',proAvg===null?'—':fmt(proAvg)+' g',prior.protein.count?diffText(proAvg,prior.protein.average,'g'):'Mois précédent non renseigné'),infoCell('🏋️ Séances salle',s.gym.length,`${s.gym.length-prior.gym.length>=0?'+':''}${s.gym.length-prior.gym.length} vs mois précédent`),infoCell('💊 Créatine',s.creatine+' j',`${s.creatine-prior.creatine>=0?'+':''}${s.creatine-prior.creatine} j vs mois précédent`),infoCell('⚖️ Dernier poids',weightLast?fmt(weightLast.weight)+' kg':'—',weightLast&&prevWeight?diffText(weightLast.weight,n(prevWeight.weight),'kg'):'Mois précédent non renseigné')].join('');
  const cDays=month===today().slice(0,7)?Math.min(lastDay(month),Number(today().slice(8))):month>today().slice(0,7)?0:lastDay(month);$('#creatinePill').textContent=`${s.creatine} / ${cDays} jours${cDays?' · '+Math.round(s.creatine/cDays*100)+' %':''}`;$('#creatineCalendar').innerHTML=calendarMarkup(month,'creatine');const selC=view.calendarCreatineDate;$('#creatineDayDetails').textContent=selC&&selC.startsWith(month)?`${dayName(selC)} : ${db.habits[selC]?'prise de créatine enregistrée ✓':'aucune prise enregistrée'}.`:'Touche une date pour cocher ou décocher une prise.';
  $('#sportPill').textContent=`${s.gym.length} séances · ${new Set(s.gym.map(x=>x.date)).size} jours`;$('#sportCalendar').innerHTML=calendarMarkup(month,'sport');const selS=view.calendarSportDate;if(selS&&selS.startsWith(month)){const es=s.gym.filter(t=>t.date===selS);$('#sportDayDetails').innerHTML=`<strong>${safe(dayName(selS))}</strong> : ${es.length?es.map(t=>safe(t.type||'Séance')).join(' · '):'Aucune séance enregistrée.'}`;}else $('#sportDayDetails').textContent='Touche une date pour afficher les séances effectuées.';
@@ -1635,7 +1635,7 @@ $('#appSettings').append(weeklySettings);
 function syncWeeklySettings(){const c=weeklyConfig();$('#weeklyAuto').checked=c.enabled;$('#weeklyTime').value=c.time;}
 weeklySettings.addEventListener('change',()=>{update(()=>{db.weeklyConfig={enabled:$('#weeklyAuto').checked,time:$('#weeklyTime').value||'21:00'}});});
 function tutorialPending(){try{return localStorage.getItem('sting_tutorial_seen_v1')!=='1'}catch{return false}}
-function checkWeekly(){if(document.querySelector('.tb-screen[open],.tuto-screen[open],.focus-screen[open],.news-screen[open]')||tutorialPending()||document.body.dataset.newsPending==='1'||!weeklyConfig().enabled||reportDialog.open||$('#stingDialog').open||!$('#workoutEditor').classList.contains('hidden'))return;const end=latestWeekEnd();if(!hasWeek(weeklyData(end))||db.weeklySeen===end)return;if(update(()=>{db.weeklySeen=end}))showWeekly(end);}
+function checkWeekly(){if(document.querySelector('.tb-screen[open],.tuto-screen[open],.focus-screen[open],.news-screen[open],.wr-screen[open]')||tutorialPending()||document.body.dataset.newsPending==='1'||document.body.dataset.wrappedPending==='1'||document.body.dataset.welcomePending==='1'||!weeklyConfig().enabled||reportDialog.open||$('#stingDialog').open||!$('#workoutEditor').classList.contains('hidden'))return;const end=latestWeekEnd();if(!hasWeek(weeklyData(end))||db.weeklySeen===end)return;if(update(()=>{db.weeklySeen=end}))showWeekly(end);}
 syncWeeklySettings();setTimeout(checkWeekly,500);setInterval(checkWeekly,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncWeeklySettings();checkWeekly()}});
 
 const builder=trainingBuilder({get db(){return db},safe,uuid,groups:EX_MUSCLE,templateById,labels:exerciseLabels,update,notify,openDialog,volDefault:id=>VOL_DEFAULTS[id]||'normal',itemDefaults:id=>({...(ITEM_DEFAULTS[id]||{})})});
@@ -1824,7 +1824,7 @@ function openTutorial(){tutorial.querySelectorAll('img[data-src]').forEach(img=>
 {const card=document.createElement('div');card.className='card';card.innerHTML='<h2>Tutoriel</h2><p class="hint">Revois en images comment créer un programme, lancer une séance, suivre tes repas, ton corps et tes bilans.</p><button type="button" class="btn outline mt12" id="openTutorial">▶ Revoir le tutoriel</button>';sessionModeCard.after(card);card.querySelector('#openTutorial').onclick=openTutorial}
 let tutorialSeen=false;try{tutorialSeen=localStorage.getItem(tutorialKey)==='1'}catch{tutorialSeen=true}
 // Après une mise à jour, le message des nouveautés passe d’abord et annonce le tutoriel.
-if(!tutorialSeen)setTimeout(()=>{const free=()=>!document.querySelector('dialog[open]')&&document.body.dataset.newsPending!=='1';if(free())openTutorial();else{const wait=setInterval(()=>{if(free()){clearInterval(wait);openTutorial()}},500)}},600);
+if(!tutorialSeen)setTimeout(()=>{const free=()=>!document.querySelector('dialog[open]')&&document.body.dataset.newsPending!=='1'&&document.body.dataset.welcomePending!=='1';if(free())openTutorial();else{const wait=setInterval(()=>{if(free()){clearInterval(wait);openTutorial()}},500)}},600);
 
 // ===== Mode HYROX (caché, activable dans Réglages) =====
 const HX_DIVISIONS={
@@ -2053,6 +2053,162 @@ news.addEventListener('close',()=>{try{localStorage.setItem(newsKey,APP_VERSION)
   }
 }
 {const card=document.createElement('div');card.className='card';card.innerHTML='<h2>Nouveautés</h2><p class="hint">Version '+safe(APP_VERSION)+' de STING. Revois ce qui a changé dans la dernière mise à jour.</p><button type="button" class="btn outline mt12" id="openNews">✨ Voir les nouveautés</button>';$('#openTutorial').closest('.card').after(card);card.querySelector('#openNews').onclick=()=>openNews()}
+
+// ===== Ton année sur STING (« Wrapped ») : du 28 décembre au 15 janvier =====
+// S'ouvre une seule fois par année et par appareil, puis reste disponible dans Bilans jusqu'au 15 janvier.
+// Sur STING (adresse /sting-lab/), un aperçu est disponible à tout moment dans Bilans.
+const WR_PREVIEW=location.pathname.toLowerCase().includes('/sting-lab/');
+// Aperçu LAB quand il n’y a pas assez de vraies données : une année d’exemple.
+function wrDemo(year){return {year,end:year+'-12-31',eligible:true,demo:true,since:year+'-03-02',sessions:118,sets:2950,reps:24800,volume:612000,hours:121,bestMonth:10,bestMonthCount:16,bestDay:1,streak:31,fav:['developpe_couche_a_la_barre',212],heaviest:['squat',140],gain:['developpe_couche_a_la_barre',17.5,62.5,80],foodDays:214,protein:31600,proDays:141,goalPro:150,weightFirst:{date:year+'-03-02',weight:84.2},weightLast:{date:year+'-12-14',weight:78.9},weighins:46,goalMode:'loss',hyrox:{date:year+'-11-22',hyrox:{totalMs:5302000}}}}
+const wrSeenKey='sting_wrapped_seen_v1';
+function wrWindowYear(d=new Date()){const m=d.getMonth()+1,day=d.getDate();if(m===12&&day>=28)return d.getFullYear();if(m===1&&day<=15)return d.getFullYear()-1;return null}
+function wrYear(){const y=wrWindowYear();if(y)return y;if(!WR_PREVIEW)return null;const d=new Date();return d.getMonth()===0?d.getFullYear()-1:d.getFullYear()}
+const WR_MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const WR_DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+function wrMonday(date){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)}
+function wrData(year){
+  const from=year+'-01-01',end=year+'-12-31'<today()?year+'-12-31':today(),inYear=d=>validDate(d)&&d>=from&&d<=end;
+  const sess=workouts().filter(s=>inYear(s.date)),prog=sess.filter(s=>s.kind==='program'&&Array.isArray(s.exercises));
+  const foodDays=[...new Set(db.food.filter(x=>inYear(x.date)).map(x=>x.date))];
+  const body=weights().filter(b=>inYear(b.date));
+  const firsts=[...sess.map(s=>s.date),...foodDays,...body.map(b=>b.date)].sort();
+  const eligible=sess.length>=3||foodDays.length>=7||body.length>=5;
+  const m=sessionMetrics(sess);
+  const byMonth=Array(12).fill(0),byDay=Array(7).fill(0);
+  for(const s of sess){byMonth[Number(s.date.slice(5,7))-1]++;byDay[new Date(s.date+'T12:00:00').getDay()]++}
+  const bestMonth=byMonth.indexOf(Math.max(...byMonth)),bestDay=byDay.indexOf(Math.max(...byDay));
+  const weeks=[...new Set(sess.map(s=>wrMonday(s.date)))].sort();let streak=0,run=0,prev=null;
+  for(const w of weeks){const exp=prev?new Date(new Date(prev+'T12:00:00').getTime()+7*864e5).toISOString().slice(0,10):null;run=prev&&w===exp?run+1:1;streak=Math.max(streak,run);prev=w}
+  const setsBy={},maxBy={},firstMax={};
+  for(const s of [...prog].sort((a,b)=>a.date.localeCompare(b.date))){for(const e of s.exercises){const ss=(e.sets||[]).filter(x=>Number(x.reps)>0||Number(x.seconds)>0);if(!ss.length)continue;setsBy[e.id]=(setsBy[e.id]||0)+ss.length;const loaded=ss.filter(x=>Number(x.reps)>0&&n(x.weight)>0);if(!loaded.length)continue;const mx=Math.max(...loaded.map(x=>n(x.weight)));if(!(e.id in firstMax))firstMax[e.id]=mx;maxBy[e.id]=Math.max(maxBy[e.id]||0,mx)}}
+  const fav=Object.entries(setsBy).sort((a,b)=>b[1]-a[1])[0]||null;
+  const heaviest=Object.entries(maxBy).sort((a,b)=>b[1]-a[1])[0]||null;
+  const gain=Object.keys(maxBy).map(id=>[id,maxBy[id]-firstMax[id],firstMax[id],maxBy[id]]).filter(x=>x[1]>=2.5).sort((a,b)=>b[1]-a[1])[0]||null;
+  const protein=foodDays.reduce((a,d)=>a+foodTotal(d).protein,0),goalPro=n(db.goals?.pro);
+  const proDays=goalPro>0?foodDays.filter(d=>foodTotal(d).protein>=goalPro).length:0;
+  const hyrox=sess.filter(s=>s.kind==='hyrox'&&s.hyrox?.format==='full'&&Number.isFinite(s.hyrox.totalMs)).sort((a,b)=>a.hyrox.totalMs-b.hyrox.totalMs)[0]||null;
+  return {year,end,eligible,since:firsts[0]||null,sessions:sess.length,sets:m.sets,reps:m.reps,volume:m.volume,hours:m.duration/3600,bestMonth:byMonth[bestMonth]?bestMonth:null,bestMonthCount:byMonth[bestMonth],bestDay:byDay[bestDay]?bestDay:null,streak,fav,heaviest,gain,foodDays:foodDays.length,protein,proDays,goalPro,
+    weightFirst:body[0]||null,weightLast:body.length>1?body.at(-1):null,weighins:body.length,goalMode:db.weightGoal?.mode||'',hyrox};
+}
+function wrCompare(kg){if(kg>=12000)return ['🐘',kg/6000,'éléphants d’Afrique'];if(kg>=1500)return ['🚗',kg/1500,'voitures'];return ['🎹',kg/300,'pianos à queue']}
+function wrNum(v,d=0){return `<strong class="wr-big" data-count="${v}" data-digits="${d}">${fmt(v,d)}</strong>`}
+function wrSlides(w){
+  const out=[],sinceTxt=w.since&&w.since>w.year+'-01-15'?'depuis le '+dayShort(w.since).replace(/\.$/,''):'en '+w.year;
+  out.push(['intro',`<p class="wr-kicker">STING · ${w.year}</p><h1 class="wr-title">Ton année<br>sur STING</h1><p class="wr-lead">${w.demo?'Aperçu avec des données d’exemple.':'Tout ce que tu as accompli '+safe(sinceTxt)+'. Prêt ?'}</p><p class="wr-hint">Touche à droite pour avancer →</p>`]);
+  if(w.sessions)out.push(['sessions',`<p class="wr-kicker">Séances</p>${wrNum(w.sessions)}<p class="wr-label">${plural(w.sessions,'séance','séances')} ${safe(sinceTxt)}</p>`+(w.hours>=1?`<p class="wr-sub">Soit <b>${fmt(w.hours,0)} h</b> d’entraînement.</p>`:'')+(w.bestMonth!==null&&w.sessions>=4?`<p class="wr-sub">Ton plus gros mois : <b>${WR_MONTHS[w.bestMonth]}</b>, avec ${w.bestMonthCount} séances.</p>`:'')]);
+  if(w.volume>=100){const [e,c,l]=wrCompare(w.volume);out.push(['tonnage',`<p class="wr-kicker">Tonnage</p>${wrNum(w.volume/1000,w.volume<10000?1:0)}<p class="wr-label">tonnes soulevées</p><p class="wr-emoji">${e}</p><p class="wr-sub">C’est comme soulever <b>${fmt(c,c<10?1:0)} ${l}</b>.</p>`+(w.reps?`<p class="wr-sub">${fmt(w.reps,0)} répétitions au total.</p>`:'')]);}
+  if(w.fav){const id=w.fav[0],art=typeof movementData!=='undefined'&&movementData[id]&&movementData[id].art!=='-';out.push(['fav',`<p class="wr-kicker">Ton exercice préféré</p>${art?`<img class="wr-art" src="movements/${safe(id)}.svg?v=2" alt="">`:''}<h2 class="wr-name">${safe(exerciseLabel(id))}</h2><p class="wr-sub"><b>${fmt(w.fav[1],0)} séries</b> cette année. Une vraie histoire d’amour.</p>`]);}
+  if(w.gain||w.heaviest){let h='<p class="wr-kicker">Ta plus belle progression</p>';if(w.gain){h+=`${wrNum(w.gain[1],1)}<p class="wr-label">kg de plus</p><h2 class="wr-name">${safe(exerciseLabel(w.gain[0]))}</h2><p class="wr-sub">De <b>${fmt(w.gain[2])} kg</b> à <b>${fmt(w.gain[3])} kg</b>.</p>`}if(w.heaviest&&(!w.gain||w.heaviest[0]!==w.gain[0]))h+=`<p class="wr-sub">Ta plus lourde charge : <b>${fmt(w.heaviest[1])} kg</b> en ${safe(exerciseLabel(w.heaviest[0]))}.</p>`;out.push(['record',h]);}
+  if(w.sessions>=3)out.push(['streak',`<p class="wr-kicker">Régularité</p>${wrNum(w.streak)}<p class="wr-label">${plural(w.streak,'semaine','semaines')} d’affilée</p><p class="wr-sub">Ta plus longue série de semaines avec au moins une séance.</p>`+(w.bestDay!==null?`<p class="wr-sub">Ton jour préféré pour t’entraîner : <b>le ${WR_DAYS[w.bestDay]}</b>.</p>`:'')]);
+  if(w.foodDays>=3)out.push(['food',`<p class="wr-kicker">Dans ton assiette</p>${wrNum(w.protein/1000,1)}<p class="wr-label">kg de protéines notés</p><p class="wr-sub">Sur <b>${w.foodDays} jours</b> de repas suivis.</p>`+(w.proDays?`<p class="wr-sub">Objectif protéines atteint <b>${w.proDays} ${plural(w.proDays,'jour','jours')}</b>.</p>`:'')]);
+  if(w.weightLast){const d=n(w.weightLast.weight)-n(w.weightFirst.weight),good=(w.goalMode==='loss'&&d<0)||(w.goalMode==='gain'&&d>0)||(w.goalMode==='maintain'&&Math.abs(d)<1);out.push(['body',`<p class="wr-kicker">Ton corps</p><strong class="wr-big long">${d>0?'+':d<0?'−':''}${fmt(Math.abs(d))} kg</strong><p class="wr-label">entre ta première et ta dernière pesée</p><p class="wr-sub">${fmt(w.weightFirst.weight)} kg le ${dayShort(w.weightFirst.date)} → <b>${fmt(w.weightLast.weight)} kg</b> le ${dayShort(w.weightLast.date).replace(/\.$/,'')}.</p>`+(good?'<p class="wr-sub">Pile dans la direction de ton objectif. 🎯</p>':`<p class="wr-sub">${w.weighins} pesées : tu as gardé un œil dessus toute l’année.</p>`)]);}
+  if(w.hyrox)out.push(['hyrox',`<p class="wr-kicker">HYROX</p><strong class="wr-big long">${hxTime(w.hyrox.hyrox.totalMs)}</strong><p class="wr-label">ton meilleur temps sur une course complète</p><p class="wr-sub">Le ${dayShort(w.hyrox.date).replace(/\.$/,'')}. L’an prochain, on le bat ?</p>`]);
+  out.push(['final',wrSummaryHtml(w)]);
+  return out;
+}
+function wrSummaryCells(w){const c=[];if(w.sessions)c.push(['Séances',fmt(w.sessions,0)]);if(w.volume>=100)c.push(['Tonnes soulevées',fmt(w.volume/1000,w.volume<10000?1:0)]);if(w.sessions>=3)c.push(['Semaines d’affilée',fmt(w.streak,0)]);if(w.fav)c.push(['Exercice préféré',exerciseLabel(w.fav[0])]);if(w.gain)c.push(['Progression','+'+fmt(w.gain[1])+' kg']);if(w.hyrox)c.push(['Meilleur HYROX',hxTime(w.hyrox.hyrox.totalMs)]);if(w.foodDays>=3)c.push(['Jours de repas suivis',fmt(w.foodDays,0)]);return c.slice(0,6)}
+function wrSummaryHtml(w){return `<p class="wr-kicker">Ton année ${w.year}</p><h1 class="wr-title sm">Merci d’avoir<br>été là. 🐝</h1><div class="wr-cells">${wrSummaryCells(w).map(([l,v])=>`<div><small>${safe(l)}</small><b>${safe(v)}</b></div>`).join('')}</div><div class="wr-actions"><button type="button" class="btn fs-big" data-wr="share">Partager mon année</button><button type="button" class="btn outline" data-wr="close">Fermer</button></div>`}
+const wrScreen=document.createElement('dialog');wrScreen.className='wr-screen';wrScreen.setAttribute('aria-label','Ton année sur STING');document.body.append(wrScreen);
+let wrState=null;
+function openWrapped(){
+  const year=wrYear();if(!year)return;let w=wrData(year);if(!w.eligible&&WR_PREVIEW)w=wrDemo(year);if(!w.eligible){notify('Pas encore assez de données pour ton année sur STING');return}
+  const slides=wrSlides(w);wrState={w,slides,i:0,timer:null,start:0,paused:false,left:0};
+  wrScreen.innerHTML=`<div class="wr-bars">${slides.map(()=>'<i><b></b></i>').join('')}</div><button type="button" class="wr-close" data-wr="close" aria-label="Fermer">✕</button><div class="wr-stage" aria-live="polite"></div><button type="button" class="wr-tap prev" data-wr="prev" aria-label="Précédent"></button><button type="button" class="wr-tap next" data-wr="next" aria-label="Suivant"></button>`;
+  if(!wrScreen.open)wrScreen.showModal();try{localStorage.setItem(wrSeenKey,String(year))}catch{}
+  wrShow(0);
+}
+const WR_MS=6500;
+function wrShow(i){const s=wrState;if(!s)return;s.i=Math.max(0,Math.min(s.slides.length-1,i));const [kind,html]=s.slides[s.i];
+  wrScreen.dataset.kind=kind;const stage=wrScreen.querySelector('.wr-stage');stage.innerHTML=`<section class="wr-slide">${html}</section>`;
+  wrScreen.querySelectorAll('.wr-bars i').forEach((b,j)=>{b.className=j<s.i?'done':j===s.i?'current':'';b.firstChild.style.transitionDuration='0ms';b.firstChild.style.width=j<s.i?'100%':'0%'});
+  wrScreen.querySelector('.wr-tap.next').hidden=kind==='final';
+  stage.querySelectorAll('[data-count]').forEach(el=>{const v=Number(el.dataset.count),d=Number(el.dataset.digits)||0,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=fmt(v*e,d);if(p<1&&wrScreen.open)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  clearTimeout(s.timer);s.paused=false;if(kind!=='final'){s.left=WR_MS;wrRun()}
+}
+function wrRun(){const s=wrState;if(!s)return;clearTimeout(s.timer);const bar=wrScreen.querySelector('.wr-bars i.current b');s.start=Date.now();if(bar){bar.style.transitionDuration=s.left+'ms';requestAnimationFrame(()=>{bar.style.width='100%'})}s.timer=setTimeout(()=>wrShow(s.i+1),s.left)}
+function wrPause(){const s=wrState;if(!s||s.paused||wrScreen.dataset.kind==='final')return;s.paused=true;clearTimeout(s.timer);s.left=Math.max(0,s.left-(Date.now()-s.start));const bar=wrScreen.querySelector('.wr-bars i.current b');if(bar){const w=getComputedStyle(bar).width;bar.style.transitionDuration='0ms';bar.style.width=w}}
+function wrResume(){const s=wrState;if(!s||!s.paused)return;s.paused=false;wrRun()}
+wrScreen.addEventListener('pointerdown',e=>{if(e.target.closest('.wr-tap'))wrPause()});
+wrScreen.addEventListener('pointerup',()=>setTimeout(wrResume,0));wrScreen.addEventListener('pointercancel',wrResume);
+wrScreen.addEventListener('click',e=>{const b=e.target.closest('[data-wr]');if(!b||!wrState)return;const a=b.dataset.wr;
+  if(a==='close')wrScreen.close();else if(a==='next')wrShow(wrState.i+1);else if(a==='prev')wrShow(wrState.i-1);else if(a==='share')wrShare(wrState.w)});
+wrScreen.addEventListener('close',()=>{if(wrState)clearTimeout(wrState.timer);wrState=null;setTimeout(()=>checkWeekly(),300)});
+document.addEventListener('keydown',e=>{if(!wrScreen.open||!wrState)return;if(e.key==='ArrowRight')wrShow(wrState.i+1);else if(e.key==='ArrowLeft')wrShow(wrState.i-1)});
+// Image à partager (format story 1080 × 1920), dessinée sur le téléphone.
+function wrImage(w){
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');
+  const css=getComputedStyle(document.documentElement),accent=(css.getPropertyValue('--accent')||'#ffd84d').trim()||'#ffd84d';
+  g.fillStyle='#0b0b0d';g.fillRect(0,0,1080,1920);
+  const glow=g.createRadialGradient(540,380,40,540,380,900);glow.addColorStop(0,accent);glow.addColorStop(1,'rgba(11,11,13,0)');g.globalAlpha=.35;g.fillStyle=glow;g.fillRect(0,0,1080,1920);g.globalAlpha=1;
+  const font=(w8,size)=>`${w8} ${size}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+  g.fillStyle=accent;g.font=font(900,46);g.textAlign='left';g.fillText('STING · '+w.year,90,180);
+  g.fillStyle='#fff';g.font=font(900,118);g.fillText('Mon année',90,330);g.fillText('sur STING',90,460);
+  const cells=wrSummaryCells(w),cw=435,ch=270,gap=30;
+  cells.forEach(([label,value],k)=>{const x=90+(k%2)*(cw+gap),y=600+Math.floor(k/2)*(ch+gap);
+    g.fillStyle='rgba(255,255,255,.08)';g.beginPath();g.roundRect?g.roundRect(x,y,cw,ch,36):g.rect(x,y,cw,ch);g.fill();
+    g.fillStyle='rgba(255,255,255,.65)';g.font=font(700,30);g.fillText(label.toUpperCase(),x+36,y+62);
+    g.fillStyle=accent;let size=value.length>12?56:84,lines;
+    const wrap=()=>{g.font=font(900,size);const words=String(value).split(' '),out=[''];for(const wd of words){const t=(out.at(-1)+' '+wd).trim();if(g.measureText(t).width>cw-72&&out.at(-1))out.push(wd);else out[out.length-1]=t}return out};
+    lines=wrap();while((lines.length>2||lines.some(l=>g.measureText(l).width>cw-72))&&size>34){size-=4;lines=wrap()}
+    lines.slice(0,2).forEach((l,m)=>g.fillText(l,x+36,y+150+m*(size*1.05)+(lines.length===1?20:0)))});
+  g.fillStyle='rgba(255,255,255,.55)';g.font=font(600,36);g.fillText('Float like a butterfly, sting like a bee.',90,1830);
+  return c;
+}
+async function wrShare(w){
+  const c=wrImage(w);const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){notify('Image indisponible');return}
+  const file=new File([blob],`mon-annee-sting-${w.year}.png`,{type:'image/png'});
+  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Mon année sur STING'});return}}catch(e){if(e?.name==='AbortError')return}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);notify('Image enregistrée');
+}
+// Carte dans Bilans.
+const wrCard=document.createElement('div');wrCard.className='card wr-card';wrCard.id='wrappedCard';wrCard.hidden=true;
+$('#stats .intro').after(wrCard);
+function renderWrappedCard(){const y=wrYear();if(!y){wrCard.hidden=true;return}let w=wrData(y);if(!w.eligible&&WR_PREVIEW)w=wrDemo(y);if(!w.eligible){wrCard.hidden=true;return}
+  wrCard.hidden=false;wrCard.innerHTML=`<div><p class="wr-card-kicker">🎁 ${WR_PREVIEW&&!wrWindowYear()?'Aperçu · ':''}${y}</p><h2>Ton année sur STING</h2><p class="hint">${w.demo?'Données d’exemple : pas encore assez de tes données ici.':w.sessions+' '+plural(w.sessions,'séance','séances')+(w.volume>=100?' · '+fmt(w.volume/1000,w.volume<10000?1:0)+' t soulevées':'')}</p></div><button type="button" class="btn" id="openWrapped">Voir</button>`;
+  wrCard.querySelector('#openWrapped').onclick=openWrapped}
+// Ouverture automatique une fois, après le tutoriel et les nouveautés, avant le bilan de la semaine.
+{const y=wrWindowYear();let seen=null;try{seen=localStorage.getItem(wrSeenKey)}catch{}
+ if(y&&seen!==String(y)&&wrData(y).eligible){document.body.dataset.wrappedPending='1';const wait=setInterval(()=>{if(document.querySelector('dialog[open]')||tutorialPending()||document.body.dataset.newsPending==='1')return;clearInterval(wait);delete document.body.dataset.wrappedPending;openWrapped()},800)}}
+
+// ===== Bienvenue : premier lancement, avant le tutoriel =====
+// Prénom, âge, poids et objectif, tous facultatifs (modifiables ensuite dans Réglages et Corps).
+const welcomeKey='sting_welcome_done_v1';
+const welcome=document.createElement('dialog');welcome.className='welcome-screen';welcome.setAttribute('aria-labelledby','welcomeTitle');document.body.append(welcome);
+let welcomeGoal='';
+function openWelcome(){
+  welcome.innerHTML=`<form class="welcome-inner" novalidate><div class="welcome-hero"><span class="welcome-wave" aria-hidden="true">👋</span><p class="news-kicker">STING</p><h1 id="welcomeTitle">Hello,<br>bienvenue chez STING</h1><p class="welcome-sub">Quelques infos pour personnaliser ton appli. Tout est facultatif : tu pourras compléter plus tard.</p></div>
+  <label class="field">Prénom<input name="firstName" maxlength="${appFirstNameInput.maxLength>0?appFirstNameInput.maxLength:30}" autocomplete="given-name" placeholder="Ton prénom"></label>
+  <div class="form-row"><label class="field">Âge<input name="age" type="number" inputmode="numeric" min="14" max="100" step="1" placeholder="ans"></label><label class="field">Poids (kg)<input name="weight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="kg"></label></div>
+  <fieldset class="welcome-goal"><legend>Ton objectif</legend><div class="chip-group">${[['loss','Perdre du poids'],['gain','Prendre de la masse'],['maintain','Maintenir mon poids']].map(([k,l])=>`<button type="button" class="chip" data-goal="${k}" aria-pressed="false">${l}</button>`).join('')}</div>
+  <label class="field" data-target hidden>Poids visé (kg, facultatif)<input name="target" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="kg"></label></fieldset>
+  <p class="fs-error" data-welcome-error></p>
+  <div class="welcome-foot"><button type="submit" class="btn full fs-big">C’est parti →</button><button type="button" class="btn outline full" data-welcome-skip>Passer pour l’instant</button></div></form>`;
+  welcomeGoal='';if(!welcome.open)welcome.showModal();welcome.scrollTop=0;
+}
+welcome.addEventListener('click',e=>{const g=e.target.closest('[data-goal]');if(g){welcomeGoal=welcomeGoal===g.dataset.goal?'':g.dataset.goal;welcome.querySelectorAll('[data-goal]').forEach(b=>{const on=b.dataset.goal===welcomeGoal;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});welcome.querySelector('[data-target]').hidden=!(welcomeGoal==='loss'||welcomeGoal==='gain');return}
+  if(e.target.closest('[data-welcome-skip]'))finishWelcome()});
+welcome.addEventListener('cancel',e=>e.preventDefault());
+welcome.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),err=welcome.querySelector('[data-welcome-error]');
+  const name=String(f.get('firstName')||'').trim(),age=String(f.get('age')||'').trim(),weight=String(f.get('weight')||'').trim().replace(',','.'),target=String(f.get('target')||'').trim().replace(',','.');
+  const a=age===''?null:Number(age),w=weight===''?null:Number(weight),t=target===''?null:Number(target);
+  if(a!==null&&(!Number.isInteger(a)||a<14||a>100)){err.textContent='Indique un âge entre 14 et 100 ans, ou laisse vide.';return}
+  if(w!==null&&(!Number.isFinite(w)||w<30||w>300)){err.textContent='Indique un poids entre 30 et 300 kg, ou laisse vide.';return}
+  if(t!==null&&(!Number.isFinite(t)||t<30||t>300)){err.textContent='Indique un poids visé entre 30 et 300 kg, ou laisse vide.';return}
+  if(t!==null&&w!==null&&((welcomeGoal==='loss'&&t>=w)||(welcomeGoal==='gain'&&t<=w))){err.textContent=welcomeGoal==='loss'?'Pour perdre du poids, le poids visé doit être sous ton poids actuel.':'Pour prendre de la masse, le poids visé doit être au-dessus de ton poids actuel.';return}
+  if(name){appPreferences.firstName=name.slice(0,appFirstNameInput.maxLength>0?appFirstNameInput.maxLength:30);appFirstNameInput.value=appPreferences.firstName;saveAppPreferences();applyAppPreferences()}
+  if(a!==null||w!==null||welcomeGoal==='loss'||welcomeGoal==='gain')update(()=>{
+    db.goals={...db.goals,profile:{...(db.goals.profile||{}),...(a!==null?{age:a}:{}),...(w!==null?{weight:w}:{}),...(welcomeGoal==='loss'||welcomeGoal==='gain'?{mode:welcomeGoal}:{})}};
+    if(w!==null){const d=today(),ex=db.body.find(b=>b.date===d);if(ex)ex.weight=w;else db.body.push({id:uuid(),date:d,weight:w,waist:null,arm:null,chest:null,photo:''})}
+    if(w!==null&&welcomeGoal==='maintain')db.weightGoal={mode:'maintain',start:w,target:w,date:today(),deadline:'',margin:1};
+    else if(w!==null&&t!==null&&(welcomeGoal==='loss'||welcomeGoal==='gain'))db.weightGoal={mode:welcomeGoal,start:w,target:t,date:today(),deadline:'',margin:1};
+  },name?'Bienvenue '+name+' !':'C’est noté ✓');
+  else if(name)notify('Bienvenue '+name+' !');
+  finishWelcome();render();
+});
+function finishWelcome(){try{localStorage.setItem(welcomeKey,'1')}catch{}delete document.body.dataset.welcomePending;if(welcome.open)welcome.close()}
+{let done=null;try{done=localStorage.getItem(welcomeKey)}catch{}
+ if(!done&&!hadDataAtStart&&!tutorialSeen){document.body.dataset.welcomePending='1';setTimeout(openWelcome,250)}
+ else if(!done){try{localStorage.setItem(welcomeKey,'1')}catch{}}}
 
 // Premier affichage.
 setFormInput($('#foodForm'),'date',view.foodDate);setFormInput($('#bodyForm'),'date',today());$('#calGoal').value=db.goals.cal||'';$('#proGoal').value=db.goals.pro||'';$('#remindersEnabled').checked=!!db.reminders.enabled;$('#creatineReminderTime').value=db.reminders.creatine||'20:00';$('#foodReminderTime').value=db.reminders.food||'21:00';renderTemplateChoices();render();document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
