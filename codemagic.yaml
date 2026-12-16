@@ -26,6 +26,7 @@ workflows:
           agvtool new-marketing-version 1.6.0
           agvtool new-version -all "$PROJECT_BUILD_NUMBER"
           /usr/libexec/PlistBuddy -c 'Add :NSCameraUsageDescription string STING utilise la caméra pour scanner le code-barres des aliments.' App/Info.plist
+          /usr/libexec/PlistBuddy -c 'Add :ITSAppUsesNonExemptEncryption bool false' App/Info.plist
           icon_dir=App/Assets.xcassets/AppIcon.appiconset
           sips -z 1024 1024 ../../sting-512.png --out "$TMPDIR/sting-icon.png"
           sips -s format jpeg "$TMPDIR/sting-icon.png" --out "$TMPDIR/sting-icon.jpg"
