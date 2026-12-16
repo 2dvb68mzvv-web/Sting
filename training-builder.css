@@ -342,3 +342,8 @@ dialog.welcome-screen::backdrop{background:#000}
 .welcome-goal .chip-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .welcome-foot{position:sticky;bottom:0;margin-top:auto;padding:16px 0 var(--screen-bottom);display:grid;gap:10px;background:linear-gradient(transparent,var(--bg) 25%)}
 @media(prefers-reduced-motion:reduce){.welcome-wave{animation:none}}
+
+/* Notifications */
+#notifSettings .notif-row{padding:10px 0;border-top:1px solid var(--border)}#notifSettings .notif-row:first-of-type{border-top:0}
+#notifSettings .notif-sub{margin:8px 0 0 30px;display:grid;gap:8px}
+#notifSettings .notif-days{display:flex;gap:6px;flex-wrap:wrap}#notifSettings .notif-days .chip{min-width:40px;justify-content:center}
