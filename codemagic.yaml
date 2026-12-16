@@ -36,7 +36,7 @@ workflows:
           xcode-project use-profiles
           set -o pipefail
           mkdir -p build/ios/ipa
-          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$PWD/build/ios/STING.xcarchive" archive 2>&1 | tee build/ios/archive.log
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$PWD/build/ios/STING.xcarchive" IPHONEOS_DEPLOYMENT_TARGET=15.0 archive 2>&1 | tee build/ios/archive.log
           xcodebuild -exportArchive -archivePath build/ios/STING.xcarchive -exportOptionsPlist "$HOME/export_options.plist" -exportPath build/ios/ipa
     artifacts:
       - build/ios/ipa/*.ipa
