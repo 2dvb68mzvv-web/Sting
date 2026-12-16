@@ -3,7 +3,7 @@
 // GitHub Pages et utilise ses propres caches (« sting-lab- »), qui ne sont jamais touchés ici.
 // Ce fichier ne lit ni ne modifie jamais localStorage : les données des utilisateurs restent intactes.
 importScripts('./movement-data.js');
-const VERSION = '2026-12-15-1';
+const VERSION = '2026-12-16-1';
 const PREFIX='sting-app-';
 const CACHE=PREFIX+VERSION;
 const tutorialImages=['accueil','programme-groupes','programme-exercices','programme-reglages','programme-superset','seance-lancer','seance-mode','seance-focus','seance-valider','seance-libre','seance-refaire','hyrox','repas-reste','repas-composer','corps','corps-courbe','bilans','sauvegarde','reglages'].map(n=>'./tutorial/'+n+'.webp');
