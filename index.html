@@ -1253,6 +1253,7 @@ try {
   if (saved?.tabColors && typeof saved.tabColors==='object') {for(const key of ['home','food','body','training','stats'])if(['gold','original','ocean','red'].includes(saved.tabColors[key]))appPreferences.tabColors[key]=saved.tabColors[key];}
   if (Array.isArray(saved?.hidden)) appPreferences.hidden = saved.hidden;
   if (saved?.hyrox && typeof saved.hyrox === 'object' && !Array.isArray(saved.hyrox)) appPreferences.hyrox = saved.hyrox;
+  if (saved?.notif && typeof saved.notif === 'object' && !Array.isArray(saved.notif)) appPreferences.notif = saved.notif;
   if (typeof saved?.firstName === 'string') {
     appPreferences.firstName = saved.firstName.trim().slice(0, appFirstNameInput.maxLength);
   }
@@ -2209,6 +2210,56 @@ function finishWelcome(){try{localStorage.setItem(welcomeKey,'1')}catch{}delete 
 {let done=null;try{done=localStorage.getItem(welcomeKey)}catch{}
  if(!done&&!hadDataAtStart&&!tutorialSeen){document.body.dataset.welcomePending='1';setTimeout(openWelcome,250)}
  else if(!done){try{localStorage.setItem(welcomeKey,'1')}catch{}}}
+
+// ===== Notifications (appli iPhone) : rappels programmés sur le téléphone, sans serveur =====
+// Dans l'appli (Capacitor + @capacitor/local-notifications), iOS affiche les rappels même appli fermée.
+// Sur le site, les réglages s'enregistrent mais aucun rappel n'est envoyé.
+const NOTIF_IDS={session:1000,weigh:1010,meals:1020,backup:1030,wrapped:1040};
+const NOTIF_DAYS=[[2,'L'],[3,'M'],[4,'M'],[5,'J'],[6,'V'],[7,'S'],[1,'D']];
+function notifDefaults(){return {session:{on:false,days:[2,4,6],time:'18:00'},weigh:{on:false,day:2,time:'08:00'},meals:{on:false,time:'20:30'},backup:{on:false},wrapped:{on:true}}}
+function notifPrefs(){const d=notifDefaults(),s=appPreferences.notif;if(!s||typeof s!=='object')return d;const t=v=>/^\d{2}:\d{2}$/.test(v)?v:null;
+  return {session:{on:s.session?.on===true,days:Array.isArray(s.session?.days)?s.session.days.filter(x=>x>=1&&x<=7):d.session.days,time:t(s.session?.time)||d.session.time},
+    weigh:{on:s.weigh?.on===true,day:[0,1,2,3,4,5,6,7].includes(s.weigh?.day)?s.weigh.day:d.weigh.day,time:t(s.weigh?.time)||d.weigh.time},
+    meals:{on:s.meals?.on===true,time:t(s.meals?.time)||d.meals.time},backup:{on:s.backup?.on===true},wrapped:{on:s.wrapped?.on!==false}}}
+function notifPlugin(){try{const C=window.Capacitor;if(!C?.isNativePlatform?.())return null;return C.Plugins?.LocalNotifications||C.registerPlugin?.('LocalNotifications')||null}catch{return null}}
+const notifNative=()=>!!notifPlugin();
+const hm=v=>{const [h,m]=v.split(':').map(Number);return {hour:h,minute:m}};
+async function notifPermission(ask){const P=notifPlugin();if(!P)return false;try{let p=await P.checkPermissions();if(p.display!=='granted'&&ask)p=await P.requestPermissions();return p.display==='granted'}catch{return false}}
+async function scheduleNotifs(ask=false){
+  const P=notifPlugin();if(!P)return 'web';const s=notifPrefs();
+  const any=s.session.on||s.weigh.on||s.meals.on||s.backup.on||s.wrapped.on;
+  try{const pending=await P.getPending();const mine=(pending.notifications||[]).filter(x=>x.id>=1000&&x.id<2000).map(x=>({id:x.id}));if(mine.length)await P.cancel({notifications:mine})}catch{}
+  if(!any)return 'off';
+  if(!(await notifPermission(ask)))return 'denied';
+  const list=[],add=(id,title,body,schedule,page)=>list.push({id,title,body,schedule:{...schedule,allowWhileIdle:true},extra:{page}});
+  if(s.session.on)for(const d of s.session.days)add(NOTIF_IDS.session+d,'C’est l’heure de ta séance 💪','Ta séance t’attend dans STING. On y va ?',{on:{weekday:d,...hm(s.session.time)}},'training');
+  if(s.weigh.on)add(NOTIF_IDS.weigh,'Pesée du jour ⚖️','Monte sur la balance et note ton poids en 2 secondes.',{on:s.weigh.day?{weekday:s.weigh.day,...hm(s.weigh.time)}:hm(s.weigh.time)},'body');
+  if(s.meals.on)add(NOTIF_IDS.meals,'Tes repas du jour 🍽️','Prends 30 secondes pour noter ce que tu as mangé.',{on:hm(s.meals.time)},'food');
+  if(s.backup.on)add(NOTIF_IDS.backup,'Sauvegarde STING 💾','Tes données restent sur ton téléphone : exporte une sauvegarde.',{on:{weekday:1,hour:19,minute:0}},'stats');
+  if(s.wrapped.on){const now=new Date(),y=now.getMonth()===11&&now.getDate()<28?now.getFullYear():null;if(y)add(NOTIF_IDS.wrapped,'🎁 Ton année sur STING est prête','Séances, tonnes soulevées, records… Viens voir ton année.',{at:new Date(y,11,28,10,0)},'wrapped')}
+  if(!list.length)return 'off';
+  try{await P.schedule({notifications:list});return 'ok'}catch{return 'error'}
+}
+(()=>{const P=notifPlugin();if(!P)return;try{P.addListener('localNotificationActionPerformed',e=>{const page=e?.notification?.extra?.page;if(page==='wrapped'){if(typeof openWrapped==='function')setTimeout(openWrapped,400)}else if(page)go(page)})}catch{}scheduleNotifs(false)})();
+// Réglages
+const notifCard=document.createElement('div');notifCard.className='card';notifCard.id='notifSettings';
+hxSettings.after(notifCard);
+function renderNotifCard(msg=''){const s=notifPrefs(),native=notifNative(),sw=(k,on,label,sub)=>`<div class="notif-row"><label class="check"><input type="checkbox" data-notif="${k}" ${on?'checked':''}><span>${label}</span></label>${sub?`<div class="notif-sub"${on?'':' hidden'}>${sub}</div>`:''}</div>`;
+  notifCard.innerHTML=`<h2>🔔 Notifications</h2><p class="hint">${native?'Des rappels envoyés par ton iPhone, même quand STING est fermée. Rien ne passe par internet.':'Les rappels marchent dans l’appli STING sur iPhone. Ici, tu peux déjà les régler.'}</p>`+
+  sw('session',s.session.on,'Rappel de séance',`<div class="notif-days" role="group" aria-label="Jours de séance">${NOTIF_DAYS.map(([d,l],i)=>`<button type="button" class="chip${s.session.days.includes(d)?' active':''}" data-notif-day="${d}" aria-pressed="${s.session.days.includes(d)}" aria-label="${['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'][i]}">${l}</button>`).join('')}</div><label class="field">Heure<input type="time" data-notif-time="session" value="${s.session.time}"></label>`)+
+  sw('weigh',s.weigh.on,'Rappel de pesée',`<div class="form-row"><label class="field">Quand<select data-notif-weighday><option value="0"${s.weigh.day===0?' selected':''}>Tous les jours</option>${NOTIF_DAYS.map(([d],i)=>`<option value="${d}"${s.weigh.day===d?' selected':''}>Le ${['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'][i]}</option>`).join('')}</select></label><label class="field">Heure<input type="time" data-notif-time="weigh" value="${s.weigh.time}"></label></div>`)+
+  sw('meals',s.meals.on,'Rappel pour noter mes repas',`<label class="field">Heure<input type="time" data-notif-time="meals" value="${s.meals.time}"></label>`)+
+  sw('backup',s.backup.on,'Rappel de sauvegarde (dimanche, 19 h)')+
+  sw('wrapped',s.wrapped.on,'M’avertir quand « Ton année sur STING » est prête')+
+  `<p class="hint" data-notif-msg>${safe(msg)}</p>`;
+}
+function saveNotif(next,ask){appPreferences.notif=next;saveAppPreferences();renderNotifCard();scheduleNotifs(ask).then(r=>{if(r==='denied')renderNotifCard('Notifications refusées : autorise-les dans Réglages iOS → STING → Notifications.');else if(r==='ok'&&ask)notify('Rappels programmés ✓')})}
+notifCard.addEventListener('change',e=>{const s=notifPrefs(),t=e.target;
+  if(t.dataset.notif){s[t.dataset.notif].on=t.checked;saveNotif(s,t.checked)}
+  else if(t.dataset.notifTime){s[t.dataset.notifTime].time=t.value||s[t.dataset.notifTime].time;saveNotif(s,false)}
+  else if(t.matches('[data-notif-weighday]')){s.weigh.day=Number(t.value);saveNotif(s,false)}});
+notifCard.addEventListener('click',e=>{const b=e.target.closest('[data-notif-day]');if(!b)return;const s=notifPrefs(),d=Number(b.dataset.notifDay);s.session.days=s.session.days.includes(d)?s.session.days.filter(x=>x!==d):[...s.session.days,d];if(!s.session.days.length){notify('Garde au moins un jour');return}saveNotif(s,false)});
+renderNotifCard();
 
 // Premier affichage.
 setFormInput($('#foodForm'),'date',view.foodDate);setFormInput($('#bodyForm'),'date',today());$('#calGoal').value=db.goals.cal||'';$('#proGoal').value=db.goals.pro||'';$('#remindersEnabled').checked=!!db.reminders.enabled;$('#creatineReminderTime').value=db.reminders.creatine||'20:00';$('#foodReminderTime').value=db.reminders.food||'21:00';renderTemplateChoices();render();document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
