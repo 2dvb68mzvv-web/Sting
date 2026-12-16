@@ -1,0 +1,43 @@
+workflows:
+  sting-testflight:
+    name: STING iOS TestFlight
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: STING
+    environment:
+      node: 22
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.sting.fitness
+    scripts:
+      - name: Préparer les ressources STING
+        script: |
+          set -eu
+          mkdir -p www
+          git ls-files -z -- '*.html' '*.js' '*.css' '*.png' '*.jpg' '*.jpeg' '*.svg' '*.webp' '*.gif' '*.woff*' '*.webmanifest' '*.json' ':!package*.json' ':!capacitor.config.json' | rsync -a --from0 --files-from=- ./ www/
+          test -s www/index.html
+          npm install --no-audit --no-fund
+          npx cap add ios
+      - name: Configurer la version iPhone
+        script: |
+          set -eu
+          cd ios/App
+          agvtool new-marketing-version 1.6.0
+          agvtool new-version -all "$PROJECT_BUILD_NUMBER"
+          /usr/libexec/PlistBuddy -c 'Add :NSCameraUsageDescription string STING utilise la caméra pour scanner le code-barres des aliments.' App/Info.plist
+          icon_dir=App/Assets.xcassets/AppIcon.appiconset
+          sips -z 1024 1024 ../../sting-512.png --out "$TMPDIR/sting-icon.png"
+          sips -s format jpeg "$TMPDIR/sting-icon.png" --out "$TMPDIR/sting-icon.jpg"
+          sips -s format png "$TMPDIR/sting-icon.jpg" --out "$icon_dir/AppIcon-512@2x.png"
+      - name: Signer et archiver
+        script: |
+          set -eu
+          xcode-project use-profiles
+          xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
