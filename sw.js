@@ -3,13 +3,13 @@
 // GitHub Pages et utilise ses propres caches (« sting-lab- »), qui ne sont jamais touchés ici.
 // Ce fichier ne lit ni ne modifie jamais localStorage : les données des utilisateurs restent intactes.
 importScripts('./movement-data.js');
-const VERSION = '2026-12-17-1';
+const VERSION = '2026-12-17-2';
 const PREFIX='sting-app-';
 const CACHE=PREFIX+VERSION;
 const tutorialImages=['accueil','programme-groupes','programme-exercices','programme-reglages','programme-superset','seance-lancer','seance-mode','seance-focus','seance-valider','seance-libre','seance-refaire','hyrox','repas-reste','repas-composer','corps','corps-courbe','bilans','sauvegarde','reglages'].map(n=>'./tutorial/'+n+'.webp');
 const shell=['./index.html','./sting-theme.css','./muscle-map.css','./training-builder.css',
   './muscle-data.js','./muscle-ui.js','./muscle-anatomy.js','./movement-data.js','./training-builder.js',
-  './foods.js','./off-catalog.js','./off-selection-v3.json.gz','./manifest.webmanifest?v=3',
+  './foods.js','./off-catalog.js','./vendor/zxing-browser.min.js','./off-selection-v3.json.gz','./manifest.webmanifest?v=3',
   './sting-192.png?v=2','./sting-512.png?v=2','./movements/CREDITS.txt','./tutorial/spots.json',...tutorialImages,
   ...Object.keys(movementData).filter(id=>movementData[id].art!=='-').map(id=>'./movements/'+id+'.svg')];
 const known=new Set(shell.map(path=>path.split('?')[0].slice(2)));
