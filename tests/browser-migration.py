@@ -90,7 +90,9 @@ with sync_playwright() as p:
     page.goto(BASE); page.wait_for_timeout(1200)
     check("Nouvel utilisateur : titre STING", page.title() == "STING", page.title())
     check("Nouvel utilisateur : aucune mention LAB visible", "LAB" not in page.inner_text("body"))
-    check("Nouvel utilisateur : badge BÊTA", page.locator(".pill", has_text="BÊTA").count() == 1)
+    check("Nouvel utilisateur : plus de badge BÊTA", page.locator(".pill", has_text="BÊTA").count() == 0)
+    check("Nouvel utilisateur : écran Bienvenue", page.locator("dialog.welcome-screen[open]").count() == 1)
+    page.click("[data-welcome-skip]"); page.wait_for_timeout(300); page.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
     check("Nouvel utilisateur : aucun rapport hebdo sans données", page.locator("#evoReport[open]").count() == 0)
     for tab in ["food", "body", "training", "stats", "home"]:
         page.click(f".tab-bar [data-page={tab}]"); page.wait_for_timeout(150)
