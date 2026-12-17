@@ -2261,6 +2261,192 @@ notifCard.addEventListener('change',e=>{const s=notifPrefs(),t=e.target;
 notifCard.addEventListener('click',e=>{const b=e.target.closest('[data-notif-day]');if(!b)return;const s=notifPrefs(),d=Number(b.dataset.notifDay);s.session.days=s.session.days.includes(d)?s.session.days.filter(x=>x!==d):[...s.session.days,d];if(!s.session.days.length){notify('Garde au moins un jour');return}saveNotif(s,false)});
 renderNotifCard();
 
+// ===== Passage à l'appli iPhone (version web uniquement) =====
+// Sur le site, invite les utilisateurs iPhone à installer l'appli et à y importer leur sauvegarde.
+// APP_LIVE passe à true quand STING est en ligne sur l'App Store (sur STING, toujours visible pour tester).
+const APP_STORE_URL='https://apps.apple.com/app/id6848074266';
+const LAB_PREVIEW=location.pathname.toLowerCase().includes('/sting-lab/');
+const APP_LIVE=LAB_PREVIEW||false;
+const isNativeApp=()=>{try{return !!window.Capacitor?.isNativePlatform?.()}catch{return false}};
+const isAppleMobile=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const migrateKey='sting_app_banner_v1';
+function migrateHidden(){try{const v=localStorage.getItem(migrateKey);return v==='never'||(v&&Date.now()<Number(v))}catch{return false}}
+function renderMigrate(){let card=$('#appMigrate');
+  const show=APP_LIVE&&!isNativeApp()&&(isAppleMobile()||LAB_PREVIEW)&&!migrateHidden();
+  if(!show){card?.remove();return}
+  if(!card){card=document.createElement('div');card.className='card app-migrate';card.id='appMigrate';$('#home .intro').after(card)}
+  card.innerHTML=`<p class="news-kicker">NOUVEAU</p><h2>STING est sur l’App Store 📲</h2><p class="hint">Installe l’appli : rappels sur ton iPhone, plus rapide, et tes données restent sur ton téléphone. Pour garder tout ton historique, transfère-le en 3 étapes.</p><div class="actions"><button type="button" class="btn" data-migrate="open">Passer à l’appli →</button><button type="button" class="btn outline sm" data-migrate="later">Plus tard</button></div>`;
+}
+const migrateDlg=document.createElement('dialog');migrateDlg.className='welcome-screen';migrateDlg.setAttribute('aria-labelledby','migrateTitle');document.body.append(migrateDlg);
+function openMigrate(){
+  migrateDlg.innerHTML=`<div class="welcome-inner"><div class="welcome-hero"><p class="news-kicker">STING SUR IPHONE</p><h1 id="migrateTitle">Passe à l’appli<br>sans rien perdre</h1><p class="welcome-sub">Tes séances, repas et pesées sont dans ce navigateur. Voici comment les retrouver dans l’appli.</p></div>
+  <ol class="migrate-steps">
+   <li><strong>Installe STING</strong><span>Gratuite sur l’App Store.</span><a class="btn full" href="${APP_STORE_URL}" target="_blank" rel="noopener">Ouvrir l’App Store</a></li>
+   <li><strong>Exporte ta sauvegarde ici</strong><span>Le fichier va dans Fichiers → Téléchargements.</span><button type="button" class="btn full" data-migrate="export">↓ Exporter ma sauvegarde</button></li>
+   <li><strong>Importe-la dans l’appli</strong><span>Dans l’appli : <b>Bilans → Sauvegarde → Importer une sauvegarde</b>, puis choisis le fichier <b>sting-sauvegarde-…json</b>.</span></li>
+  </ol>
+  <p class="hint">Ce site reste disponible le temps du transfert. Une fois tes données dans l’appli, utilise seulement l’appli pour ne pas avoir deux historiques différents.</p>
+  <div class="welcome-foot"><button type="button" class="btn outline full" data-migrate="close">Fermer</button><button type="button" class="btn outline full" data-migrate="done">C’est fait, ne plus afficher</button></div></div>`;
+  if(!migrateDlg.open)migrateDlg.showModal();migrateDlg.scrollTop=0;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-migrate]');if(!b)return;const a=b.dataset.migrate;
+  if(a==='open')openMigrate();
+  else if(a==='later'){try{localStorage.setItem(migrateKey,String(Date.now()+7*86400000))}catch{}renderMigrate()}
+  else if(a==='export')saveExport();
+  else if(a==='close')migrateDlg.close();
+  else if(a==='done'){try{localStorage.setItem(migrateKey,'never')}catch{}migrateDlg.close();renderMigrate()}});
+renderMigrate();
+
+// ===== Mise à jour obligatoire (appli iPhone) =====
+// L'appli lit app-config.json sur le site STING. Si APP_CODE < minCode, elle bloque avec « Mets à jour STING ».
+// Aucune donnée n'est envoyée : c'est une simple lecture d'un fichier public. Hors connexion, on garde la dernière valeur lue.
+const APP_CODE=1;
+const APP_CONFIG_URL='https://2dvb68mzvv-web.github.io/Sting/app-config.json';
+const minCodeKey='sting_min_code_v1';
+const updateDlg=document.createElement('dialog');updateDlg.className='welcome-screen update-screen';updateDlg.setAttribute('aria-labelledby','updateTitle');document.body.append(updateDlg);
+updateDlg.addEventListener('cancel',e=>e.preventDefault());
+function openUpdate(msg){updateDlg.innerHTML=`<div class="welcome-inner"><div class="welcome-hero"><p class="news-kicker">MISE À JOUR</p><h1 id="updateTitle">Mets à jour STING</h1><p class="welcome-sub">${safe(msg||'Une nouvelle version de STING est disponible. Elle est nécessaire pour continuer.')}</p></div>
+  <p class="hint">Tes données restent sur ton iPhone : la mise à jour ne les efface pas.</p>
+  <div class="welcome-foot"><a class="btn full fs-big" href="${APP_STORE_URL}" target="_blank" rel="noopener">Mettre à jour sur l’App Store</a><button type="button" class="btn outline full" data-update-export>Exporter mes données</button></div></div>`;
+  if(!updateDlg.open)updateDlg.showModal()}
+updateDlg.addEventListener('click',e=>{if(e.target.closest('[data-update-export]'))saveExport()});
+function checkMinCode(min,msg){if(Number.isInteger(min)&&APP_CODE<min){openUpdate(msg);return true}if(updateDlg.open)updateDlg.close();return false}
+async function checkAppConfig(){if(!isNativeApp())return;
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(minCodeKey)||'null')}catch{}
+  if(saved)checkMinCode(saved.min,saved.msg);
+  try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);const r=await fetch(APP_CONFIG_URL+'?t='+Date.now(),{cache:'no-store',signal:ctl.signal});clearTimeout(t);if(!r.ok)return;const c=await r.json();
+    const min=Number.isInteger(c?.ios?.minCode)?c.ios.minCode:0,msg=typeof c?.ios?.message==='string'?c.ios.message.slice(0,300):'';
+    try{localStorage.setItem(minCodeKey,JSON.stringify({min,msg}))}catch{}checkMinCode(min,msg)}catch{}}
+checkAppConfig();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAppConfig()});
+
+// ===== Abonnement STING (appli iPhone) =====
+// Tant que SUB_PAID_SINCE n'est pas atteinte, tout est gratuit. Ensuite :
+//  - abonnés (4,99 €/mois ou 39,99 €/an, 1 mois d'essai via l'offre Apple) : accès complet ;
+//  - utilisateurs d'avant le lancement payant (« fondateurs ») : accès offert SUB_FOUNDER_MONTHS mois ;
+//  - les autres voient l'écran d'abonnement (leurs données restent consultables via l'export).
+// Achats gérés par StoreKit 2 (plugin @capgo/native-purchases), sans serveur. Sur STING, une boutique simulée permet de tester.
+const SUB_PRODUCTS={monthly:'com.sting.fitness.premium.monthly',yearly:'com.sting.fitness.premium.yearly'};
+const SUB_FALLBACK={monthly:'4,99 €',yearly:'39,99 €'};
+const SUB_PAID_SINCE='2099-01-01';
+const SUB_FOUNDER_MONTHS=2;
+const SUB_ENABLED=()=>LAB_PREVIEW||SUB_PAID_SINCE!=='2099-01-01';
+const SUB_TERMS_URL='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const SUB_PRIVACY_URL='https://2dvb68mzvv-web.github.io/Sting/privacy.html';
+const subKey='sting_sub_v1',firstUseKey='sting_first_use_v1',subSimKey='sting_sub_sim_v1';
+const readJSON=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
+const writeJSON=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const subSim=()=>LAB_PREVIEW?(readJSON(subSimKey)||{}):{};
+function subPaidSince(){return subSim().paidSince||SUB_PAID_SINCE}
+function addMonthsISO(iso,n){const d=new Date(iso+'T12:00:00');const day=d.getDate();d.setMonth(d.getMonth()+n);if(d.getDate()<day)d.setDate(0);return d.toISOString().slice(0,10)}
+function earliestDataDate(){let m=null;const chk=d=>{if(validDate(d)&&(!m||d<m))m=d};(db.training||[]).forEach(x=>chk(x.date));(db.food||[]).forEach(x=>chk(x.date));(db.body||[]).forEach(x=>chk(x.date));return m}
+function firstUse(){let f=null;try{f=localStorage.getItem(firstUseKey)}catch{}const e=earliestDataDate();
+  if(!validDate(f)||(e&&e<f)){f=e&&(!validDate(f)||e<f)?e:(validDate(f)?f:today());try{localStorage.setItem(firstUseKey,f)}catch{}}
+  const sf=subSim().firstUse;return validDate(sf)?sf:f}
+firstUse();
+function subCached(){const c=readJSON(subKey);if(!c||!c.expires)return null;return c}
+function subAccess(){
+  const since=subPaidSince(),t=today();
+  const c=subCached();
+  if(c&&c.active&&new Date(c.expires).getTime()>Date.now())return {ok:true,kind:c.trial?'trial':'sub',until:c.expires.slice(0,10),product:c.product,willCancel:!!c.willCancel};
+  if(t<since)return {ok:true,kind:'free',until:since};
+  if(firstUse()<since){const end=addMonthsISO(since,SUB_FOUNDER_MONTHS);if(t<end)return {ok:true,kind:'founder',until:end}}
+  return {ok:false,kind:'locked'};
+}
+// Boutique : StoreKit dans l'appli, simulation sur STING, rien sur le site.
+function storePlugin(){
+  if(!SUB_ENABLED())return null;
+  if(isNativeApp()){try{const C=window.Capacitor;return C.Plugins?.NativePurchases||C.registerPlugin?.('NativePurchases')||null}catch{return null}}
+  if(LAB_PREVIEW)return mockStore;
+  return null;
+}
+const mockStore={
+  async getProducts(){return {products:[{identifier:SUB_PRODUCTS.monthly,priceString:'4,99 €',price:4.99,currencyCode:'EUR',introductoryPrice:{numberOfUnits:1,unit:2,price:0}},{identifier:SUB_PRODUCTS.yearly,priceString:'39,99 €',price:39.99,currencyCode:'EUR',introductoryPrice:{numberOfUnits:1,unit:2,price:0}}]}},
+  async purchaseProduct({productIdentifier}){if(!confirm('STING · achat simulé\n\n'+(productIdentifier===SUB_PRODUCTS.yearly?'Annuel 39,99 €/an':'Mensuel 4,99 €/mois')+' avec 1 mois d’essai gratuit.\nAucun paiement réel.'))throw new Error('cancelled');
+    const s=subSim(),trial=!s.usedTrial,exp=new Date(Date.now()+(trial?30:(productIdentifier===SUB_PRODUCTS.yearly?365:30))*86400000).toISOString();
+    writeJSON(subSimKey,{...s,usedTrial:true,purchase:{productIdentifier,expirationDate:exp,isActive:true,isTrialPeriod:trial,willCancel:false}});return subSim().purchase},
+  async getPurchases(){const p=subSim().purchase;return {purchases:p?[{...p,isActive:new Date(p.expirationDate).getTime()>Date.now()}]:[]}},
+  async restorePurchases(){},
+  async manageSubscriptions(){alert('STING · ici s’ouvrirait la gestion des abonnements Apple.')}
+};
+let subProducts=null;
+async function loadSubProducts(){const P=storePlugin();if(!P)return null;try{const r=await P.getProducts({productIdentifiers:Object.values(SUB_PRODUCTS),productType:'subs'});subProducts=Object.fromEntries((r.products||[]).map(p=>[p.identifier,p]))}catch{subProducts=null}return subProducts}
+const subPrice=k=>subProducts?.[SUB_PRODUCTS[k]]?.priceString||SUB_FALLBACK[k];
+function subPerMonth(){const y=subProducts?.[SUB_PRODUCTS.yearly];if(y&&Number.isFinite(Number(y.price))&&y.currencyCode){try{return new Intl.NumberFormat('fr-FR',{style:'currency',currency:y.currencyCode}).format(Math.floor(Number(y.price)/12*100)/100)}catch{}}return '3,33 €'}
+async function refreshSub(){const P=storePlugin();if(!P)return subAccess();
+  try{const r=await P.getPurchases({productType:'subs'});const ids=Object.values(SUB_PRODUCTS);
+    const list=(r.purchases||[]).filter(p=>ids.includes(p.productIdentifier)).map(p=>({p,exp:p.expirationDate?new Date(p.expirationDate).getTime():0})).filter(x=>x.p.isActive===true||x.exp>Date.now()).sort((a,b)=>b.exp-a.exp);
+    const best=list[0];
+    writeJSON(subKey,best?{active:true,product:best.p.productIdentifier,expires:new Date(best.exp||Date.now()+86400000).toISOString(),trial:!!best.p.isTrialPeriod,willCancel:!!best.p.willCancel,checked:new Date().toISOString()}:{active:false,expires:new Date(0).toISOString(),checked:new Date().toISOString()});
+  }catch{}
+  return subAccess();
+}
+async function subBuy(k){const P=storePlugin();if(!P){notify('L’abonnement se prend dans l’appli STING sur iPhone.');return}
+  subBusy(true);try{await P.purchaseProduct({productIdentifier:SUB_PRODUCTS[k],productType:'subs'});const a=await refreshSub();if(a.ok&&(a.kind==='sub'||a.kind==='trial')){closePaywall();notify(a.kind==='trial'?'Essai gratuit activé ✓':'Merci, abonnement activé ✓')}else notify('Achat en attente de confirmation par Apple.')}
+  catch(e){if(!/cancel/i.test(String(e?.message||e)))notify('L’achat n’a pas abouti. Réessaie dans un instant.')}
+  finally{subBusy(false);renderSubCard()}}
+async function subRestore(){const P=storePlugin();if(!P){notify('À faire depuis l’appli STING sur iPhone.');return}
+  subBusy(true);try{await P.restorePurchases?.()}catch{}const a=await refreshSub();subBusy(false);renderSubCard();
+  if(a.kind==='sub'||a.kind==='trial'){closePaywall();notify('Abonnement retrouvé ✓')}else notify('Aucun abonnement actif trouvé sur ce compte Apple.')}
+function subRedeem(){const u='https://apps.apple.com/redeem?ctx=offercodes&id=6848074266';window.open(u,'_blank')}
+async function subManage(){const P=storePlugin();try{if(P?.manageSubscriptions){await P.manageSubscriptions();return}}catch{}window.open('https://apps.apple.com/account/subscriptions','_blank')}
+const fmtDay=iso=>new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+// Écran d'abonnement
+const paywall=document.createElement('dialog');paywall.className='welcome-screen sub-screen';paywall.setAttribute('aria-labelledby','subTitle');document.body.append(paywall);
+let subPlan='yearly';
+function subBusy(on){paywall.querySelectorAll('button').forEach(b=>b.disabled=on);paywall.classList.toggle('busy',on)}
+function renderPaywall(){const a=subAccess(),locked=!a.ok,trialTxt='1 mois gratuit';
+  paywall.innerHTML=`<div class="welcome-inner"><div class="welcome-hero"><p class="news-kicker">STING PREMIUM</p><h1 id="subTitle">${locked?'Continue ta progression':'Passe à Premium'}</h1><p class="welcome-sub">${locked?(a.kind==='locked'&&firstUse()<subPaidSince()?'Ton accès offert est terminé. Merci d’avoir été là dès le début 🐝':'Essaie STING gratuitement pendant 1 mois, puis choisis ta formule.'):'Toutes les fonctions de STING, sans limite.'}</p></div>
+  <ul class="sub-perks"><li>🏋️ Séances, supersets, mode Focus et records</li><li>🍽️ Repas, scan de code-barres et macros</li><li>⚖️ Poids, objectif et vraie tendance</li><li>🏁 Mode HYROX et bilans détaillés</li><li>🔔 Rappels sur ton iPhone</li></ul>
+  <div class="sub-plans" role="radiogroup" aria-label="Formule">
+   <button type="button" class="sub-plan${subPlan==='yearly'?' active':''}" role="radio" aria-checked="${subPlan==='yearly'}" data-sub-plan="yearly"><span class="sub-badge">−33 %</span><b>Annuel</b><span>${safe(subPrice('yearly'))} / an</span><small>soit ${safe(subPerMonth())} / mois</small></button>
+   <button type="button" class="sub-plan${subPlan==='monthly'?' active':''}" role="radio" aria-checked="${subPlan==='monthly'}" data-sub-plan="monthly"><b>Mensuel</b><span>${safe(subPrice('monthly'))} / mois</span><small>sans engagement</small></button>
+  </div>
+  <div class="welcome-foot"><button type="button" class="btn full fs-big" data-sub="buy">Essayer gratuitement 1 mois</button>
+  <p class="sub-legal">${trialTxt}, puis ${safe(subPrice(subPlan))} par ${subPlan==='yearly'?'an':'mois'}. Renouvellement automatique, résiliable à tout moment dans Réglages → ton nom → Abonnements, au moins 24 h avant la fin de la période. L’essai n’est proposé qu’une fois par compte Apple. <a href="${SUB_TERMS_URL}" target="_blank" rel="noopener">Conditions d’utilisation</a> · <a href="${SUB_PRIVACY_URL}" target="_blank" rel="noopener">Confidentialité</a></p>
+  <div class="sub-links"><button type="button" class="btn outline sm" data-sub="restore">Restaurer mes achats</button><button type="button" class="btn outline sm" data-sub="redeem">J’ai un code</button>${locked?'<button type="button" class="btn outline sm" data-sub="export">Exporter mes données</button>':'<button type="button" class="btn outline sm" data-sub="close">Plus tard</button>'}</div></div></div>`;
+}
+function openPaywall(){if(!storePlugin()&&!LAB_PREVIEW)return;renderPaywall();if(!paywall.open)paywall.showModal();paywall.scrollTop=0;loadSubProducts().then(()=>{if(paywall.open)renderPaywall()})}
+function closePaywall(){if(paywall.open)paywall.close()}
+paywall.addEventListener('cancel',e=>{if(!subAccess().ok)e.preventDefault()});
+paywall.addEventListener('click',e=>{const p=e.target.closest('[data-sub-plan]');if(p){subPlan=p.dataset.subPlan;renderPaywall();return}
+  const b=e.target.closest('[data-sub]');if(!b)return;const a=b.dataset.sub;
+  if(a==='buy')subBuy(subPlan);else if(a==='restore')subRestore();else if(a==='redeem')subRedeem();else if(a==='export')saveExport();else if(a==='close')closePaywall()});
+// Verrou : dans l'appli (ou en simulation LAB), sans accès, l'écran revient dès qu'aucune autre fenêtre n'est ouverte.
+function subGate(){if(!storePlugin()||document.querySelector('.update-screen[open]'))return;const a=subAccess();if(a.ok){if(paywall.open&&!paywall.dataset.voluntary)closePaywall();return}
+  if(paywall.open)return;if(document.querySelector('dialog[open]')||tutorialPending()||document.body.dataset.welcomePending==='1'||document.body.dataset.newsPending==='1')return;
+  openPaywall()}
+setInterval(subGate,1500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&storePlugin())refreshSub().then(()=>{renderSubCard();subGate()})});
+// Réglages : carte Abonnement
+const subCard=document.createElement('div');subCard.className='card';subCard.id='subSettings';
+$('#notifSettings').before(subCard);
+function renderSubCard(){subCard.hidden=!SUB_ENABLED();if(subCard.hidden)return;const a=subAccess(),native=isNativeApp(),simOpen=!!subCard.querySelector('.sub-sim[open]');
+  const status={free:`STING est gratuite pour le moment.`,founder:`🎁 Accès offert jusqu’au <b>${a.until?fmtDay(a.until):''}</b>, merci d’être là depuis le début.`,trial:`Essai gratuit en cours jusqu’au <b>${a.until?fmtDay(a.until):''}</b>${a.willCancel?' (ne sera pas renouvelé)':''}.`,sub:`✓ Abonné·e ${a.product===SUB_PRODUCTS.yearly?'(annuel)':'(mensuel)'} · ${a.willCancel?'se termine':'renouvellement'} le <b>${a.until?fmtDay(a.until):''}</b>.`,locked:`Ton accès est terminé. Abonne-toi pour continuer.`}[a.kind];
+  subCard.innerHTML=`<h2>⭐ Abonnement</h2><p class="hint">${status}</p>${native||LAB_PREVIEW?`<div class="actions">${a.kind==='sub'||a.kind==='trial'?'<button type="button" class="btn sm" data-subc="manage">Gérer mon abonnement</button>':'<button type="button" class="btn sm" data-subc="offers">Voir les offres</button>'}<button type="button" class="btn outline sm" data-subc="restore">Restaurer</button><button type="button" class="btn outline sm" data-subc="redeem">J’ai un code</button></div>`:'<p class="hint">L’abonnement se gère dans l’appli STING sur iPhone.</p>'}
+  ${LAB_PREVIEW?`<details class="sub-sim"${simOpen?' open':''}><summary>🧪 Simulation (LAB uniquement)</summary><p class="hint">Teste les cas sans rien payer. Date de lancement payant simulée : <b>${safe(subPaidSince()==='2099-01-01'?'aucune':fmtDay(subPaidSince()))}</b>.</p><div class="actions"><button type="button" class="btn outline sm" data-subsim="founder">Fondateur·rice (lancement aujourd’hui)</button><button type="button" class="btn outline sm" data-subsim="founder-end">Fondateur·rice, 2 mois écoulés</button><button type="button" class="btn outline sm" data-subsim="new">Nouvel utilisateur</button><button type="button" class="btn outline sm" data-subsim="reset">Réinitialiser</button></div></details>`:''}`;
+}
+subCard.addEventListener('click',e=>{const b=e.target.closest('[data-subc]');if(b){const a=b.dataset.subc;if(a==='offers'){paywall.dataset.voluntary='1';openPaywall()}else if(a==='manage')subManage();else if(a==='restore')subRestore();else if(a==='redeem')subRedeem();return}
+  const s=e.target.closest('[data-subsim]');if(!s)return;const k=s.dataset.subsim,t=today(),back=n=>addMonthsISO(t,-n);
+  writeJSON(subKey,null);
+  if(k==='reset')writeJSON(subSimKey,null);
+  else if(k==='founder')writeJSON(subSimKey,{paidSince:t,firstUse:back(3)});
+  else if(k==='founder-end')writeJSON(subSimKey,{paidSince:back(SUB_FOUNDER_MONTHS),firstUse:back(SUB_FOUNDER_MONTHS+3)});
+  else if(k==='new')writeJSON(subSimKey,{paidSince:back(1),firstUse:t});
+  renderSubCard();notify(k==='reset'?'Simulation réinitialisée':'Simulation appliquée');setTimeout(subGate,300)});
+paywall.addEventListener('close',()=>{delete paywall.dataset.voluntary;renderSubCard()});
+renderSubCard();
+// Accueil : rappel quand l'accès offert ou l'essai se termine dans moins de 7 jours.
+function renderSubNotice(){let n=$('#subNotice');const a=subAccess();const days=a.until?Math.ceil((new Date(a.until+'T12:00:00')-new Date(today()+'T12:00:00'))/86400000):99;
+  const show=(storePlugin())&&(a.kind==='founder'||(a.kind==='trial'&&a.willCancel))&&days<=7;
+  if(!show){n?.remove();return}
+  if(!n){n=document.createElement('div');n.className='notice slim';n.id='subNotice';$('#home .intro').after(n)}
+  n.innerHTML=`${a.kind==='founder'?'🎁 Ton accès offert':'Ton essai'} se termine ${days<=1?'demain':'dans '+days+' jours'}. <button type="button" class="btn sm" data-subc-home>Voir les offres</button>`;}
+document.addEventListener('click',e=>{if(e.target.closest('[data-subc-home]')){paywall.dataset.voluntary='1';openPaywall()}});
+renderSubNotice();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderMigrate();renderSubNotice()}});
+if(storePlugin())refreshSub().then(()=>{renderSubCard();renderSubNotice();subGate()});
+
 // Premier affichage.
 setFormInput($('#foodForm'),'date',view.foodDate);setFormInput($('#bodyForm'),'date',today());$('#calGoal').value=db.goals.cal||'';$('#proGoal').value=db.goals.pro||'';$('#remindersEnabled').checked=!!db.reminders.enabled;$('#creatineReminderTime').value=db.reminders.creatine||'20:00';$('#foodReminderTime').value=db.reminders.food||'21:00';renderTemplateChoices();render();document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 })();
