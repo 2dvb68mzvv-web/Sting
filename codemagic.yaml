@@ -1,0 +1,48 @@
+workflows:
+  sting-testflight:
+    name: STING iOS TestFlight
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: STING
+    environment:
+      node: 22
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.sting.fitness
+    scripts:
+      - name: Préparer les ressources STING
+        script: |
+          set -eu
+          mkdir -p www
+          git ls-files -z -- '*.html' '*.js' '*.css' '*.png' '*.jpg' '*.jpeg' '*.svg' '*.webp' '*.gif' '*.woff*' '*.webmanifest' '*.json' '*.json.gz' ':!package*.json' ':!capacitor.config.json' | rsync -a --from0 --files-from=- ./ www/
+          test -s www/index.html
+          npm install --no-audit --no-fund
+          npx cap add ios
+      - name: Configurer la version iPhone
+        script: |
+          set -eu
+          cd ios/App
+          agvtool new-marketing-version 1.6.0
+          agvtool new-version -all "$PROJECT_BUILD_NUMBER"
+          /usr/libexec/PlistBuddy -c 'Add :NSCameraUsageDescription string STING utilise la caméra pour scanner le code-barres des aliments.' App/Info.plist
+          /usr/libexec/PlistBuddy -c 'Add :ITSAppUsesNonExemptEncryption bool false' App/Info.plist
+          icon_dir=App/Assets.xcassets/AppIcon.appiconset
+          sips -z 1024 1024 ../../sting-512.png --out "$TMPDIR/sting-icon.png"
+          sips -s format jpeg "$TMPDIR/sting-icon.png" --out "$TMPDIR/sting-icon.jpg"
+          sips -s format png "$TMPDIR/sting-icon.jpg" --out "$icon_dir/AppIcon-512@2x.png"
+      - name: Signer et archiver
+        script: |
+          set -eu
+          xcode-project use-profiles
+          set -o pipefail
+          mkdir -p build/ios/ipa
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$PWD/build/ios/STING.xcarchive" IPHONEOS_DEPLOYMENT_TARGET=15.0 archive 2>&1 | tee build/ios/archive.log
+          xcodebuild -exportArchive -archivePath build/ios/STING.xcarchive -exportOptionsPlist "$HOME/export_options.plist" -exportPath build/ios/ipa
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - build/ios/archive.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
