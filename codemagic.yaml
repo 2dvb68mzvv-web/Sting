@@ -15,7 +15,7 @@ workflows:
         script: |
           set -eu
           mkdir -p www
-          git ls-files -z -- '*.html' '*.js' '*.css' '*.png' '*.jpg' '*.jpeg' '*.svg' '*.webp' '*.gif' '*.woff*' '*.webmanifest' '*.json' ':!package*.json' ':!capacitor.config.json' | rsync -a --from0 --files-from=- ./ www/
+          git ls-files -z -- '*.html' '*.js' '*.css' '*.png' '*.jpg' '*.jpeg' '*.svg' '*.webp' '*.gif' '*.woff*' '*.webmanifest' '*.json' '*.json.gz' ':!package*.json' ':!capacitor.config.json' | rsync -a --from0 --files-from=- ./ www/
           test -s www/index.html
           npm install --no-audit --no-fund
           npx cap add ios
