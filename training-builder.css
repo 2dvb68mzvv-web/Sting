@@ -365,3 +365,10 @@ dialog.welcome-screen::backdrop{background:#000}
 .sub-sim{margin-top:12px}.sub-sim summary{cursor:pointer;font-weight:750;font-size:13px;min-height:32px}
 #subNotice .btn{margin-left:6px}
 .update-screen .welcome-foot a.btn{text-decoration:none}
+/* Barre d'état : bande de fond pour que le contenu ne passe pas sous l'heure et la batterie (iPhone, appli et écran d'accueil). */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60;pointer-events:none}
+/* Objectif de repos */
+.rest-target{margin-left:6px;padding:2px 6px;min-height:32px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit;font-weight:750;font-size:13px}
+.fs-rest span{display:flex;align-items:center;gap:4px}
+.fs-rest.done{border-color:var(--accent);background:var(--accent-soft)}.fs-rest.done strong{color:var(--accent)}
+.rest-clock.done strong{color:var(--accent)}
