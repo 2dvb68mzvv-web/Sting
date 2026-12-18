@@ -12,7 +12,7 @@
 <header id="appHeader"><div class="brand"><strong>STING</strong><small class="sting-motto" lang="en">Float like a butterfly, sting like a bee.</small><small class="sting-translation"><em>Vole comme un papillon, pique comme une abeille.</em></small></div><button type="button" class="btn outline" id="openAppSettings" aria-label="Paramètres">⚙︎</button></header>
 <dialog id="stingDialog"></dialog><main>
 <section id="home" class="page active" aria-labelledby="home-heading">
- <div class="row"><div><div class="eyebrow" id="homeDate"></div><p id="homeGreeting" class="eyebrow accent strong" hidden></p><h1 id="home-heading">Ton évolution.</h1></div><span class="pill">BÊTA</span></div>
+ <div class="row"><div><div class="eyebrow" id="homeDate"></div><p id="homeGreeting" class="eyebrow accent strong" hidden></p><h1 id="home-heading">Ton évolution.</h1></div></div>
  <p class="intro">Chaque jour compte. Suis tes progrès sans pression.</p>
  <div id="homeReminderCard" class="notice slim hidden" role="status"></div>
  <div id="homeMindset" class="card quote-card"><div class="quote-kicker">✦ MENTALITÉ DU JOUR</div><blockquote id="dailyQuote">Chaque jour est une occasion de progresser.</blockquote><div class="quote-credit" id="dailyQuoteAuthor">— STING</div></div>
@@ -58,7 +58,7 @@
  <h1 id="sport-heading">Sport<span class="accent">.</span></h1><p class="intro">Retrouve tes séances et enregistre tes séries.</p>
  <div id="workoutChoices"><div class="card" id="sessionDraftNotice" hidden></div><div class="card"><h2>Choisis ta séance</h2><p class="hint">Choisis une séance dans ton programme, quel que soit le jour.</p><button class="btn sm" type="button" id="newTemplate">+ Créer une séance</button><div id="templateGrid" class="template-grid"></div><details id="muscleRepair" hidden class="mt12"><summary>Muscles de mes exercices personnalisés</summary><label class="field">Exercice<select></select></label><div data-edit-fields></div></details></div></div>
  <div id="workoutEditor" class="hidden"><div class="card"><div class="row"><div><div class="muted small" id="workoutWeekday"></div><h2 id="workoutHeading" class="no-margin"></h2></div><button type="button" id="workoutBack" class="btn outline sm">← Retour</button></div><p class="hint mt12">Touche ✓ pour valider une série avec les valeurs prévues (en gris), ou tape tes propres valeurs. Laisse vides les séries non faites.</p><p class="small accent" id="sessionElapsed"></p><label class="field">Date de la séance<input id="workoutDate" type="date" required></label><label class="field">Durée manuelle (minutes, facultatif)<input id="sessionManualMinutes" type="number" min="1" max="1440" step="1"></label><label class="field">Note facultative<textarea id="workoutNotes" placeholder="Sensations, forme du jour…" rows="2"></textarea></label></div><div class="card rest-clock">
- <div><span class="small">Chronomètre de repos</span><strong id="restElapsed" role="timer" aria-label="Temps écoulé">00:00,00</strong></div>
+ <div><span class="small">Repos · objectif <select id="restTarget" class="rest-target" aria-label="Objectif de repos"></select></span><strong id="restElapsed" role="timer" aria-label="Temps de repos">00:00,00</strong></div>
  <div><button id="restToggle" type="button" class="btn sm">Démarrer</button> <button id="restReset" type="button" class="btn outline sm">Remise à zéro</button></div>
  </div><form id="workoutForm"><div id="workoutExercises"></div><button id="addWorkoutExercise" type="button" class="btn outline full">+ Ajouter un exercice</button><button class="btn full" type="submit" id="workoutSubmit">✓ Enregistrer la séance</button></form></div>
  <div class="card"><div class="card-title"><h2>Historique des séances</h2><span class="pill" id="workoutCount">0</span></div><div id="trainingList"></div></div>
@@ -80,7 +80,7 @@
  <div class="card"><h2>📆 Historique longue durée</h2><p class="hint">Une vue de tous tes mois depuis ta première saisie.</p><label class="field">Indicateur<select id="historyMetric"><option value="kcal">Calories moyennes / jour enregistré</option><option value="protein">Protéines moyennes / jour enregistré</option><option value="weight">Dernier poids du mois</option><option value="training">Séances de musculation</option><option value="creatine">Jours avec créatine</option></select></label><div class="chip-group" id="historyRange"><button type="button" class="chip" data-history-range="6">6 mois</button><button type="button" class="chip" data-history-range="12">12 mois</button><button type="button" class="chip active" data-history-range="all">Tout</button></div><div id="historyChart" class="chart-scroll"></div><p id="historyChartInfo" class="chart-foot"></p></div>
  <div class="card"><h2>🔁 Comparer deux mois</h2><p class="hint">Choisis deux mois, même à plusieurs années d’écart, pour comparer tes résultats.</p><div class="form-row"><label class="field">Mois de départ<input id="compareMonthA" type="month"></label><label class="field">Mois d'arrivée<input id="compareMonthB" type="month"></label></div><div id="compareResults"></div></div>
  <div class="card"><h2>🔔 Rappels intelligents</h2><p class="hint">Rappels conditionnels dans STING quand tu ouvres l’application. Les notifications sur iPhone verrouillé ne sont pas encore disponibles : elles nécessitent un service push externe et une synchronisation sécurisée.</p><label class="check"><input id="remindersEnabled" type="checkbox"><span>Afficher mes rappels dans l’application</span></label><div class="form-row mt12"><label class="field">Créatine à partir de<input id="creatineReminderTime" type="time" value="20:00"></label><label class="field">Repas à partir de<input id="foodReminderTime" type="time" value="21:00"></label></div><button type="button" class="btn secondary" id="saveReminderSettings">Enregistrer les rappels</button><div id="reminderStatus" class="small muted mt12"></div></div>
- <div class="card"><h2>💾 Sauvegarde et paramètres</h2><div id="trackingControls"></div><div class="notice slim">Tes données sont enregistrées dans ce navigateur, sur cet appareil. Effacer les données Safari peut les supprimer. <strong>Exporte une sauvegarde chaque dimanche dans Fichiers/iCloud Drive.</strong></div><div class="actions"><button type="button" class="btn" id="exportBtn">↓ Exporter JSON</button></div><p class="small muted mt12" id="backupStatus">Dernière sauvegarde : non renseignée.</p><p class="hint">La sauvegarde doit être conservée hors de l’application (Fichiers / iCloud Drive). Un rappel s’affichera ici si elle date de plus de 7 jours.</p><label class="field mt16">Importer une sauvegarde JSON<input id="importFile" type="file" accept=".json,application/json"></label><p class="hint">L'importation remplace les données présentes après confirmation. Compatible avec les sauvegardes STING V1.</p><hr class="divider"><h3>Objectifs facultatifs</h3><p class="hint">À définir uniquement quand ton professionnel de santé aura validé ta reprise alimentaire et sportive.</p><div class="form-row"><label class="field">Calories quotidiennes<input id="calGoal" type="number" min="0" max="10000" step="10" placeholder="Non défini"></label><label class="field">Protéines (g)<input id="proGoal" type="number" min="0" max="1000" step="1" placeholder="Non défini"></label></div><button class="btn secondary" type="button" id="saveGoals">Enregistrer les objectifs</button></div>
+ <div class="card"><h2>💾 Sauvegarde et paramètres</h2><div id="trackingControls"></div><div class="notice slim" id="storageNotice">Tes données sont enregistrées dans ce navigateur, sur cet appareil. Effacer les données Safari peut les supprimer. <strong>Exporte une sauvegarde chaque dimanche dans Fichiers/iCloud Drive.</strong></div><div class="actions"><button type="button" class="btn" id="exportBtn">↓ Exporter JSON</button></div><p class="small muted mt12" id="backupStatus">Dernière sauvegarde : non renseignée.</p><p class="hint">La sauvegarde doit être conservée hors de l’application (Fichiers / iCloud Drive). Un rappel s’affichera ici si elle date de plus de 7 jours.</p><label class="field mt16">Importer une sauvegarde JSON<input id="importFile" type="file" accept=".json,application/json"></label><p class="hint">L'importation remplace les données présentes après confirmation. Compatible avec les sauvegardes STING V1.</p><hr class="divider"><h3>Objectifs facultatifs</h3><p class="hint">À définir uniquement quand ton professionnel de santé aura validé ta reprise alimentaire et sportive.</p><div class="form-row"><label class="field">Calories quotidiennes<input id="calGoal" type="number" min="0" max="10000" step="10" placeholder="Non défini"></label><label class="field">Protéines (g)<input id="proGoal" type="number" min="0" max="1000" step="1" placeholder="Non défini"></label></div><button class="btn secondary" type="button" id="saveGoals">Enregistrer les objectifs</button></div>
 </section>
 <section id="appSettings" class="page" aria-labelledby="appSettingsHeading">
   <div class="settings-heading">
@@ -294,7 +294,16 @@ let db=rawDb();
 function initDb(){db=typeof db==='object'&&db&&!Array.isArray(db)?db:{};db.food=Array.isArray(db.food)?db.food:[];db.body=Array.isArray(db.body)?db.body:[];db.training=Array.isArray(db.training)?db.training:[];db.habits=db.habits&&typeof db.habits==='object'&&!Array.isArray(db.habits)?db.habits:{};db.water=db.water&&typeof db.water==='object'&&!Array.isArray(db.water)?db.water:{};db.goals=db.goals&&typeof db.goals==='object'?db.goals:{};db.reminders=db.reminders&&typeof db.reminders==='object'?db.reminders:{enabled:false,creatine:"20:00",food:"21:00"}}
 initDb();initSting();
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));return true}catch(err){alert('Le stockage Safari est saturé ou désactivé. Exporte une sauvegarde, puis libère de l’espace sans effacer les données non sauvegardées.');return false}}
-function update(change,message){const prior=JSON.stringify(db);try{change()}catch(err){console.error(err);db=JSON.parse(prior);notify('Saisie invalide');return false}if(!persist()){db=JSON.parse(prior);render();return false}render();if(message)notify(message);return true}
+// Vibrations : moteur haptique de l'iPhone dans l'appli (plugin Capacitor Haptics), vibreur du navigateur ailleurs (Android).
+const hapticPlugin=()=>{try{const C=window.Capacitor;if(!C?.isNativePlatform?.())return null;return C.Plugins?.Haptics||C.registerPlugin?.('Haptics')||null}catch{return null}};
+function haptic(kind){try{if(typeof appPreferences!=='undefined'&&appPreferences.haptics===false)return;const H=hapticPlugin();
+  if(H){const imp=st=>Promise.resolve(H.impact?.({style:st})).catch(()=>{}),note=t=>Promise.resolve(H.notification?.({type:t})).catch(()=>{});
+    switch(kind){case 'tap':imp('LIGHT');break;case 'medium':imp('MEDIUM');break;case 'double':imp('MEDIUM');setTimeout(()=>imp('MEDIUM'),170);break;
+      case 'success':note('SUCCESS');break;case 'celebrate':note('SUCCESS');setTimeout(()=>imp('HEAVY'),380);setTimeout(()=>imp('HEAVY'),560);break;
+      case 'warning':note('WARNING');break;case 'error':note('ERROR');break}
+    window.__hapticLog?.push(kind);return}
+  const pat={tap:15,medium:30,double:[40,90,40],success:[30,70,60],celebrate:[30,70,60,140,90,60,90],warning:[60,60,60],error:[90,50,90]}[kind];if(pat)navigator.vibrate?.(pat);window.__hapticLog?.push(kind)}catch{}}
+function update(change,message){const prior=JSON.stringify(db);try{change()}catch(err){console.error(err);db=JSON.parse(prior);notify('Saisie invalide');haptic('error');return false}if(!persist()){db=JSON.parse(prior);render();haptic('error');return false}render();if(message){notify(message);if(/✓/.test(message)&&!/^Séance/.test(message))haptic('medium')}if(typeof queueHealthSync==='function')queueHealthSync();return true}
 let toastTimer;function notify(msg){const t=$('#toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2300)}
 const view={page:'home',foodDate:today(),foodMonth:today().slice(0,7),bodyMonth:today().slice(0,7),statsMonth:today().slice(0,7),foodMetric:'kcal',historyMetric:'kcal',historyRange:'all',exerciseMetric:'weight',compareMonthA:shiftMonth(today().slice(0,7),-1),compareMonthB:today().slice(0,7),workoutTemplate:null,editingTrainingId:null,trainingListLimit:15,calendarCreatineDate:null,calendarSportDate:null};
 // Les anciens exports peuvent contenir des visites de rééducation.
@@ -358,6 +367,22 @@ function openWorkout(id,editId=null){if(!allowWorkoutStart())return; const t=tem
 let restStarted = null;
 let restAccumulated = 0;
 let restFrame;
+// Objectif de repos (réglable, mémorisé) : compte à rebours, double vibration à la fin, et notification
+// si l'iPhone est verrouillé ou dans une autre appli (elle arrive aussi sur l'Apple Watch). 0 = chrono libre.
+const REST_TARGETS=[[60,'1:00'],[90,'1:30'],[120,'2:00'],[150,'2:30'],[180,'3:00'],[240,'4:00'],[0,'Libre']];
+const REST_NOTIF_ID=2050;
+let restFired=false;
+function restTargetSec(){try{const v=appPreferences.restTarget;return REST_TARGETS.some(([x])=>x===v)?v:90}catch{return 90}}
+const restElapsedMs=()=>restAccumulated+(restStarted!==null?Math.max(0,Date.now()-restStarted):0);
+function restLabel(ms){const t=restTargetSec()*1000,pad=v=>String(v).padStart(2,'0');if(!t)return null;const left=t-ms,sec=Math.ceil(Math.abs(left)/1000);return (left<=0&&ms>0?'+':'')+Math.floor(sec/60)+':'+pad(sec%60)}
+function restOptions(){const v=restTargetSec();return REST_TARGETS.map(([x,l])=>`<option value="${x}"${x===v?' selected':''}>${l}</option>`).join('')}
+function checkRestDone(){const t=restTargetSec()*1000;if(!t||restFired||restStarted===null)return;if(restElapsedMs()>=t){restFired=true;haptic('double');cancelRestNotif();document.body.classList.add('rest-over')}}
+function restNotifPlugin(){try{const C=window.Capacitor;if(!C?.isNativePlatform?.())return null;return C.Plugins?.LocalNotifications||C.registerPlugin?.('LocalNotifications')||null}catch{return null}}
+function cancelRestNotif(){const P=restNotifPlugin();if(P)Promise.resolve(P.cancel?.({notifications:[{id:REST_NOTIF_ID}]})).catch(()=>{})}
+async function scheduleRestNotif(){const P=restNotifPlugin();if(!P)return;cancelRestNotif();const t=restTargetSec()*1000;if(!t||restStarted===null||restFired)return;const left=t-restElapsedMs();if(left<1500)return;
+  try{let perm=await P.checkPermissions();if(perm.display==='prompt')perm=await P.requestPermissions();if(perm.display!=='granted'||restStarted===null)return;
+    await P.schedule({notifications:[{id:REST_NOTIF_ID,title:'Repos terminé ⏱',body:'C’est reparti : place à la série suivante 💪',schedule:{at:new Date(Date.now()+(t-restElapsedMs())),allowWhileIdle:true},extra:{page:'training'}}]})}catch{}}
+function setRestTarget(v){v=Number(v);if(!REST_TARGETS.some(([x])=>x===v))return;try{appPreferences.restTarget=v;saveAppPreferences()}catch{}restFired=restElapsedMs()>=v*1000&&v>0;document.body.classList.toggle('rest-over',restFired&&restStarted!==null);const sel=$('#restTarget');if(sel)sel.innerHTML=restOptions();renderRestClock();scheduleRestNotif()}
 function animateRestClock() {
   renderRestClock();
   restFrame = requestAnimationFrame(animateRestClock);
@@ -367,30 +392,39 @@ function renderRestClock() {
   const elapsed = restAccumulated + (running ? Math.max(0, Date.now() - restStarted) : 0);
   const seconds = Math.floor(elapsed / 1000);
   const pad = value => String(value).padStart(2, '0');
-  $('#restElapsed').textContent = pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60) + ',' + pad(Math.floor(elapsed / 10) % 100);
+  const label = restLabel(elapsed);
+  $('#restElapsed').textContent = label ?? (pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60) + ',' + pad(Math.floor(elapsed / 10) % 100));
+  $('#restElapsed').closest('.rest-clock')?.classList.toggle('done', !!label && restFired);
+  checkRestDone();
   $('#restToggle').textContent = running ? 'Pause' : restAccumulated ? 'Reprendre' : 'Démarrer';
 }
 function resetRestClock() {
   cancelAnimationFrame(restFrame);
   restStarted = null;
   restAccumulated = 0;
+  restFired = false;
+  document.body.classList.remove('rest-over');
+  cancelRestNotif();
   renderRestClock();
 }
 $('#restToggle').addEventListener('click', () => {
   if (restStarted === null) {
     restStarted = Date.now();
     restFrame = requestAnimationFrame(animateRestClock);
+    scheduleRestNotif();
   } else {
     restAccumulated += Math.max(0, Date.now() - restStarted);
     restStarted = null;
     cancelAnimationFrame(restFrame);
+    cancelRestNotif();
   }
   renderRestClock();
 });
 $('#restReset').addEventListener('click', resetRestClock);
+$('#restTarget').innerHTML=restOptions();$('#restTarget').addEventListener('change',e=>setRestTarget(e.target.value));
 document.addEventListener('visibilitychange', renderRestClock);
 function closeWorkout(){exitFocus();sessionStart=null;resetRestClock();view.workoutTemplate=null;view.editingTrainingId=null;$('#workoutChoices').classList.remove('hidden');$('#workoutEditor').classList.add('hidden');$('#workoutForm').reset();window.scrollTo({top:0,behavior:'instant'})}
-function saveWorkout(event){event.preventDefault();const previous=db.training.find(s=>s.id===view.editingTrainingId);const t=templateById(view.workoutTemplate);if(!t&&!previous)return;const date=$('#workoutDate').value;if(!validDate(date)){alert('Choisis une date valide.');return}const exercises=[];let error='';for(const block of $$('#workoutExercises .exercise')){const sets=[],mode=blockMode(block);for(const row of block.querySelectorAll('tbody tr')){let ws=row.querySelector('.set-weight').value,rs=row.querySelector('.set-reps').value;if(ws===''&&rs==='')continue;if(mode!=='load'&&ws===''&&rs!=='')ws='0';if(ws===''||rs===''){const p=rowPlan(block,[...block.querySelectorAll('tbody tr')].indexOf(row));if(ws===''&&p.weight!==null)ws=String(p.weight);if(rs===''&&p.reps!==null)rs=String(p.reps)}if(ws===''||rs===''){error='Chaque série enregistrée doit avoir un poids et un nombre de répétitions. Supprime ou vide une série non effectuée.';break}const w=Number(ws),r=Number(rs);if(!Number.isFinite(w)||!Number.isInteger(r)||w<0||w>1000||r<1||r>(mode==='time'?3600:200)){error=mode==='time'?'Durée invalide (1 à 3600 secondes).':'Poids ou répétitions invalides.';break}sets.push(mode==='time'?{weight:w,seconds:r}:{weight:w,reps:r})}if(error)break;if(sets.length){const ex={id:block.dataset.exercise,sets};if(mode!=='load')ex.mode=mode;if(block.dataset.vol&&block.dataset.vol!=='normal')ex.vol=block.dataset.vol;exercises.push(ex)}}if(error){alert(error);return}if(!exercises.length){alert('Renseigne au moins une série effectuée avant d’enregistrer la séance.');return}const oldId=view.editingTrainingId;const record={id:oldId||activeSessionId||uuid(),date,type:previous?.type||t.title,kind:'program',templateId:view.workoutTemplate,exercises,notes:$('#workoutNotes').value.slice(0,900),durationSeconds:sessionDuration(previous,date),createdAt:previous?.createdAt||Date.now()};if(update(()=>{if(oldId){const i=db.training.findIndex(x=>String(x.id)===String(oldId));if(i<0)throw Error('Séance introuvable');db.training[i]={...db.training[i],...record}}else if(!db.training.some(x=>x.id===record.id))db.training.push(record)},oldId?'Séance modifiée ✓':'Séance enregistrée ✓')){clearSessionDraft();closeWorkout();renderDraftNotice();showSessionReport(record)}}
+function saveWorkout(event){event.preventDefault();const previous=db.training.find(s=>s.id===view.editingTrainingId);const t=templateById(view.workoutTemplate);if(!t&&!previous)return;const date=$('#workoutDate').value;if(!validDate(date)){alert('Choisis une date valide.');return}const exercises=[];let error='';for(const block of $$('#workoutExercises .exercise')){const sets=[],mode=blockMode(block);for(const row of block.querySelectorAll('tbody tr')){let ws=row.querySelector('.set-weight').value,rs=row.querySelector('.set-reps').value;if(ws===''&&rs==='')continue;if(mode!=='load'&&ws===''&&rs!=='')ws='0';if(ws===''||rs===''){const p=rowPlan(block,[...block.querySelectorAll('tbody tr')].indexOf(row));if(ws===''&&p.weight!==null)ws=String(p.weight);if(rs===''&&p.reps!==null)rs=String(p.reps)}if(ws===''||rs===''){error='Chaque série enregistrée doit avoir un poids et un nombre de répétitions. Supprime ou vide une série non effectuée.';break}const w=Number(ws),r=Number(rs);if(!Number.isFinite(w)||!Number.isInteger(r)||w<0||w>1000||r<1||r>(mode==='time'?3600:200)){error=mode==='time'?'Durée invalide (1 à 3600 secondes).':'Poids ou répétitions invalides.';break}sets.push(mode==='time'?{weight:w,seconds:r}:{weight:w,reps:r})}if(error)break;if(sets.length){const ex={id:block.dataset.exercise,sets};if(mode!=='load')ex.mode=mode;if(block.dataset.vol&&block.dataset.vol!=='normal')ex.vol=block.dataset.vol;exercises.push(ex)}}if(error){alert(error);return}if(!exercises.length){alert('Renseigne au moins une série effectuée avant d’enregistrer la séance.');return}const oldId=view.editingTrainingId;const record={id:oldId||activeSessionId||uuid(),date,type:previous?.type||t.title,kind:'program',templateId:view.workoutTemplate,exercises,notes:$('#workoutNotes').value.slice(0,900),durationSeconds:sessionDuration(previous,date),createdAt:previous?.createdAt||Date.now()};if(update(()=>{if(oldId){const i=db.training.findIndex(x=>String(x.id)===String(oldId));if(i<0)throw Error('Séance introuvable');db.training[i]={...db.training[i],...record}}else if(!db.training.some(x=>x.id===record.id))db.training.push(record)},oldId?'Séance modifiée ✓':'Séance enregistrée ✓')){clearSessionDraft();closeWorkout();renderDraftNotice();haptic(sessionRecords(record).length?'celebrate':'success');showSessionReport(record);if(!oldId)setTimeout(maybeAskReview,1800)}}
 function renderTraining(){const sessions=workouts();$('#workoutCount').textContent=sessions.length+' séances';const visible=sessions.slice(0,view.trainingListLimit);$('#trainingList').innerHTML=visible.length?visible.map(s=>{const program=s.kind==='program',hyrox=s.kind==='hyrox'&&s.hyrox;const completed=program?(s.exercises||[]).reduce((total,e)=>total+(e.sets?.length||0),0):0;const text=s.type||'Séance';const detail=hyrox?(()=>{const t=hxTotals(s.hyrox);return 'Temps total '+hxTime(s.hyrox.totalMs)+(t.run?' · Course '+hxTime(t.run):'')+(t.st?' · Stations '+hxTime(t.st):'')+(s.notes?' · '+s.notes:'')})():program?`${s.exercises?.length||0} exercices · ${completed} séries${s.notes?' · '+s.notes:''}`:`${s.minutes?fmt(s.minutes,0)+' min · ':''}${s.notes||'Ancienne séance (V1)'}`;return `<div class="list-item"><div class="row top"><div style="flex:1;min-width:0"><button type="button" class="btn outline sm" data-session-report="${safe(s.id)}">${dayName(s.date)} · ${safe(text)} ›</button><div class="item-detail pre-wrap">${safe(detail)}</div></div><div class="actions">${program?`<button type="button" class="btn outline sm" data-edit-training="${safe(s.id)}">Modifier</button>`:''}<button type="button" class="btn outline sm" data-copy-training="${safe(s.id)}" aria-label="Refaire cette séance à une autre date">⧉ Refaire</button><button type="button" class="btn secondary sm" data-delete-type="training" data-id="${safe(s.id)}" aria-label="Supprimer séance">×</button></div></div></div>`}).join('')+(sessions.length>view.trainingListLimit?'<button type="button" class="btn outline full mt12" data-more-training>Afficher 20 séances de plus</button>':''):'<div class="empty">Pas de séance enregistrée pour le moment.</div>';
  const select=$('#exerciseSelect'),old=select.value||'smith';select.innerHTML=alphabeticalExercises(exerciseLabels()).map(([id,label])=>`<option value="${id}">${safe(label)}</option>`).join('');select.value=exerciseLabel(old)!==old?old:'smith';const id=select.value,history=exerciseHistory(id),exerciseMetric=view.exerciseMetric,unit={weight:'kg',reps:'reps',volume:'kg·reps'}[exerciseMetric],pts=history.map((r,i)=>({date:r.date,label:dayShort(r.date),value:r[exerciseMetric]}));$$('[data-exercise-metric]').forEach(b=>b.classList.toggle('active',b.dataset.exerciseMetric===exerciseMetric));drawChart('#exerciseChart',pts,unit,'exerciseChartInfo',{digits:exerciseMetric==='reps'?0:1,wide:history.length>14});const first=history[0],last=history.at(-1);const personal=history.length?history.reduce((best,r)=>r.weight>best.weight?r:best,history[0]):null;$('#exerciseStats').innerHTML=[infoCell('Meilleure charge',personal?fmt(personal.weight)+' kg':'—',personal?dayShort(personal.date):''),infoCell('Dernière performance',last?`${fmt(last.weight)} kg × ${fmt(last.reps,0)}`:'—',last?dayShort(last.date):''),infoCell('Variation depuis le début',first&&last&&history.length>1?`${last.weight-first.weight>=0?'+':''}${fmt(last.weight-first.weight)} kg`:'—'),infoCell('Séances consignées',history.length)].join('')}
 function calendarMarkup(month,kind){const [y,m]=month.split('-').map(Number),offset=(new Date(y,m-1,1).getDay()+6)%7,total=lastDay(month),selected=kind==='creatine'?view.calendarCreatineDate:view.calendarSportDate;const days=['L','M','M','J','V','S','D'];let s=days.map(d=>`<span class="weekday">${d}</span>`).join('');for(let j=0;j<offset;j++)s+='<span class="cal-space"></span>';for(let d=1;d<=total;d++){const date=month+'-'+pad2(d),on=!!db.habits[date],sessions=db.training.filter(x=>x.date===date),gym=sessions.some(isGym);let clazz='cal-day';if(kind==='creatine'&&on)clazz+=' checked';if(kind==='sport'&&gym)clazz+=' workout';if(date===selected)clazz+=' selected';if(date>today())clazz+=' future';const label=kind==='creatine'?(on?'créatine prise':'pas de créatine enregistrée'):(gym?`${sessions.filter(isGym).length} séance(s) salle`:'aucune séance');s+=`<button type="button" class="${clazz}" data-calendar="${kind}" data-day="${date}" ${kind==='creatine'&&date>today()?'disabled':''} aria-label="${safe(dayName(date))} : ${safe(label)}" aria-pressed="${date===selected}">${d}</button>`}return `<div class="calendar">${s}</div>`}
@@ -415,7 +449,15 @@ function saveFood(e){e.preventDefault();const f=new FormData(e.target),date=Stri
  const nutritionProvided=['kcal','protein','carbs','fat'].some(k=>String(f.get(k)??'')!=='');if(!nutritionProvided&&obj.waterMl===0&&!String(f.get('name')||'').trim()){alert('Renseigne au moins une valeur. Pour l’eau uniquement, tu peux utiliser les boutons + eau.');return}
  const editingId=String(f.get('editingId')||'');const old=editingId?db.food.find(x=>String(x.id)===editingId):null;const entry={date,...obj,id:old?.id||uuid(),name:String(f.get('name')||'').trim(),qty:String(f.get('qty')||'').trim()};if(update(()=>{if(old){const idx=db.food.findIndex(x=>String(x.id)===editingId);db.food[idx]={...db.food[idx],...entry}}else db.food.push(entry)},old?'Saisie modifiée ✓':'Saisie nutritionnelle ajoutée ✓')){view.foodDate=date;resetFoodForm();view.foodMonth=date.slice(0,7);render()}}
 function deleteRecord(type,id){if(!['food','body','training'].includes(type))return;const arr=db[type];if(!arr.find(x=>String(x.id)===String(id)))return;if(!confirm('Supprimer définitivement cette entrée ?'))return;if(update(()=>{db[type]=arr.filter(x=>String(x.id)!==String(id))},'Entrée supprimée')){if(type==='food')resetFoodForm();if(type==='body')resetBodyForm();if(type==='training'&&view.editingTrainingId===id)closeWorkout()}}
-function saveExport(){const str=JSON.stringify(db,null,2),blob=new Blob([str],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='sting-sauvegarde-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),12000);localStorage.setItem('sting_lastExportDate',today());renderBackupStatus();notify('Sauvegarde prête · garde-la sur iCloud Drive')}
+// Dans l'appli iPhone, un lien de téléchargement ne fait rien : on écrit le fichier puis on ouvre la feuille de partage d'iOS.
+async function nativeShareFile(name,data,{base64=false,title='STING'}={}){const C=window.Capacitor;if(!C?.isNativePlatform?.())return null;
+  const FS=C.Plugins?.Filesystem||C.registerPlugin?.('Filesystem'),SH=C.Plugins?.Share||C.registerPlugin?.('Share');if(!FS||!SH)return null;
+  const w=await FS.writeFile({path:name,data,directory:'CACHE',...(base64?{}:{encoding:'utf8'})});
+  try{await SH.share({title,files:[w.uri],dialogTitle:title})}catch(e){if(/cancel/i.test(String(e?.message||e)))return 'cancel';throw e}return 'ok'}
+const blobToBase64=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=ko;r.readAsDataURL(b)});
+async function saveExport(){const str=JSON.stringify(db,null,2),name='sting-sauvegarde-'+today()+'.json';
+  if(window.Capacitor?.isNativePlatform?.()){try{const r=await nativeShareFile(name,str,{title:'Sauvegarde STING'});if(r==='ok'){localStorage.setItem('sting_lastExportDate',today());renderBackupStatus();notify('Sauvegarde exportée ✓')}else if(r===null)notify('Export indisponible : mets à jour STING.');return}catch(e){console.error(e);notify('L’export n’a pas abouti. Réessaie.');return}}
+  const blob=new Blob([str],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),12000);localStorage.setItem('sting_lastExportDate',today());renderBackupStatus();notify('Sauvegarde prête · garde-la sur iCloud Drive')}
 async function saveImport(e){const file=e.target.files?.[0];if(!file)return;if(file.size>70*1024*1024){alert('Sauvegarde trop volumineuse (70 Mo maximum).');e.target.value='';return}try{const data=JSON.parse(await file.text());if(!data||typeof data!=='object'||!Array.isArray(data.food)||!Array.isArray(data.body)||!Array.isArray(data.training)||!data.habits||typeof data.habits!=='object')throw Error('Ce fichier ne ressemble pas à une sauvegarde STING.');if(!confirm('Cette opération va REMPLACER tes données actuelles par le contenu de la sauvegarde. Continuer ?'))return;const backup=JSON.stringify(db);db=data;initDb();initSting();if(!persist()){db=JSON.parse(backup);return}view.foodDate=today();view.trainingListLimit=15;resetFoodForm();resetBodyForm();closeWorkout();render();$('#calGoal').value=db.goals.cal||'';$('#proGoal').value=db.goals.pro||'';$('#remindersEnabled').checked=!!db.reminders.enabled;$('#creatineReminderTime').value=db.reminders.creatine||'20:00';$('#foodReminderTime').value=db.reminders.food||'21:00';notify('Sauvegarde importée ✓')}catch(err){alert('Importation impossible : '+err.message)}finally{e.target.value=''}}
 function changeMonth(area,step){if(area==='food'){const m=shiftMonth(view.foodDate.slice(0,7),step);selectFoodDay(m+'-'+pad2(Math.min(Number(view.foodDate.slice(8)),lastDay(m))));return;}const key=area+'Month';view[key]=shiftMonth(view[key],step);if(area==='stats'){view.calendarCreatineDate=null;view.calendarSportDate=null;}render()}
 // Contrôles dynamiques (les listes, calendriers et exercices sont reconstruits après sauvegarde).
@@ -432,7 +474,7 @@ document.addEventListener('click',e=>{
  if(btn.dataset.copyTraining){copyTraining(btn.dataset.copyTraining);return}
  if(btn.dataset.editTraining){const r=db.training.find(x=>String(x.id)===String(btn.dataset.editTraining));if(r?.templateId)openWorkout(r.templateId,r.id);return}
  if(btn.hasAttribute('data-add-set')){const block=btn.closest('.exercise'),body=block.querySelector('tbody'),rows=body.querySelectorAll('tr');if(rows.length>=20){notify('Maximum 20 séries par exercice');return}appendSetRow(body,rows.length);reindexSetRows(block);return}
- if(btn.hasAttribute('data-fill-set')){const block=btn.closest('.exercise'),tr=btn.closest('tr'),i=[...block.querySelectorAll('tbody tr')].indexOf(tr),p=rowPlan(block,i);for(const [sel,v] of [['.set-weight',p.weight],['.set-reps',p.reps]]){const input=tr.querySelector(sel);if(input.value===''&&v!==null&&!(sel==='.set-weight'&&blockMode(block)!=='load'&&!v)){input.value=String(v);input.dispatchEvent(new Event('input',{bubbles:true}))}}applyPlan(block);if(i<block.querySelectorAll('tbody tr').length-1)navigator.vibrate?.(20);return}
+ if(btn.hasAttribute('data-fill-set')){const block=btn.closest('.exercise'),tr=btn.closest('tr'),i=[...block.querySelectorAll('tbody tr')].indexOf(tr),p=rowPlan(block,i);for(const [sel,v] of [['.set-weight',p.weight],['.set-reps',p.reps]]){const input=tr.querySelector(sel);if(input.value===''&&v!==null&&!(sel==='.set-weight'&&blockMode(block)!=='load'&&!v)){input.value=String(v);input.dispatchEvent(new Event('input',{bubbles:true}))}}applyPlan(block);haptic('tap');return}
  if(btn.hasAttribute('data-remove-set')){const block=btn.closest('.exercise'),tr=btn.closest('tr'),w=tr.querySelector('.set-weight').value,r=tr.querySelector('.set-reps').value;if((w!==''||r!=='')&&!confirm('Supprimer la série '+tr.querySelector('.series-n').textContent+(w!==''&&r!==''?' ('+w+' kg × '+r+')':'')+' ? Les valeurs saisies seront effacées.'))return;tr.remove();reindexSetRows(block);return}
  if(btn.dataset.reuseLast){const block=btn.closest('.exercise');const existing=db.training.find(s=>s.id===view.editingTrainingId);const exRec=lastSets(view.workoutTemplate,btn.dataset.reuseLast,existing);if(!exRec)return;const body=block.querySelector('tbody');while(body.querySelectorAll('tr').length<exRec.sets.length)appendSetRow(body,body.querySelectorAll('tr').length);reindexSetRows(block);body.querySelectorAll('tr').forEach((row,i)=>{row.querySelector('.set-weight').value=exRec.sets[i]?.weight??'';row.querySelector('.set-reps').value=exRec.sets[i]?.reps??''});applyPlan(block);notify('Dernières séries recopiées');return}
  if(btn.dataset.calendar){const kind=btn.dataset.calendar,date=btn.dataset.day;if(kind==='creatine'){if(!validDate(date)||date>today())return;view.calendarCreatineDate=date;update(()=>{db.habits[date]=!db.habits[date]},'Créatine mise à jour');}else{view.calendarSportDate=date;renderStats();}return}
@@ -937,7 +979,7 @@ async function lookup(raw){
   }finally{if(token===session)busy=false}
 }
 d.querySelector('[data-lookup]').onclick=()=>lookup(input.value);
-scan.onclick=async()=>{if(d.open)return;d.showModal();lookupStarted=false;const token=++session;input.value='';d.querySelector('[data-credit]').replaceChildren();status.textContent='Ouverture de la caméra…';try{lib ||= import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/+esm');const z=await lib;if(token!==session||!d.open||lookupStarted)return;reader=new z.BrowserMultiFormatReader();const c=await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}},audio:false},video,(result,error,ctl)=>{if(result&&token===session&&d.open&&!lookupStarted){ctl.stop();input.value=result.getText();lookup(input.value)}});if(token!==session||!d.open||lookupStarted)c.stop();else{controls=c;status.textContent='Place le code-barres devant la caméra.'}}catch(e){if(token===session&&!lookupStarted)status.textContent='Caméra indisponible. Tu peux saisir le code manuellement.'}};
+scan.onclick=async()=>{if(d.open)return;d.showModal();lookupStarted=false;const token=++session;input.value='';d.querySelector('[data-credit]').replaceChildren();status.textContent='Ouverture de la caméra…';try{lib ||= import('./vendor/zxing-browser.min.js');const z=await lib;if(token!==session||!d.open||lookupStarted)return;reader=new z.BrowserMultiFormatReader();const c=await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}},audio:false},video,(result,error,ctl)=>{if(result&&token===session&&d.open&&!lookupStarted){ctl.stop();input.value=result.getText();lookup(input.value)}});if(token!==session||!d.open||lookupStarted)c.stop();else{controls=c;status.textContent='Place le code-barres devant la caméra.'}}catch(e){if(token===session&&!lookupStarted)status.textContent='Caméra indisponible. Tu peux saisir le code manuellement.'}};
 })();
 
 mealForm.addEventListener('click',event=>{
@@ -1254,6 +1296,9 @@ try {
   if (Array.isArray(saved?.hidden)) appPreferences.hidden = saved.hidden;
   if (saved?.hyrox && typeof saved.hyrox === 'object' && !Array.isArray(saved.hyrox)) appPreferences.hyrox = saved.hyrox;
   if (saved?.notif && typeof saved.notif === 'object' && !Array.isArray(saved.notif)) appPreferences.notif = saved.notif;
+  if (typeof saved?.haptics === 'boolean') appPreferences.haptics = saved.haptics;
+  if (Number.isInteger(saved?.restTarget)) appPreferences.restTarget = saved.restTarget;
+  if (saved?.health && typeof saved.health === 'object' && !Array.isArray(saved.health)) appPreferences.health = saved.health;
   if (typeof saved?.firstName === 'string') {
     appPreferences.firstName = saved.firstName.trim().slice(0, appFirstNameInput.maxLength);
   }
@@ -1679,7 +1724,7 @@ const rowFilled=tr=>(blockMode(tr.closest('.exercise'))!=='load'||tr.querySelect
 const restMs=()=>restAccumulated+(restStarted!==null?Math.max(0,Date.now()-restStarted):0);
 const shortClock=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),p=v=>String(v).padStart(2,'0');return (h?h+':'+p(Math.floor(s%3600/60)):p(Math.floor(s/60)))+':'+p(s%60)};
 async function keepAwake(){try{if(focusScreen.open&&!wakeLock&&'wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}}catch{}}
-function startRest(){resetRestClock();restStarted=Date.now();restFrame=requestAnimationFrame(animateRestClock);renderRestClock()}
+function startRest(){resetRestClock();restStarted=Date.now();restFrame=requestAnimationFrame(animateRestClock);renderRestClock();scheduleRestNotif()}
 function enterFocus(){
   if($('#workoutEditor').classList.contains('hidden'))return;
   const open=focusBlocks().findIndex(b=>[...b.querySelectorAll('tbody tr')].some(tr=>!rowFilled(tr)));
@@ -1709,7 +1754,7 @@ function renderFocus(){
   focusScreen.innerHTML=`<div class="fs-wrap"><header class="fs-top"><button type="button" class="btn outline sm" data-fs="free">↔ Mode libre</button><span class="fs-progress">Exercice ${focusIndex+1} / ${list.length}</span><span class="fs-elapsed" data-fs-elapsed></span></header><nav class="fs-exlist" aria-label="Exercices de la séance">${strip}</nav>
   <main class="fs-main"><h1 class="fs-title">${safe(exerciseLabel(id))}</h1>${block.dataset.ss?(()=>{const [ga,gb]=supersetOf(focusIndex),nx=focusIndex<gb?list[focusIndex+1]:null;return `<p class="fs-ss-note">🔗 Superset ${safe(block.dataset.ss)} · ${nx?'enchaîne sans repos avec '+safe(exerciseLabel(nx.dataset.exercise)):'repos après cette série, puis retour à '+safe(exerciseLabel(list[ga].dataset.exercise))}</p>`})():''}${builder.thumb(id,true)||''}${block.querySelector('.ex-note')?`<p class="ex-note">${safe(block.querySelector('.ex-note').textContent)}</p>`:''}<p class="compare">${block.querySelector('.compare')?.innerHTML||''}</p>
   <div class="fs-chips">${chips}</div>${entry}
-  <div class="fs-rest${resting?' running':''}"><span>Repos</span><strong data-fs-rest role="timer">${shortClock(restMs())}</strong><button type="button" class="btn outline sm" data-fs="rest">${resting?'Arrêter':'Lancer'}</button></div>
+  <div class="fs-rest${resting?' running':''}${resting&&restFired?' done':''}"><span>Repos<select data-fs-rest-target class="rest-target" aria-label="Objectif de repos">${restOptions()}</select></span><strong data-fs-rest role="timer">${restLabel(restMs())??shortClock(restMs())}</strong><button type="button" class="btn outline sm" data-fs="rest">${resting?'Arrêter':'Lancer'}</button></div>
   <div class="fs-tools"><button type="button" class="btn outline sm" data-fs="remove" ${rows.length>1?'':'disabled'} aria-label="${focusSet!==null&&focusSet<rows.length?'Supprimer la série '+(focusSet+1):'Supprimer la dernière série'}">− Série${focusSet!==null&&focusSet<rows.length?' '+(focusSet+1):''}</button><button type="button" class="btn outline sm" data-fs="add">+ Série</button><button type="button" class="btn outline sm" data-fs="swap">Remplacer</button></div><div class="fs-tools fs-nav"><button type="button" class="btn outline sm" data-fs="prev" ${focusIndex?'':'disabled'}>← Précédent</button><button type="button" class="btn outline sm" data-fs="next" ${focusIndex<lastIndex?'':'disabled'}>Suivant →</button></div></main>
   <footer class="fs-foot"><button type="button" class="btn full" data-fs="finish">✓ Terminer la séance</button></footer></div>`;
   tickFocus();
@@ -1718,8 +1763,8 @@ function renderFocus(){
 function tickFocus(){
   if(!focusScreen.open)return;
   const el=focusScreen.querySelector('[data-fs-elapsed]');if(el)el.textContent=sessionStart?'⏱ '+shortClock(Date.now()-sessionStart):'';
-  const rest=focusScreen.querySelector('[data-fs-rest]');if(rest)rest.textContent=shortClock(restMs());
-  const tm=focusScreen.querySelector('[data-fs-timer]');if(tm&&focusTimer.start){const ms=Date.now()-focusTimer.start;tm.textContent=shortClock(ms);const target=Number(focusScreen.querySelector('[data-fs-reps]')?.value)||0;if(target&&!focusTimer.buzzed&&ms>=target*1000){focusTimer.buzzed=true;navigator.vibrate?.([200,100,200]);tm.closest('.fs-timer')?.classList.add('reached')}}
+  const rest=focusScreen.querySelector('[data-fs-rest]');if(rest){checkRestDone();rest.textContent=restLabel(restMs())??shortClock(restMs());rest.closest('.fs-rest')?.classList.toggle('done',restStarted!==null&&restFired)}
+  const tm=focusScreen.querySelector('[data-fs-timer]');if(tm&&focusTimer.start){const ms=Date.now()-focusTimer.start;tm.textContent=shortClock(ms);const target=Number(focusScreen.querySelector('[data-fs-reps]')?.value)||0;if(target&&!focusTimer.buzzed&&ms>=target*1000){focusTimer.buzzed=true;haptic('double');tm.closest('.fs-timer')?.classList.add('reached')}}
 }
 focusScreen.onclick=e=>{
   const pickEx=e.target.closest('[data-fs-ex]');
@@ -1733,8 +1778,8 @@ focusScreen.onclick=e=>{
     case 'done':{
       const rows=[...block.querySelectorAll('tbody tr')],i=focusSet!==null&&focusSet<rows.length?focusSet:rows.findIndex(tr=>!rowFilled(tr));if(i<0)return;
       const fm=blockMode(block);let w=focusScreen.querySelector('[data-fs-weight]').value;const r=focusScreen.querySelector('[data-fs-reps]').value;if(fm!=='load'&&w==='')w='0';const wn=Number(w),rn=Number(r),max=fm==='time'?3600:200;
-      if(w===''||r===''||!Number.isFinite(wn)||wn<0||wn>1000||!Number.isInteger(rn)||rn<1||rn>max){focusError=fm==='time'?'Renseigne une durée (1 à 3600 secondes).':fm==='bw'?'Renseigne un nombre de répétitions (1 à 200).':'Renseigne un poids (0 à 1000 kg) et un nombre de répétitions (1 à 200).';renderFocus();return}
-      focusTimer.start=null;
+      if(w===''||r===''||!Number.isFinite(wn)||wn<0||wn>1000||!Number.isInteger(rn)||rn<1||rn>max){focusError=fm==='time'?'Renseigne une durée (1 à 3600 secondes).':fm==='bw'?'Renseigne un nombre de répétitions (1 à 200).':'Renseigne un poids (0 à 1000 kg) et un nombre de répétitions (1 à 200).';haptic('warning');renderFocus();return}
+      focusTimer.start=null;haptic('tap');
       for(const [sel,v] of [['.set-weight',w],['.set-reps',r]]){const input=rows[i].querySelector(sel);input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}))}
       focusSet=null;focusError='';
       {const list=focusBlocks(),[ga,gb]=supersetOf(focusIndex),open=k=>[...list[k].querySelectorAll('tbody tr')].some(tr=>!rowFilled(tr));
@@ -1743,7 +1788,7 @@ focusScreen.onclick=e=>{
          startRest();for(let k=ga;k<=gb;k++)if(open(k)){focusIndex=k;focusScreen.scrollTop=0;break}break}}
       startRest();break}
     case 'rest':if(restStarted!==null)resetRestClock();else startRest();break;
-    case 'timer':if(focusTimer.start){const sec=Math.max(1,Math.round((Date.now()-focusTimer.start)/1000));focusTimer.start=null;focusTimer.buzzed=false;renderFocus();const r=focusScreen.querySelector('[data-fs-reps]');if(r)r.value=String(Math.min(3600,sec));return}if(restStarted!==null)resetRestClock();{const rows=[...block.querySelectorAll('tbody tr')];focusTimer.key=focusIndex+':'+(focusSet!==null&&focusSet<rows.length?focusSet:rows.findIndex(tr=>!rowFilled(tr)))}focusTimer.start=Date.now();focusTimer.buzzed=false;navigator.vibrate?.(40);break;
+    case 'timer':if(focusTimer.start){const sec=Math.max(1,Math.round((Date.now()-focusTimer.start)/1000));focusTimer.start=null;focusTimer.buzzed=false;renderFocus();const r=focusScreen.querySelector('[data-fs-reps]');if(r)r.value=String(Math.min(3600,sec));return}if(restStarted!==null)resetRestClock();{const rows=[...block.querySelectorAll('tbody tr')];focusTimer.key=focusIndex+':'+(focusSet!==null&&focusSet<rows.length?focusSet:rows.findIndex(tr=>!rowFilled(tr)))}focusTimer.start=Date.now();focusTimer.buzzed=false;haptic('tap');break;
     case 'prev':focusIndex--;focusSet=null;focusError='';focusScreen.scrollTop=0;break;
     case 'next':focusIndex++;focusSet=null;focusError='';focusScreen.scrollTop=0;break;
     case 'goto':focusIndex=Number(b.dataset.to);focusSet=null;focusError='';focusScreen.scrollTop=0;break;
@@ -1755,12 +1800,13 @@ focusScreen.onclick=e=>{
   renderFocus();
 };
 $('#stingDialog').addEventListener('close',()=>{if(focusScreen.open)renderFocus()});
+focusScreen.addEventListener('change',e=>{if(e.target.matches('[data-fs-rest-target]')){setRestTarget(e.target.value);renderFocus()}});
 
 const sessionBar=document.createElement('button');sessionBar.type='button';sessionBar.id='sessionBar';sessionBar.hidden=true;document.body.append(sessionBar);
 function updateSessionBar(){
   const show=!$('#workoutEditor').classList.contains('hidden')&&!focusScreen.open&&view.page!=='training';
   sessionBar.hidden=!show;if(!show)return;
-  const resting=restStarted!==null,detail=resting?'Repos '+shortClock(restMs()):$('#workoutHeading').textContent;
+  const resting=restStarted!==null,detail=resting?'Repos '+(restLabel(restMs())??shortClock(restMs()))+(restFired?' · c’est reparti':''):$('#workoutHeading').textContent;
   sessionBar.innerHTML='<span class="sb-pulse" aria-hidden="true"></span><span class="sb-text"><strong>Séance en cours</strong><small>'+safe(detail)+'</small></span><span class="sb-go">Reprendre →</span>';
 }
 sessionBar.onclick=()=>{go('training');requestAnimationFrame(()=>$('#workoutEditor').scrollIntoView({block:'start'}))};
@@ -2024,6 +2070,12 @@ if(hxLoadDraft())renderHyroxCard();
 // ===== Nouveautés : message affiché une seule fois après chaque mise à jour =====
 // À chaque mise à jour, ajoute une entrée EN HAUT de la liste (le numéro le plus récent en premier).
 const APP_RELEASES=[
+  {version:'1.6.1',date:'2026-12',title:'Petite mise à jour',groups:[
+    ['⏱ Repos',['Choisis ton temps de repos (1:00 à 4:00, ou libre) : compte à rebours après chaque série.','À la fin, ça vibre, et une notification arrive si ton iPhone est verrouillé (aussi sur l’Apple Watch).']],
+    ['📳 Vibrations',['Petites vibrations quand tu valides une série, un repas ou une pesée.','Une vibration spéciale en fin de séance, et une encore plus forte en cas de nouveau record 🏆.','À couper si tu veux dans Réglages → Vibrations.']],
+    ['📤 Partage',['« Exporter » ouvre maintenant le partage de l’iPhone : Fichiers, iCloud Drive, AirDrop…','Partage ton année sur STING en story ou par message.']],
+    ['✨ Et aussi',['Le haut de l’écran ne passe plus sous l’heure et la batterie.']]
+  ]},
   {version:'1.6',date:'2026-12',title:'Grosse mise à jour',groups:[
     ['🏁 Sport · Mode HYROX',['Active-le dans Réglages → HYROX.','Chrono de course étape par étape, avec les charges de ta catégorie.','Course complète, demi-simulations ou stations au choix.','Bilan détaillé, records par station et historique.']],
     ['🏋️ Sport · Séances',['Charge et répétitions prévues dès la création : un appui sur ✓ valide la série.','Exercices en durée (gainage…) avec chrono, et au poids du corps.','Supersets : deux exercices enchaînés sans repos.','Tonnage réel : haltères comptés par paire, exercices unilatéraux par côté.','« Refaire » une séance à une autre date en un appui.','Nouveaux exercices illustrés : gainage et une catégorie CrossFit (rameur, SkiErg, tapis, wall ball…).']],
@@ -2157,6 +2209,7 @@ function wrImage(w){
 }
 async function wrShare(w){
   const c=wrImage(w);const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){notify('Image indisponible');return}
+  if(window.Capacitor?.isNativePlatform?.()){try{const r=await nativeShareFile('mon-annee-sting-'+w.year+'.png',await blobToBase64(blob),{base64:true,title:'Mon année sur STING'});if(r===null)notify('Partage indisponible : mets à jour STING.');return}catch(e){console.error(e);notify('Le partage n’a pas abouti. Réessaie.');return}}
   const file=new File([blob],`mon-annee-sting-${w.year}.png`,{type:'image/png'});
   try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Mon année sur STING'});return}}catch(e){if(e?.name==='AbortError')return}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);notify('Image enregistrée');
@@ -2260,6 +2313,267 @@ notifCard.addEventListener('change',e=>{const s=notifPrefs(),t=e.target;
   else if(t.matches('[data-notif-weighday]')){s.weigh.day=Number(t.value);saveNotif(s,false)}});
 notifCard.addEventListener('click',e=>{const b=e.target.closest('[data-notif-day]');if(!b)return;const s=notifPrefs(),d=Number(b.dataset.notifDay);s.session.days=s.session.days.includes(d)?s.session.days.filter(x=>x!==d):[...s.session.days,d];if(!s.session.days.length){notify('Garde au moins un jour');return}saveNotif(s,false)});
 renderNotifCard();
+
+// ===== Passage à l'appli iPhone (version web uniquement) =====
+// Sur le site, invite les utilisateurs iPhone à installer l'appli et à y importer leur sauvegarde.
+// APP_LIVE passe à true quand STING est en ligne sur l'App Store (sur STING, toujours visible pour tester).
+const APP_STORE_URL='https://apps.apple.com/app/id6848074266';
+const LAB_PREVIEW=location.pathname.toLowerCase().includes('/sting-lab/');
+const APP_LIVE=LAB_PREVIEW||false;
+const isNativeApp=()=>{try{return !!window.Capacitor?.isNativePlatform?.()}catch{return false}};
+const isAppleMobile=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const migrateKey='sting_app_banner_v1';
+function migrateHidden(){try{const v=localStorage.getItem(migrateKey);return v==='never'||(v&&Date.now()<Number(v))}catch{return false}}
+function renderMigrate(){let card=$('#appMigrate');
+  const show=APP_LIVE&&!isNativeApp()&&(isAppleMobile()||LAB_PREVIEW)&&!migrateHidden();
+  if(!show){card?.remove();return}
+  if(!card){card=document.createElement('div');card.className='card app-migrate';card.id='appMigrate';$('#home .intro').after(card)}
+  card.innerHTML=`<p class="news-kicker">NOUVEAU</p><h2>STING est sur l’App Store 📲</h2><p class="hint">Installe l’appli : rappels sur ton iPhone, plus rapide, et tes données restent sur ton téléphone. Pour garder tout ton historique, transfère-le en 3 étapes.</p><div class="actions"><button type="button" class="btn" data-migrate="open">Passer à l’appli →</button><button type="button" class="btn outline sm" data-migrate="later">Plus tard</button></div>`;
+}
+const migrateDlg=document.createElement('dialog');migrateDlg.className='welcome-screen';migrateDlg.setAttribute('aria-labelledby','migrateTitle');document.body.append(migrateDlg);
+function openMigrate(){
+  migrateDlg.innerHTML=`<div class="welcome-inner"><div class="welcome-hero"><p class="news-kicker">STING SUR IPHONE</p><h1 id="migrateTitle">Passe à l’appli<br>sans rien perdre</h1><p class="welcome-sub">Tes séances, repas et pesées sont dans ce navigateur. Voici comment les retrouver dans l’appli.</p></div>
+  <ol class="migrate-steps">
+   <li><strong>Installe STING</strong><span>Gratuite sur l’App Store.</span><a class="btn full" href="${APP_STORE_URL}" target="_blank" rel="noopener">Ouvrir l’App Store</a></li>
+   <li><strong>Exporte ta sauvegarde ici</strong><span>Le fichier va dans Fichiers → Téléchargements.</span><button type="button" class="btn full" data-migrate="export">↓ Exporter ma sauvegarde</button></li>
+   <li><strong>Importe-la dans l’appli</strong><span>Dans l’appli : <b>Bilans → Sauvegarde → Importer une sauvegarde</b>, puis choisis le fichier <b>sting-sauvegarde-…json</b>.</span></li>
+  </ol>
+  <p class="hint">Ce site reste disponible le temps du transfert. Une fois tes données dans l’appli, utilise seulement l’appli pour ne pas avoir deux historiques différents.</p>
+  <div class="welcome-foot"><button type="button" class="btn outline full" data-migrate="close">Fermer</button><button type="button" class="btn outline full" data-migrate="done">C’est fait, ne plus afficher</button></div></div>`;
+  if(!migrateDlg.open)migrateDlg.showModal();migrateDlg.scrollTop=0;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-migrate]');if(!b)return;const a=b.dataset.migrate;
+  if(a==='open')openMigrate();
+  else if(a==='later'){try{localStorage.setItem(migrateKey,String(Date.now()+7*86400000))}catch{}renderMigrate()}
+  else if(a==='export')saveExport();
+  else if(a==='close')migrateDlg.close();
+  else if(a==='done'){try{localStorage.setItem(migrateKey,'never')}catch{}migrateDlg.close();renderMigrate()}});
+renderMigrate();
+
+if(window.Capacitor?.isNativePlatform?.()){const n=$('#storageNotice');if(n)n.innerHTML='Tes données sont enregistrées dans l’appli, sur cet iPhone. Supprimer l’appli les efface. <strong>Exporte une sauvegarde chaque dimanche</strong> : choisis « Enregistrer dans Fichiers » puis iCloud Drive.'}
+// ===== Demande de note App Store (appli iPhone) =====
+// Fenêtre officielle d'Apple « Vous aimez STING ? » après la 3e séance enregistrée, puis au plus 2 fois de plus
+// (à partir de 10 séances, 4 mois minimum entre deux demandes). Apple limite aussi l'affichage de son côté.
+const reviewKey='sting_review_v1';
+function maybeAskReview(){try{const C=window.Capacitor;if(!C?.isNativePlatform?.())return;const P=C.Plugins?.InAppReview||C.registerPlugin?.('InAppReview');if(!P?.requestReview)return;
+  const n=(db.training||[]).length;let st={};try{st=JSON.parse(localStorage.getItem(reviewKey)||'{}')||{}}catch{}const asks=Array.isArray(st.asks)?st.asks:[];
+  const last=asks.length?new Date(asks.at(-1)).getTime():0,days=(Date.now()-last)/86400000;
+  const ok=asks.length===0?n>=3:(asks.length<3&&n>=10&&days>=120);
+  if(!ok||document.querySelector('.update-screen[open],.sub-screen[open]'))return;
+  asks.push(new Date().toISOString());localStorage.setItem(reviewKey,JSON.stringify({asks}));
+  Promise.resolve(P.requestReview()).catch(()=>{})}catch{}}
+
+{const sel=$('#restTarget');if(sel)sel.innerHTML=restOptions();renderRestClock()}
+// ===== Réglage Vibrations =====
+const hapticCard=document.createElement('div');hapticCard.className='card';hapticCard.id='hapticSettings';
+$('#notifSettings').after(hapticCard);
+function renderHapticCard(){const on=appPreferences.haptics!==false,native=!!hapticPlugin();
+  hapticCard.innerHTML=`<h2>📳 Vibrations</h2><label class="check"><input type="checkbox" id="hapticToggle" ${on?'checked':''}><span>Petites vibrations quand tu valides une série, un repas ou une pesée, et à la fin de ta séance</span></label><p class="hint">${native?'Vibration plus marquée en cas de nouveau record 🏆.':'Dans l’appli iPhone, elles utilisent le moteur de vibration de l’iPhone. Sur le site, seuls certains téléphones Android vibrent.'}</p>`;}
+hapticCard.addEventListener('change',e=>{if(e.target.id!=='hapticToggle')return;appPreferences.haptics=e.target.checked;saveAppPreferences();if(e.target.checked)haptic('medium');notify(e.target.checked?'Vibrations activées':'Vibrations désactivées')});
+renderHapticCard();
+{const nativeAlert=window.alert.bind(window);window.alert=m=>{haptic('warning');return nativeAlert(m)}}
+
+// ===== Apple Santé (appli iPhone, module natif StingHealth) =====
+// STING → Santé : séances (entraînement + calories actives estimées), poids, apports du jour.
+// Santé → STING : poids venant d'autres sources (balance connectée…), seulement les jours sans pesée STING.
+// On compare un « résumé » de chaque séance / jour avec le dernier envoi : seules les différences partent,
+// modifications et suppressions comprises. Les données ne quittent jamais l'iPhone.
+const healthSyncKey='sting_health_sync_v1';
+const HEALTH_ENABLED=LAB_PREVIEW||false; // passe à true avec la 1.7
+const healthPlugin=()=>{try{const C=window.Capacitor;if(!HEALTH_ENABLED||!C?.isNativePlatform?.())return null;return C.Plugins?.StingHealth||C.registerPlugin?.('StingHealth')||null}catch{return null}};
+function healthPrefs(){const h=appPreferences.health;const d={on:false,workouts:true,weight:true,nutrition:true,readWeight:true,since:''};if(!h||typeof h!=='object')return d;return {...d,...Object.fromEntries(Object.entries(h).filter(([k,v])=>k in d&&typeof v===typeof d[k]))}}
+function saveHealthPrefs(h){appPreferences.health=h;saveAppPreferences()}
+const hHash=o=>JSON.stringify(o);
+function healthWorkout(t,weightKg){const dur=Math.max(5*60,Math.min(5*3600,Number(t.durationSeconds)||3600))*1000;
+  const created=Number(t.createdAt)||0,sameDay=created&&new Date(created).toLocaleDateString('sv-SE')===t.date;
+  const end=sameDay?created:new Date(t.date+'T19:00:00').getTime(),start=end-dur,met=t.kind==='hyrox'?8:5;
+  return {id:String(t.id),start,end,kind:t.kind==='hyrox'?'hyrox':'strength',title:String(t.type||'Séance STING').slice(0,80),kcal:Math.round(met*weightKg*dur/3600000)}}
+let healthTimer=null,healthBusy=false;
+function queueHealthSync(){if(!healthPrefs().on||!healthPlugin())return;clearTimeout(healthTimer);healthTimer=setTimeout(()=>healthSync(),1500)}
+async function healthSync(){const P=healthPlugin(),h=healthPrefs();if(!P||!h.on||healthBusy)return;healthBusy=true;
+  let st={};try{st=JSON.parse(localStorage.getItem(healthSyncKey)||'{}')||{}}catch{}st.w=st.w||{};st.n=st.n||{};st.b=st.b||{};
+  const since=validDate(h.since)?h.since:today(),save=()=>{try{localStorage.setItem(healthSyncKey,JSON.stringify(st))}catch{}};
+  const lastW=[...(db.body||[])].filter(b=>Number(b.weight)>0).sort((a,b)=>a.date.localeCompare(b.date)).at(-1),kg=Number(lastW?.weight)||75;
+  try{
+    if(h.workouts){const cur={};for(const t of db.training||[])if(validDate(t.date)&&t.date>=since){const w=healthWorkout(t,kg);cur[w.id]=hHash(w);if(st.w[w.id]!==cur[w.id]){await P.upsertWorkout(w);st.w[w.id]=cur[w.id];save()}}
+      for(const id of Object.keys(st.w))if(!(id in cur)){await P.deleteWorkout({id});delete st.w[id];save()}}
+    if(h.nutrition){const days={};for(const f of db.food||[])if(validDate(f.date)&&f.date>=since){const d=days[f.date]||(days[f.date]={date:f.date,kcal:0,protein:0,carbs:0,fat:0});for(const k of ['kcal','protein','carbs','fat'])d[k]+=Number(f[k])||0}
+      for(const d of Object.values(days)){for(const k of ['kcal','protein','carbs','fat'])d[k]=Math.round(d[k]*10)/10;const hh=hHash(d);if(st.n[d.date]!==hh){await P.replaceNutritionDay(d);st.n[d.date]=hh;save()}}
+      for(const date of Object.keys(st.n))if(!days[date]){await P.replaceNutritionDay({date,kcal:0,protein:0,carbs:0,fat:0});delete st.n[date];save()}}
+    if(h.weight){const days={};for(const b of [...(db.body||[])].sort((a,b)=>(a.date+(a.id||'')).localeCompare(b.date+(b.id||''))))if(validDate(b.date)&&b.date>=since&&b.source!=='health'&&Number(b.weight)>0)days[b.date]=Number(b.weight);
+      for(const [date,w] of Object.entries(days)){const hh=String(w);if(st.b[date]!==hh){await P.replaceWeightDay({date,kg:w});st.b[date]=hh;save()}}
+      for(const date of Object.keys(st.b))if(!(date in days)){await P.replaceWeightDay({date,kg:0});delete st.b[date];save()}}
+    if(h.readWeight){const r=await P.readWeights({since});const have=new Set((db.body||[]).map(b=>b.date));const add=[];
+      for(const x of r?.weights||[]){const w=Number(x.kg);if(validDate(x.date)&&!have.has(x.date)&&w>=20&&w<=350){have.add(x.date);add.push({id:uuid(),date:x.date,weight:Math.round(w*10)/10,waist:null,arm:null,chest:null,photo:'',source:'health'})}}
+      if(add.length){db.body.push(...add);if(persist()){render();notify(add.length+(add.length>1?' pesées importées':' pesée importée')+' depuis Apple Santé ✓')}}}
+    h.last=new Date().toISOString();appPreferences.health={...appPreferences.health,last:h.last};saveAppPreferences();
+  }catch(e){console.error('Apple Santé',e)}finally{healthBusy=false;renderHealthCard()}}
+const healthCard=document.createElement('div');healthCard.className='card';healthCard.id='healthSettings';
+$('#hapticSettings').after(healthCard);
+function renderHealthCard(){healthCard.hidden=!HEALTH_ENABLED;if(!HEALTH_ENABLED)return;const h=healthPrefs(),P=healthPlugin(),last=appPreferences.health?.last;
+  const sw=(k,label)=>`<label class="check"><input type="checkbox" data-health="${k}" ${h[k]?'checked':''}><span>${label}</span></label>`;
+  healthCard.innerHTML=`<h2>❤️ Apple Santé</h2>${!P?'<p class="hint">Disponible dans l’appli STING sur iPhone : tes séances, ton poids et tes repas s’ajoutent à l’app Santé (et à tes anneaux sur l’Apple Watch), et le poids de ta balance connectée remonte dans STING.</p>':
+   !h.on?'<p class="hint">Envoie tes séances, ton poids et tes repas dans l’app Santé, et récupère le poids de ta balance connectée. Tout reste sur ton iPhone.</p><div class="actions"><button type="button" class="btn sm" data-health-connect>Connecter Apple Santé</button></div>':
+   `<p class="hint">✓ Connectée${last?' · dernière synchro '+new Date(last).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</p>${sw('workouts','Envoyer mes séances (entraînements et calories)')}${sw('weight','Envoyer mes pesées')}${sw('nutrition','Envoyer mes apports du jour (calories, protéines, glucides, lipides)')}${sw('readWeight','Importer le poids de ma balance connectée')}<p class="hint">Pour retirer l’accès, va dans Réglages iPhone → Santé → Accès aux données → STING.</p><div class="actions"><button type="button" class="btn outline sm" data-health-sync>Synchroniser maintenant</button><button type="button" class="btn outline sm" data-health-off>Déconnecter</button></div>`}`;}
+healthCard.addEventListener('click',async e=>{const P=healthPlugin();
+  if(e.target.closest('[data-health-connect]')&&P){try{const r=await P.requestAuthorization({write:['workouts','weight','nutrition'],read:['weight']});if(r?.granted===false){notify('Accès à Apple Santé refusé');return}
+      const since=new Date(Date.now()-30*86400000).toLocaleDateString('sv-SE');saveHealthPrefs({...healthPrefs(),on:true,since});renderHealthCard();notify('Apple Santé connectée ✓');haptic('success');healthSync()}catch(err){notify('Apple Santé indisponible sur cet appareil')}}
+  else if(e.target.closest('[data-health-sync]'))healthSync().then(()=>notify('Synchronisation terminée ✓'));
+  else if(e.target.closest('[data-health-off]')){saveHealthPrefs({...healthPrefs(),on:false});renderHealthCard();notify('Apple Santé déconnectée')}});
+healthCard.addEventListener('change',e=>{const k=e.target.dataset.health;if(!k)return;saveHealthPrefs({...healthPrefs(),[k]:e.target.checked});queueHealthSync()});
+renderHealthCard();
+if(healthPrefs().on&&healthPlugin())setTimeout(healthSync,2500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueHealthSync()});
+
+// ===== Mise à jour obligatoire (appli iPhone) =====
+// L'appli lit app-config.json sur le site STING. Si APP_CODE < minCode, elle bloque avec « Mets à jour STING ».
+// Aucune donnée n'est envoyée : c'est une simple lecture d'un fichier public. Hors connexion, on garde la dernière valeur lue.
+const APP_CODE=2; // 1.6.0 = 1, 1.6.1 = 2
+const APP_CONFIG_URL='https://2dvb68mzvv-web.github.io/Sting/app-config.json';
+const minCodeKey='sting_min_code_v1';
+const updateDlg=document.createElement('dialog');updateDlg.className='welcome-screen update-screen';updateDlg.setAttribute('aria-labelledby','updateTitle');document.body.append(updateDlg);
+updateDlg.addEventListener('cancel',e=>e.preventDefault());
+function openUpdate(msg){updateDlg.innerHTML=`<div class="welcome-inner"><div class="welcome-hero"><p class="news-kicker">MISE À JOUR</p><h1 id="updateTitle">Mets à jour STING</h1><p class="welcome-sub">${safe(msg||'Une nouvelle version de STING est disponible. Elle est nécessaire pour continuer.')}</p></div>
+  <p class="hint">Tes données restent sur ton iPhone : la mise à jour ne les efface pas.</p>
+  <div class="welcome-foot"><a class="btn full fs-big" href="${APP_STORE_URL}" target="_blank" rel="noopener">Mettre à jour sur l’App Store</a><button type="button" class="btn outline full" data-update-export>Exporter mes données</button></div></div>`;
+  if(!updateDlg.open)updateDlg.showModal()}
+updateDlg.addEventListener('click',e=>{if(e.target.closest('[data-update-export]'))saveExport()});
+function checkMinCode(min,msg){if(Number.isInteger(min)&&APP_CODE<min){openUpdate(msg);return true}if(updateDlg.open)updateDlg.close();return false}
+async function checkAppConfig(){if(!isNativeApp())return;
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(minCodeKey)||'null')}catch{}
+  if(saved)checkMinCode(saved.min,saved.msg);
+  try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);const r=await fetch(APP_CONFIG_URL+'?t='+Date.now(),{cache:'no-store',signal:ctl.signal});clearTimeout(t);if(!r.ok)return;const c=await r.json();
+    const min=Number.isInteger(c?.ios?.minCode)?c.ios.minCode:0,msg=typeof c?.ios?.message==='string'?c.ios.message.slice(0,300):'';
+    try{localStorage.setItem(minCodeKey,JSON.stringify({min,msg}))}catch{}checkMinCode(min,msg)}catch{}}
+checkAppConfig();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAppConfig()});
+
+// ===== Abonnement STING (appli iPhone) =====
+// Tant que SUB_PAID_SINCE n'est pas atteinte, tout est gratuit. Ensuite :
+//  - abonnés (4,99 €/mois ou 39,99 €/an, 1 mois d'essai via l'offre Apple) : accès complet ;
+//  - utilisateurs d'avant le lancement payant (« fondateurs ») : accès offert SUB_FOUNDER_MONTHS mois ;
+//  - les autres voient l'écran d'abonnement (leurs données restent consultables via l'export).
+// Achats gérés par StoreKit 2 (plugin @capgo/native-purchases), sans serveur. Sur STING, une boutique simulée permet de tester.
+const SUB_PRODUCTS={monthly:'com.sting.fitness.premium.monthly',yearly:'com.sting.fitness.premium.yearly'};
+const SUB_FALLBACK={monthly:'4,99 €',yearly:'39,99 €'};
+const SUB_PAID_SINCE='2099-01-01';
+const SUB_FOUNDER_MONTHS=2;
+const SUB_ENABLED=()=>LAB_PREVIEW||SUB_PAID_SINCE!=='2099-01-01';
+const SUB_TERMS_URL='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const SUB_PRIVACY_URL='https://2dvb68mzvv-web.github.io/Sting/privacy.html';
+const subKey='sting_sub_v1',firstUseKey='sting_first_use_v1',subSimKey='sting_sub_sim_v1';
+const readJSON=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
+const writeJSON=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const subSim=()=>LAB_PREVIEW?(readJSON(subSimKey)||{}):{};
+function subPaidSince(){return subSim().paidSince||SUB_PAID_SINCE}
+function addMonthsISO(iso,n){const d=new Date(iso+'T12:00:00');const day=d.getDate();d.setMonth(d.getMonth()+n);if(d.getDate()<day)d.setDate(0);return d.toISOString().slice(0,10)}
+function earliestDataDate(){let m=null;const chk=d=>{if(validDate(d)&&(!m||d<m))m=d};(db.training||[]).forEach(x=>chk(x.date));(db.food||[]).forEach(x=>chk(x.date));(db.body||[]).forEach(x=>chk(x.date));return m}
+function firstUse(){let f=null;try{f=localStorage.getItem(firstUseKey)}catch{}const e=earliestDataDate();
+  if(!validDate(f)||(e&&e<f)){f=e&&(!validDate(f)||e<f)?e:(validDate(f)?f:today());try{localStorage.setItem(firstUseKey,f)}catch{}}
+  const sf=subSim().firstUse;return validDate(sf)?sf:f}
+firstUse();
+function subCached(){const c=readJSON(subKey);if(!c||!c.expires)return null;return c}
+function subAccess(){
+  const since=subPaidSince(),t=today();
+  const c=subCached();
+  if(c&&c.active&&new Date(c.expires).getTime()>Date.now())return {ok:true,kind:c.trial?'trial':'sub',until:c.expires.slice(0,10),product:c.product,willCancel:!!c.willCancel};
+  if(t<since)return {ok:true,kind:'free',until:since};
+  if(firstUse()<since){const end=addMonthsISO(since,SUB_FOUNDER_MONTHS);if(t<end)return {ok:true,kind:'founder',until:end}}
+  return {ok:false,kind:'locked'};
+}
+// Boutique : StoreKit dans l'appli, simulation sur STING, rien sur le site.
+function storePlugin(){
+  if(!SUB_ENABLED())return null;
+  if(isNativeApp()){try{const C=window.Capacitor;return C.Plugins?.NativePurchases||C.registerPlugin?.('NativePurchases')||null}catch{return null}}
+  if(LAB_PREVIEW)return mockStore;
+  return null;
+}
+const mockStore={
+  async getProducts(){return {products:[{identifier:SUB_PRODUCTS.monthly,priceString:'4,99 €',price:4.99,currencyCode:'EUR',introductoryPrice:{numberOfUnits:1,unit:2,price:0}},{identifier:SUB_PRODUCTS.yearly,priceString:'39,99 €',price:39.99,currencyCode:'EUR',introductoryPrice:{numberOfUnits:1,unit:2,price:0}}]}},
+  async purchaseProduct({productIdentifier}){if(!confirm('STING · achat simulé\n\n'+(productIdentifier===SUB_PRODUCTS.yearly?'Annuel 39,99 €/an':'Mensuel 4,99 €/mois')+' avec 1 mois d’essai gratuit.\nAucun paiement réel.'))throw new Error('cancelled');
+    const s=subSim(),trial=!s.usedTrial,exp=new Date(Date.now()+(trial?30:(productIdentifier===SUB_PRODUCTS.yearly?365:30))*86400000).toISOString();
+    writeJSON(subSimKey,{...s,usedTrial:true,purchase:{productIdentifier,expirationDate:exp,isActive:true,isTrialPeriod:trial,willCancel:false}});return subSim().purchase},
+  async getPurchases(){const p=subSim().purchase;return {purchases:p?[{...p,isActive:new Date(p.expirationDate).getTime()>Date.now()}]:[]}},
+  async restorePurchases(){},
+  async manageSubscriptions(){alert('STING · ici s’ouvrirait la gestion des abonnements Apple.')}
+};
+let subProducts=null;
+async function loadSubProducts(){const P=storePlugin();if(!P)return null;try{const r=await P.getProducts({productIdentifiers:Object.values(SUB_PRODUCTS),productType:'subs'});subProducts=Object.fromEntries((r.products||[]).map(p=>[p.identifier,p]))}catch{subProducts=null}return subProducts}
+const subPrice=k=>subProducts?.[SUB_PRODUCTS[k]]?.priceString||SUB_FALLBACK[k];
+function subPerMonth(){const y=subProducts?.[SUB_PRODUCTS.yearly];if(y&&Number.isFinite(Number(y.price))&&y.currencyCode){try{return new Intl.NumberFormat('fr-FR',{style:'currency',currency:y.currencyCode}).format(Math.floor(Number(y.price)/12*100)/100)}catch{}}return '3,33 €'}
+async function refreshSub(){const P=storePlugin();if(!P)return subAccess();
+  try{const r=await P.getPurchases({productType:'subs'});const ids=Object.values(SUB_PRODUCTS);
+    const list=(r.purchases||[]).filter(p=>ids.includes(p.productIdentifier)).map(p=>({p,exp:p.expirationDate?new Date(p.expirationDate).getTime():0})).filter(x=>x.p.isActive===true||x.exp>Date.now()).sort((a,b)=>b.exp-a.exp);
+    const best=list[0];
+    writeJSON(subKey,best?{active:true,product:best.p.productIdentifier,expires:new Date(best.exp||Date.now()+86400000).toISOString(),trial:!!best.p.isTrialPeriod,willCancel:!!best.p.willCancel,checked:new Date().toISOString()}:{active:false,expires:new Date(0).toISOString(),checked:new Date().toISOString()});
+  }catch{}
+  return subAccess();
+}
+async function subBuy(k){const P=storePlugin();if(!P){notify('L’abonnement se prend dans l’appli STING sur iPhone.');return}
+  subBusy(true);try{await P.purchaseProduct({productIdentifier:SUB_PRODUCTS[k],productType:'subs'});const a=await refreshSub();if(a.ok&&(a.kind==='sub'||a.kind==='trial')){closePaywall();notify(a.kind==='trial'?'Essai gratuit activé ✓':'Merci, abonnement activé ✓')}else notify('Achat en attente de confirmation par Apple.')}
+  catch(e){if(!/cancel/i.test(String(e?.message||e)))notify('L’achat n’a pas abouti. Réessaie dans un instant.')}
+  finally{subBusy(false);renderSubCard()}}
+async function subRestore(){const P=storePlugin();if(!P){notify('À faire depuis l’appli STING sur iPhone.');return}
+  subBusy(true);try{await P.restorePurchases?.()}catch{}const a=await refreshSub();subBusy(false);renderSubCard();
+  if(a.kind==='sub'||a.kind==='trial'){closePaywall();notify('Abonnement retrouvé ✓')}else notify('Aucun abonnement actif trouvé sur ce compte Apple.')}
+function subRedeem(){const u='https://apps.apple.com/redeem?ctx=offercodes&id=6848074266';window.open(u,'_blank')}
+async function subManage(){const P=storePlugin();try{if(P?.manageSubscriptions){await P.manageSubscriptions();return}}catch{}window.open('https://apps.apple.com/account/subscriptions','_blank')}
+const fmtDay=iso=>new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+// Écran d'abonnement
+const paywall=document.createElement('dialog');paywall.className='welcome-screen sub-screen';paywall.setAttribute('aria-labelledby','subTitle');document.body.append(paywall);
+let subPlan='yearly';
+function subBusy(on){paywall.querySelectorAll('button').forEach(b=>b.disabled=on);paywall.classList.toggle('busy',on)}
+function renderPaywall(){const a=subAccess(),locked=!a.ok,trialTxt='1 mois gratuit';
+  paywall.innerHTML=`<div class="welcome-inner"><div class="welcome-hero"><p class="news-kicker">STING PREMIUM</p><h1 id="subTitle">${locked?'Continue ta progression':'Passe à Premium'}</h1><p class="welcome-sub">${locked?(a.kind==='locked'&&firstUse()<subPaidSince()?'Ton accès offert est terminé. Merci d’avoir été là dès le début 🐝':'Essaie STING gratuitement pendant 1 mois, puis choisis ta formule.'):'Toutes les fonctions de STING, sans limite.'}</p></div>
+  <ul class="sub-perks"><li>🏋️ Séances, supersets, mode Focus et records</li><li>🍽️ Repas, scan de code-barres et macros</li><li>⚖️ Poids, objectif et vraie tendance</li><li>🏁 Mode HYROX et bilans détaillés</li><li>🔔 Rappels sur ton iPhone</li></ul>
+  <div class="sub-plans" role="radiogroup" aria-label="Formule">
+   <button type="button" class="sub-plan${subPlan==='yearly'?' active':''}" role="radio" aria-checked="${subPlan==='yearly'}" data-sub-plan="yearly"><span class="sub-badge">−33 %</span><b>Annuel</b><span>${safe(subPrice('yearly'))} / an</span><small>soit ${safe(subPerMonth())} / mois</small></button>
+   <button type="button" class="sub-plan${subPlan==='monthly'?' active':''}" role="radio" aria-checked="${subPlan==='monthly'}" data-sub-plan="monthly"><b>Mensuel</b><span>${safe(subPrice('monthly'))} / mois</span><small>sans engagement</small></button>
+  </div>
+  <div class="welcome-foot"><button type="button" class="btn full fs-big" data-sub="buy">Essayer gratuitement 1 mois</button>
+  <p class="sub-legal">${trialTxt}, puis ${safe(subPrice(subPlan))} par ${subPlan==='yearly'?'an':'mois'}. Renouvellement automatique, résiliable à tout moment dans Réglages → ton nom → Abonnements, au moins 24 h avant la fin de la période. L’essai n’est proposé qu’une fois par compte Apple. <a href="${SUB_TERMS_URL}" target="_blank" rel="noopener">Conditions d’utilisation</a> · <a href="${SUB_PRIVACY_URL}" target="_blank" rel="noopener">Confidentialité</a></p>
+  <div class="sub-links"><button type="button" class="btn outline sm" data-sub="restore">Restaurer mes achats</button><button type="button" class="btn outline sm" data-sub="redeem">J’ai un code</button>${locked?'<button type="button" class="btn outline sm" data-sub="export">Exporter mes données</button>':'<button type="button" class="btn outline sm" data-sub="close">Plus tard</button>'}</div></div></div>`;
+}
+function openPaywall(){if(!storePlugin()&&!LAB_PREVIEW)return;renderPaywall();if(!paywall.open)paywall.showModal();paywall.scrollTop=0;loadSubProducts().then(()=>{if(paywall.open)renderPaywall()})}
+function closePaywall(){if(paywall.open)paywall.close()}
+paywall.addEventListener('cancel',e=>{if(!subAccess().ok)e.preventDefault()});
+paywall.addEventListener('click',e=>{const p=e.target.closest('[data-sub-plan]');if(p){subPlan=p.dataset.subPlan;renderPaywall();return}
+  const b=e.target.closest('[data-sub]');if(!b)return;const a=b.dataset.sub;
+  if(a==='buy')subBuy(subPlan);else if(a==='restore')subRestore();else if(a==='redeem')subRedeem();else if(a==='export')saveExport();else if(a==='close')closePaywall()});
+// Verrou : dans l'appli (ou en simulation LAB), sans accès, l'écran revient dès qu'aucune autre fenêtre n'est ouverte.
+function subGate(){if(!storePlugin()||document.querySelector('.update-screen[open]'))return;const a=subAccess();if(a.ok){if(paywall.open&&!paywall.dataset.voluntary)closePaywall();return}
+  if(paywall.open)return;if(document.querySelector('dialog[open]')||tutorialPending()||document.body.dataset.welcomePending==='1'||document.body.dataset.newsPending==='1')return;
+  openPaywall()}
+setInterval(subGate,1500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&storePlugin())refreshSub().then(()=>{renderSubCard();subGate()})});
+// Réglages : carte Abonnement
+const subCard=document.createElement('div');subCard.className='card';subCard.id='subSettings';
+$('#notifSettings').before(subCard);
+function renderSubCard(){subCard.hidden=!SUB_ENABLED();if(subCard.hidden)return;const a=subAccess(),native=isNativeApp(),simOpen=!!subCard.querySelector('.sub-sim[open]');
+  const status={free:`STING est gratuite pour le moment.`,founder:`🎁 Accès offert jusqu’au <b>${a.until?fmtDay(a.until):''}</b>, merci d’être là depuis le début.`,trial:`Essai gratuit en cours jusqu’au <b>${a.until?fmtDay(a.until):''}</b>${a.willCancel?' (ne sera pas renouvelé)':''}.`,sub:`✓ Abonné·e ${a.product===SUB_PRODUCTS.yearly?'(annuel)':'(mensuel)'} · ${a.willCancel?'se termine':'renouvellement'} le <b>${a.until?fmtDay(a.until):''}</b>.`,locked:`Ton accès est terminé. Abonne-toi pour continuer.`}[a.kind];
+  subCard.innerHTML=`<h2>⭐ Abonnement</h2><p class="hint">${status}</p>${native||LAB_PREVIEW?`<div class="actions">${a.kind==='sub'||a.kind==='trial'?'<button type="button" class="btn sm" data-subc="manage">Gérer mon abonnement</button>':'<button type="button" class="btn sm" data-subc="offers">Voir les offres</button>'}<button type="button" class="btn outline sm" data-subc="restore">Restaurer</button><button type="button" class="btn outline sm" data-subc="redeem">J’ai un code</button></div>`:'<p class="hint">L’abonnement se gère dans l’appli STING sur iPhone.</p>'}
+  ${LAB_PREVIEW?`<details class="sub-sim"${simOpen?' open':''}><summary>🧪 Simulation (LAB uniquement)</summary><p class="hint">Teste les cas sans rien payer. Date de lancement payant simulée : <b>${safe(subPaidSince()==='2099-01-01'?'aucune':fmtDay(subPaidSince()))}</b>.</p><div class="actions"><button type="button" class="btn outline sm" data-subsim="founder">Fondateur·rice (lancement aujourd’hui)</button><button type="button" class="btn outline sm" data-subsim="founder-end">Fondateur·rice, 2 mois écoulés</button><button type="button" class="btn outline sm" data-subsim="new">Nouvel utilisateur</button><button type="button" class="btn outline sm" data-subsim="reset">Réinitialiser</button></div></details>`:''}`;
+}
+subCard.addEventListener('click',e=>{const b=e.target.closest('[data-subc]');if(b){const a=b.dataset.subc;if(a==='offers'){paywall.dataset.voluntary='1';openPaywall()}else if(a==='manage')subManage();else if(a==='restore')subRestore();else if(a==='redeem')subRedeem();return}
+  const s=e.target.closest('[data-subsim]');if(!s)return;const k=s.dataset.subsim,t=today(),back=n=>addMonthsISO(t,-n);
+  writeJSON(subKey,null);
+  if(k==='reset')writeJSON(subSimKey,null);
+  else if(k==='founder')writeJSON(subSimKey,{paidSince:t,firstUse:back(3)});
+  else if(k==='founder-end')writeJSON(subSimKey,{paidSince:back(SUB_FOUNDER_MONTHS),firstUse:back(SUB_FOUNDER_MONTHS+3)});
+  else if(k==='new')writeJSON(subSimKey,{paidSince:back(1),firstUse:t});
+  renderSubCard();notify(k==='reset'?'Simulation réinitialisée':'Simulation appliquée');setTimeout(subGate,300)});
+paywall.addEventListener('close',()=>{delete paywall.dataset.voluntary;renderSubCard()});
+renderSubCard();
+// Accueil : rappel quand l'accès offert ou l'essai se termine dans moins de 7 jours.
+function renderSubNotice(){let n=$('#subNotice');const a=subAccess();const days=a.until?Math.ceil((new Date(a.until+'T12:00:00')-new Date(today()+'T12:00:00'))/86400000):99;
+  const show=(storePlugin())&&(a.kind==='founder'||(a.kind==='trial'&&a.willCancel))&&days<=7;
+  if(!show){n?.remove();return}
+  if(!n){n=document.createElement('div');n.className='notice slim';n.id='subNotice';$('#home .intro').after(n)}
+  n.innerHTML=`${a.kind==='founder'?'🎁 Ton accès offert':'Ton essai'} se termine ${days<=1?'demain':'dans '+days+' jours'}. <button type="button" class="btn sm" data-subc-home>Voir les offres</button>`;}
+document.addEventListener('click',e=>{if(e.target.closest('[data-subc-home]')){paywall.dataset.voluntary='1';openPaywall()}});
+renderSubNotice();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderMigrate();renderSubNotice()}});
+if(storePlugin())refreshSub().then(()=>{renderSubCard();renderSubNotice();subGate()});
 
 // Premier affichage.
 setFormInput($('#foodForm'),'date',view.foodDate);setFormInput($('#bodyForm'),'date',today());$('#calGoal').value=db.goals.cal||'';$('#proGoal').value=db.goals.pro||'';$('#remindersEnabled').checked=!!db.reminders.enabled;$('#creatineReminderTime').value=db.reminders.creatine||'20:00';$('#foodReminderTime').value=db.reminders.food||'21:00';renderTemplateChoices();render();document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
