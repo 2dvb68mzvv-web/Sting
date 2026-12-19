@@ -15,7 +15,7 @@ workflows:
         script: |
           set -eu
           mkdir -p www
-          git ls-files -z -- '*.html' '*.js' '*.css' '*.png' '*.jpg' '*.jpeg' '*.svg' '*.webp' '*.gif' '*.woff*' '*.webmanifest' '*.json' ':!package*.json' ':!capacitor.config.json' | rsync -a --from0 --files-from=- ./ www/
+          git ls-files -z -- '*.html' '*.js' '*.css' '*.png' '*.jpg' '*.jpeg' '*.svg' '*.webp' '*.gif' '*.woff*' '*.webmanifest' '*.json' '*.json.gz' ':!package*.json' ':!capacitor.config.json' | rsync -a --from0 --files-from=- ./ www/
           test -s www/index.html
           npm install --no-audit --no-fund
           npx cap add ios --packagemanager CocoaPods
@@ -27,6 +27,7 @@ workflows:
           agvtool new-marketing-version 1.6.1
           agvtool new-version -all "$PROJECT_BUILD_NUMBER"
           /usr/libexec/PlistBuddy -c 'Add :NSCameraUsageDescription string STING utilise la caméra pour scanner le code-barres des aliments.' App/Info.plist
+          /usr/libexec/PlistBuddy -c 'Add :ITSAppUsesNonExemptEncryption bool false' App/Info.plist
           /usr/libexec/PlistBuddy -c 'Add :NSPhotoLibraryAddUsageDescription string STING enregistre dans tes photos les images que tu choisis de sauvegarder (par exemple ton année sur STING).' App/Info.plist
           icon_dir=App/Assets.xcassets/AppIcon.appiconset
           sips -z 1024 1024 ../../sting-512.png --out "$TMPDIR/sting-icon.png"
