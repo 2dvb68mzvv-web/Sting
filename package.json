@@ -3,11 +3,11 @@
   "version": "1.6.0",
   "private": true,
   "dependencies": {
-    "@capacitor/core": "7.4.3",
-    "@capacitor/ios": "7.4.3",
-    "@capacitor/local-notifications": "^7.0.0"
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1",
+    "@capacitor/local-notifications": "8.3.2"
   },
   "devDependencies": {
-    "@capacitor/cli": "7.4.3"
+    "@capacitor/cli": "8.7.1"
   }
 }
