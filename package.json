@@ -3,15 +3,15 @@
   "version": "1.6.1",
   "private": true,
   "dependencies": {
-    "@capacitor-community/in-app-review": "7.1.0",
-    "@capacitor/core": "7.4.3",
-    "@capacitor/filesystem": "7.1.9",
-    "@capacitor/haptics": "7.0.5",
-    "@capacitor/ios": "7.4.3",
-    "@capacitor/local-notifications": "^7.0.0",
-    "@capacitor/share": "7.0.4"
+    "@capacitor-community/in-app-review": "8.0.0",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/haptics": "8.0.2",
+    "@capacitor/ios": "8.7.1",
+    "@capacitor/local-notifications": "8.3.2",
+    "@capacitor/share": "8.0.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "7.4.3"
+    "@capacitor/cli": "8.7.1"
   }
 }
