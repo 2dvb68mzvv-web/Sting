@@ -2319,7 +2319,7 @@ renderNotifCard();
 // APP_LIVE passe à true quand STING est en ligne sur l'App Store (sur STING, toujours visible pour tester).
 const APP_STORE_URL='https://apps.apple.com/app/id6848074266';
 const LAB_PREVIEW=location.pathname.toLowerCase().includes('/sting-lab/');
-const APP_LIVE=LAB_PREVIEW||false;
+const APP_LIVE=true;
 const isNativeApp=()=>{try{return !!window.Capacitor?.isNativePlatform?.()}catch{return false}};
 const isAppleMobile=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const migrateKey='sting_app_banner_v1';
