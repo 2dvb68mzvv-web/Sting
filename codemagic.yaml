@@ -6,6 +6,9 @@ workflows:
       app_store_connect: STING
     environment:
       node: 22
+      vars:
+        ONESIGNAL_DISABLE_LOCATION: "true"
+        ONESIGNAL_DISABLE_IN_APP_MESSAGES: "true"
       xcode: latest
       ios_signing:
         distribution_type: app_store
@@ -29,6 +32,16 @@ workflows:
           /usr/libexec/PlistBuddy -c 'Add :NSCameraUsageDescription string STING utilise la caméra pour scanner le code-barres des aliments.' App/Info.plist
           /usr/libexec/PlistBuddy -c 'Add :ITSAppUsesNonExemptEncryption bool false' App/Info.plist
           /usr/libexec/PlistBuddy -c 'Add :NSPhotoLibraryAddUsageDescription string STING enregistre dans tes photos les images que tu choisis de sauvegarder (par exemple ton année sur STING).' App/Info.plist
+          # Notifications push (OneSignal) : réveil en arrière-plan + droit « aps-environment »
+          /usr/libexec/PlistBuddy -c 'Add :UIBackgroundModes array' App/Info.plist || true
+          /usr/libexec/PlistBuddy -c 'Add :UIBackgroundModes:0 string remote-notification' App/Info.plist
+          cat > App/App.entitlements <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>aps-environment</key><string>production</string></dict></plist>
+          PLIST
+          sed -i '' 's/^          //' App/App.entitlements
+          plutil -lint App/App.entitlements
           icon_dir=App/Assets.xcassets/AppIcon.appiconset
           sips -z 1024 1024 ../../sting-512.png --out "$TMPDIR/sting-icon.png"
           sips -s format jpeg "$TMPDIR/sting-icon.png" --out "$TMPDIR/sting-icon.jpg"
@@ -39,7 +52,7 @@ workflows:
           xcode-project use-profiles
           set -o pipefail
           mkdir -p build/ios/ipa
-          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$PWD/build/ios/STING.xcarchive" IPHONEOS_DEPLOYMENT_TARGET=15.0 archive 2>&1 | tee build/ios/archive.log
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$PWD/build/ios/STING.xcarchive" IPHONEOS_DEPLOYMENT_TARGET=15.0 CODE_SIGN_ENTITLEMENTS=App/App.entitlements archive 2>&1 | tee build/ios/archive.log
           xcodebuild -exportArchive -archivePath build/ios/STING.xcarchive -exportOptionsPlist "$HOME/export_options.plist" -exportPath build/ios/ipa
     artifacts:
       - build/ios/ipa/*.ipa
