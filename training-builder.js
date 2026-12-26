@@ -46,7 +46,7 @@ function trainingBuilder(c){
    p.style.cursor='inherit';
   }
  }
- function open(id,workoutExercise=null){
+ function open(id,workoutExercise=null,backLabel=''){
   const old=c.templateById(id),items=(old?.exercises||[]).map(x=>({...x})),names=c.labels(),pending=[];
   const custom=k=>pending.find(e=>e.id===k)||c.db.customExercises.find(e=>e.id===k);
   const group=k=>custom(k)?.group||c.groups[k]||'Autres';
@@ -94,7 +94,7 @@ function trainingBuilder(c){
       '<h3>Muscles principaux</h3><p>'+muscles.filter(x=>x[1]===1).map(([m])=>muscleNames[m]).join(', ')+'</p>'+
       '<h3>Muscles secondaires</h3><p>'+(muscles.filter(x=>x[1]<1).map(([m,v])=>muscleNames[m]+' · '+({0.25:'faible',0.5:'modéré',0.75:'fort'})[v]).join(', ')||'Aucun renseigné')+'</p>'+
       '<div class="map-figures tb-map" data-individual></div>'+(meta?'<h3>Exécution</h3><p>'+safe(meta.cue)+'</p><h3>À éviter</h3><p>'+safe(meta.mistake)+'</p>':'')+(image(detail)?'<small><a href="movements/CREDITS.txt" target="_blank" rel="noopener">Illustrations et licences</a></small>':'');
-    foot=workoutExercise?button('back','Reprendre la séance'):button('pick',selected(detail)?'Retirer de ma séance':'Ajouter à ma séance','data-key="'+safe(detail)+'"');
+    foot=workoutExercise?button('back',backLabel||'Reprendre la séance'):button('pick',selected(detail)?'Retirer de ma séance':'Ajouter à ma séance','data-key="'+safe(detail)+'"');
    }else if(step===1){
     html='<div class="tb-groups">'+groups.map(g=>button('group','<span data-portrait="'+g+'"></span><strong>'+title(g)+'</strong>',`data-group="${g}" aria-pressed="${!all&&selectedGroups.has(g)}"`)).join('')+'</div>'+button('all','Tous les exercices','aria-pressed="'+all+'"');
     foot=button('next','Continuer',!all&&!selectedGroups.size?'disabled':'');

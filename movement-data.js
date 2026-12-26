@@ -24,7 +24,7 @@ const movementData = {
     "mistake": "Évite de transformer le mouvement en extension des coudes."
   },
   "lat_single": {
-    "art": "-",
+    "art": "sting",
     "gear": "Poulie",
     "cue": "Tire la poignée haute vers le flanc avec un bras.",
     "mistake": "Évite de tourner les épaules vers la poignée."
@@ -144,7 +144,7 @@ const movementData = {
     "mistake": "Évite de hausser l’épaule en fin de flexion."
   },
   "curl_bayesien_a_la_poulie_derriere_le_corps": {
-    "art": "-",
+    "art": "sting",
     "gear": "Poulie",
     "cue": "Dos à la poulie basse, garde le coude légèrement derrière le buste.",
     "mistake": "Évite de ramener tout le bras vers l’avant."
@@ -162,7 +162,7 @@ const movementData = {
     "mistake": "Évite de décoller le dos du dossier."
   },
   "lowhigh": {
-    "art": "-",
+    "art": "sting",
     "gear": "Poulie",
     "cue": "Depuis les poulies basses, rapproche les mains devant le haut de la poitrine.",
     "mistake": "Évite de transformer l’écarté en développé."
@@ -210,7 +210,7 @@ const movementData = {
     "mistake": "Évite de descendre la barre vers la gorge."
   },
   "developpe_incline_a_la_machine_convergente": {
-    "art": "-",
+    "art": "sting",
     "gear": "Machine",
     "cue": "Dos au dossier incliné, pousse vers le haut en suivant les bras convergents.",
     "mistake": "Évite de régler les poignées trop loin derrière les épaules."
@@ -246,7 +246,7 @@ const movementData = {
     "mistake": "Évite de rebondir au point bas."
   },
   "developpe_couche_a_la_machine_convergente": {
-    "art": "-",
+    "art": "wg",
     "gear": "Machine",
     "cue": "Règle le siège à hauteur de poitrine et suis la trajectoire convergente des poignées.",
     "mistake": "Évite de décoller les épaules du dossier."
@@ -258,7 +258,7 @@ const movementData = {
     "mistake": "Évite d’appuyer avec tout le poids du buste."
   },
   "overhead": {
-    "art": "-",
+    "art": "wg",
     "gear": "Poulie",
     "cue": "Dos à la poulie, tends les coudes depuis la corde derrière la tête.",
     "mistake": "Évite de cambrer le dos pour terminer."
@@ -306,7 +306,7 @@ const movementData = {
     "mistake": "Évite une prise si étroite que les poignets se cassent."
   },
   "dips_a_la_machine_assise": {
-    "art": "-",
+    "art": "wg",
     "gear": "Machine",
     "cue": "Assis, pousse les poignées vers le bas en étendant les coudes.",
     "mistake": "Évite de soulever le bassin du siège."
@@ -318,7 +318,7 @@ const movementData = {
     "mistake": "Évite d’écarter brusquement les coudes."
   },
   "lateral_cable": {
-    "art": "-",
+    "art": "wg",
     "gear": "Poulie",
     "cue": "Avec la poulie basse, lève le bras sur le côté en gardant le coude souple.",
     "mistake": "Évite de pencher le tronc pour lancer la poignée."
@@ -378,7 +378,7 @@ const movementData = {
     "mistake": "Évite de partir en arrière quand les bras montent."
   },
   "oiseau_aux_halteres_sur_banc_incline": {
-    "art": "-",
+    "art": "ek",
     "gear": "Haltères",
     "cue": "Poitrine sur le banc incliné, écarte les haltères sur les côtés.",
     "mistake": "Évite de ramener les coudes vers les hanches comme au rowing."
@@ -414,7 +414,7 @@ const movementData = {
     "mistake": "Évite de tirer sur la nuque."
   },
   "crunch_a_la_machine": {
-    "art": "-",
+    "art": "ek",
     "gear": "Machine",
     "cue": "Installe le siège et l’appui, puis enroule le thorax vers le bassin.",
     "mistake": "Évite de pousser seulement avec les mains."
@@ -438,7 +438,7 @@ const movementData = {
     "mistake": "Évite de te servir du balancement."
   },
   "roue_abdominale": {
-    "art": "-",
+    "art": "wg",
     "gear": "Roue abdominale",
     "cue": "Depuis les genoux, fais rouler la roue dans une amplitude contrôlée.",
     "mistake": "Évite de laisser le bas du dos se creuser."
@@ -504,7 +504,7 @@ const movementData = {
     "mistake": "Évite de déplacer les pieds sous la charge."
   },
   "fentes_bulgares_aux_halteres": {
-    "art": "-",
+    "art": "wg",
     "gear": "Haltères",
     "cue": "Pied arrière sur un banc, garde les haltères sur les côtés et fléchis la jambe avant.",
     "mistake": "Évite de pousser principalement avec le pied arrière."
@@ -522,7 +522,7 @@ const movementData = {
     "mistake": "Évite de basculer le torse sur le côté."
   },
   "presse_a_cuisses_a_une_jambe": {
-    "art": "-",
+    "art": "sting",
     "gear": "Machine",
     "cue": "Garde un pied sur la plateforme, bassin centré, et repousse avec cette jambe.",
     "mistake": "Évite de tourner le bassin du côté libre."
@@ -540,7 +540,7 @@ const movementData = {
     "mistake": "Évite d’achever la montée en cambrant les lombaires."
   },
   "hip_thrust_a_la_machine": {
-    "art": "-",
+    "art": "sting",
     "gear": "Machine",
     "cue": "Installe l’appui sur le bassin et tends les hanches en poussant dans les pieds.",
     "mistake": "Évite de placer le coussin sur l’abdomen."
@@ -724,5 +724,119 @@ const movementData = {
     "gear": "Machine",
     "cue": "Recule et tire la corde main après main, jambes fléchies.",
     "mistake": "Évite de tirer seulement avec les bras."
+  },
+  "squat_au_poids_du_corps": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Pieds largeur d’épaules, descends les hanches en arrière et en bas, poitrine fière.",
+    "mistake": "Évite de laisser les genoux rentrer vers l’intérieur."
+  },
+  "fentes_avant_au_poids_du_corps": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Fais un grand pas en avant et descends le genou arrière vers le sol.",
+    "mistake": "Évite que le genou avant dépasse largement la pointe du pied."
+  },
+  "fentes_arriere_au_poids_du_corps": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Recule une jambe et descends jusqu’à frôler le sol du genou.",
+    "mistake": "Évite de pencher le buste vers l’avant."
+  },
+  "montees_sur_banc": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Pose tout le pied sur le banc et monte en poussant avec cette jambe.",
+    "mistake": "Évite de t’aider avec la jambe restée au sol."
+  },
+  "pont_fessier": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Allongé, talons proches des fesses, monte le bassin en serrant les fessiers.",
+    "mistake": "Évite de cambrer le bas du dos en haut."
+  },
+  "pont_fessier_une_jambe": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Une jambe tendue en l’air, pousse dans le talon au sol pour monter le bassin.",
+    "mistake": "Évite de laisser le bassin pencher d’un côté."
+  },
+  "souleve_de_terre_roumain_aux_halteres": {
+    "art": "wg",
+    "gear": "Haltères",
+    "cue": "Genoux légèrement fléchis, recule les hanches et descends les haltères le long des jambes.",
+    "mistake": "Évite d’arrondir le dos."
+  },
+  "souleve_de_terre_une_jambe": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Bascule le buste en avant en tendant la jambe libre vers l’arrière.",
+    "mistake": "Évite d’ouvrir la hanche de la jambe libre."
+  },
+  "nordic_genoux_cales": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "À genoux, chevilles bloquées, descends le buste lentement en freinant avec les ischios.",
+    "mistake": "Évite de casser les hanches : garde le corps droit des genoux à la tête."
+  },
+  "hip_thrust_avec_haltere": {
+    "art": "wg",
+    "gear": "Haltères",
+    "cue": "Haut du dos sur un banc, haltère sur les hanches, monte le bassin jusqu’à l’horizontale.",
+    "mistake": "Évite de pousser avec le bas du dos."
+  },
+  "squat_sumo_avec_haltere": {
+    "art": "wg",
+    "gear": "Haltères",
+    "cue": "Pieds écartés et ouverts, descends droit avec l’haltère entre les jambes.",
+    "mistake": "Évite de laisser les genoux rentrer."
+  },
+  "mollets_debout_sur_une_marche": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Monte sur la pointe des pieds le plus haut possible, puis redescends lentement.",
+    "mistake": "Évite de rebondir en bas du mouvement."
+  },
+  "pompes_mains_surelevees": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Mains sur un banc ou une chaise, corps gainé, descends la poitrine vers le support.",
+    "mistake": "Évite de laisser le bassin s’affaisser."
+  },
+  "pompes_sur_les_genoux": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Genoux au sol, corps droit des genoux à la tête, descends la poitrine entre les mains.",
+    "mistake": "Évite de remonter les fesses."
+  },
+  "pompes_piquees": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Bassin haut en V inversé, descends le haut de la tête entre les mains.",
+    "mistake": "Évite d’écarter les coudes à 90°."
+  },
+  "dips_sur_chaise": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Mains sur le bord du banc, descends en pliant les coudes vers l’arrière.",
+    "mistake": "Évite de descendre trop bas si l’épaule tire."
+  },
+  "rowing_aux_halteres_buste_penche": {
+    "art": "wg",
+    "gear": "Haltères",
+    "cue": "Buste penché, dos droit, tire les deux haltères vers les hanches.",
+    "mistake": "Évite de te redresser pour tirer."
+  },
+  "rowing_serviette": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Serviette autour d’un poteau ou d’une poignée solide, penche-toi en arrière et tire-toi vers l’avant.",
+    "mistake": "Évite de casser le bassin : corps bien gainé."
+  },
+  "elevations_en_y_allonge": {
+    "art": "wg",
+    "gear": "Poids du corps",
+    "cue": "Allongé sur le ventre, bras en Y, décolle les bras en serrant les omoplates.",
+    "mistake": "Évite de cambrer le bas du dos."
   }
 };

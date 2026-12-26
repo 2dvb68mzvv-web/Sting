@@ -142,7 +142,26 @@ const officialMuscles = {
   montee_de_corde: {"lat":1,"bi":1,"fore":1,"abs":0.25},
   farmers_carry: {"fore":1,"trap":1,"abs":0.5},
   sled_push: {"quad":1,"glute":1,"calf":0.5},
-  sled_pull: {"lat":1,"mid":0.75,"bi":0.5,"ham":0.5}
+  sled_pull: {"lat":1,"mid":0.75,"bi":0.5,"ham":0.5},
+  squat_au_poids_du_corps: {"quad":1,"glute":0.75,"add":0.25,"abs":0.25},
+  fentes_avant_au_poids_du_corps: {"quad":1,"glute":0.75,"add":0.25},
+  fentes_arriere_au_poids_du_corps: {"glute":1,"quad":0.75,"add":0.25},
+  montees_sur_banc: {"quad":1,"glute":0.75},
+  pont_fessier: {"glute":1,"ham":0.5},
+  pont_fessier_une_jambe: {"glute":1,"ham":0.5},
+  souleve_de_terre_roumain_aux_halteres: {"ham":1,"glute":0.75,"lumbar":0.5,"fore":0.25},
+  souleve_de_terre_une_jambe: {"ham":1,"glute":0.75,"lumbar":0.25},
+  nordic_genoux_cales: {"ham":1,"glute":0.25},
+  hip_thrust_avec_haltere: {"glute":1,"ham":0.25,"quad":0.25},
+  squat_sumo_avec_haltere: {"quad":0.75,"glute":1,"add":0.75},
+  mollets_debout_sur_une_marche: {"calf":1},
+  pompes_mains_surelevees: {"pec":1,"tri":0.5,"ant":0.5,"abs":0.25},
+  pompes_sur_les_genoux: {"pec":1,"tri":0.5,"ant":0.5},
+  pompes_piquees: {"ant":1,"side":0.5,"tri":0.5,"upper":0.25},
+  dips_sur_chaise: {"tri":1,"ant":0.5,"pec":0.25},
+  rowing_aux_halteres_buste_penche: {"mid":1,"lat":0.75,"rear":0.5,"bi":0.5},
+  rowing_serviette: {"mid":1,"lat":0.5,"rear":0.5,"bi":0.5},
+  elevations_en_y_allonge: {"rear":1,"trap":0.75,"mid":0.5}
 };
 function validMuscles(profile) {
   return profile && typeof profile === 'object' && Object.values(profile).includes(1) &&
