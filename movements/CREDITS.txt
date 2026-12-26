@@ -104,3 +104,36 @@ thruster — bryllim/workout-guide — https://github.com/bryllim/workout-guide/
 wall_walk — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/wall-walk/frame-1.svg
 farmers_carry — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/farmer-carry/frame-1.svg
 thruster — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/push-press/frame-1.svg (2e pose)
+squat_au_poids_du_corps — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/bodyweight-squat/frame-1.svg
+fentes_avant_au_poids_du_corps — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/forward-lunge/frame-1.svg
+fentes_arriere_au_poids_du_corps — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/reverse-lunge/frame-1.svg
+montees_sur_banc — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/step-up/frame-1.svg
+pont_fessier — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/glute-bridge/frame-1.svg
+pont_fessier_une_jambe — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/single-leg-glute-bridge/frame-1.svg
+souleve_de_terre_roumain_aux_halteres — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/dumbbell-romanian-deadlift/frame-1.svg
+souleve_de_terre_une_jambe — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/single-leg-romanian-deadlift/frame-1.svg
+nordic_genoux_cales — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/nordic-hamstring-curl/frame-1.svg
+hip_thrust_avec_haltere — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/dumbbell-hip-thrust/frame-1.svg
+squat_sumo_avec_haltere — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/dumbbell-sumo-squat/frame-1.svg
+mollets_debout_sur_une_marche — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/calf-raise/frame-1.svg
+pompes_mains_surelevees — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/incline-push-up/frame-1.svg
+pompes_sur_les_genoux — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/knee-push-up/frame-1.svg
+pompes_piquees — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/pike-push-up/frame-1.svg
+dips_sur_chaise — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/bench-dip/frame-1.svg
+rowing_aux_halteres_buste_penche — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/dumbbell-bent-over-row/frame-1.svg
+rowing_serviette — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/towel-row/frame-1.svg
+elevations_en_y_allonge — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/prone-y-raise/frame-1.svg
+roue_abdominale — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/ab-wheel/frame-1.svg
+fentes_bulgares_aux_halteres — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/bulgarian-split-squat/frame-1.svg
+lateral_cable — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/cable-lateral-raise/frame-1.svg
+developpe_couche_a_la_machine_convergente — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/machine-chest-press/frame-1.svg
+overhead — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/overhead-tricep-extension/frame-1.svg
+dips_a_la_machine_assise — bryllim/workout-guide — https://github.com/bryllim/workout-guide/blob/main/packages/workout-guide/assets/assisted-dip/frame-1.svg
+oiseau_aux_halteres_sur_banc_incline — everkinetic/data — https://github.com/everkinetic/data/blob/main/dist/svg/0023-relaxation.svg
+crunch_a_la_machine — everkinetic/data — https://github.com/everkinetic/data/blob/main/dist/svg/0288-relaxation.svg
+curl_bayesien_a_la_poulie_derriere_le_corps — illustration créée pour STING
+developpe_incline_a_la_machine_convergente — illustration créée pour STING
+presse_a_cuisses_a_une_jambe — illustration créée pour STING
+lat_single — illustration créée pour STING
+hip_thrust_a_la_machine — illustration créée pour STING
+lowhigh — illustration créée pour STING
